@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -26,1067 +26,702 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/icono-touch.png">
-<!-- fuentes: se piden YA (las de las cartas viven dentro de un display:none y llegarían con el clic) -->
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/space-grotesk-400.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/space-grotesk-500.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/space-grotesk-600.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/space-grotesk-700.woff2" crossorigin>
 <style>
-@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300;font-display:swap;src:url('assets/fonts/space-grotesk-300.woff2') format('woff2')}
-@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/space-grotesk-400.woff2') format('woff2')}
-@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500;font-display:swap;src:url('assets/fonts/space-grotesk-500.woff2') format('woff2')}
-@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url('assets/fonts/space-grotesk-600.woff2') format('woff2')}
-@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url('assets/fonts/space-grotesk-700.woff2') format('woff2')}
+  @font-face{font-family:"Space Grotesk";src:url(assets/fonts/space-grotesk-400.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"Space Grotesk";src:url(assets/fonts/space-grotesk-500.woff2) format("woff2");font-weight:500;font-display:swap}
+  @font-face{font-family:"Space Grotesk";src:url(assets/fonts/space-grotesk-600.woff2) format("woff2");font-weight:600;font-display:swap}
+  @font-face{font-family:"Space Grotesk";src:url(assets/fonts/space-grotesk-700.woff2) format("woff2");font-weight:700;font-display:swap}
+  :root{--oro:#E0B25C;--oro-claro:#F3D992;--marfil:#F7F3EA;--negro:#05070A}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--negro);color:var(--marfil);overflow:hidden;
+    font-family:"Space Grotesk",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+  #lienzo{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+  #lienzo.rasgando{cursor:grabbing}
+  #lienzo.puntero{cursor:pointer}
+  .atmosfera{position:fixed;inset:0;pointer-events:none;z-index:1;
+    background:radial-gradient(58% 46% at 50% 44%,rgba(224,178,92,.16),rgba(224,178,92,0) 64%),
+      radial-gradient(100% 70% at 50% 116%,rgba(140,96,28,.22),rgba(0,0,0,0) 62%),
+      linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 24%,rgba(0,0,0,0) 60%,rgba(0,0,0,.8))}
+  .grano{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.05;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .hud{position:fixed;inset:0;z-index:3;pointer-events:none;padding:clamp(18px,3.4vw,46px);
+    display:grid;grid-template-rows:auto 1fr auto}
+  .cab{display:flex;justify-content:space-between;align-items:flex-start}
+  .marca{font-size:clamp(11px,.82vw,13px);letter-spacing:.34em;text-transform:uppercase;color:var(--oro);font-weight:600}
+  .marca small{display:block;margin-top:7px;letter-spacing:.22em;color:rgba(247,243,234,.44);font-weight:400;font-size:.86em}
+  .pilula{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(224,178,92,.42);
+    border-radius:999px;padding:7px 14px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+    color:rgba(247,243,234,.72);background:rgba(12,13,18,.55);backdrop-filter:blur(6px);white-space:nowrap}
+  .pilula i{width:6px;height:6px;border-radius:50%;background:var(--oro);box-shadow:0 0 10px var(--oro)}
+  .pie{display:flex;justify-content:space-between;align-items:flex-end;gap:26px}
+  h1{margin:0;font-weight:600;line-height:.98;letter-spacing:-.025em;font-size:clamp(28px,4.4vw,64px);max-width:15ch}
+  h1 em{font-style:normal;color:var(--oro-claro)}
+  .sub{margin:.8em 0 0;max-width:36ch;color:rgba(247,243,234,.62);font-size:clamp(13px,1.02vw,16px);line-height:1.5}
+  .cta{pointer-events:auto;border:0;cursor:pointer;font-family:inherit;white-space:nowrap;
+    display:inline-flex;align-items:center;gap:11px;padding:15px 26px;border-radius:999px;
+    background:linear-gradient(160deg,#fbe7a8,#E0B25C 45%,#b08a38);color:#241a05;
+    font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+    box-shadow:0 16px 40px rgba(224,178,92,.28),inset 0 1px 0 rgba(255,255,255,.55);
+    transition:transform .18s ease,box-shadow .18s ease}
+  .cta:hover{transform:translateY(-2px);box-shadow:0 22px 48px rgba(224,178,92,.36),inset 0 1px 0 rgba(255,255,255,.6)}
+  .cta[disabled]{opacity:.35;pointer-events:none}
+  .cta svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 
-/* ─────────────────────────────────────────────
-   davidantizar.com — el sobre
-   Oscuro, con brillo. Sin dependencias.
-   ───────────────────────────────────────────── */
-:root{
-  --negro:#05070A;
-  --negro-2:#080B11;
-  --marfil:#F7F3EA;
-  --marfil-2:rgba(247,243,234,.70);
-  --marfil-3:rgba(247,243,234,.54);
-  --oro:#E0B25C;
-  --oro-hondo:#A97C2A;
-  --linea:rgba(247,243,234,.10);
-  --ease:cubic-bezier(.2,.75,.2,1);
-  --muelle:cubic-bezier(.2,1.5,.35,1);
-}
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;background:var(--negro)}
-body{
-  margin:0;min-height:100%;overflow-x:hidden;
-  background:var(--negro);color:var(--marfil);
-  font-family:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
-  font-size:17px;line-height:1.55;
-  -webkit-font-smoothing:antialiased;
-}
-a{color:inherit}
-svg{display:block}
+  /* pista de rasgado */
+  .rasga{position:fixed;left:50%;top:13%;transform:translate(-50%,-50%);
+    z-index:4;pointer-events:none;text-align:center;transition:opacity .4s;opacity:1}
+  .rasga .t{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:rgba(247,243,234,.62)}
+  .rasga .f{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;color:var(--oro)}
+  .rasga .f i{width:28px;height:1px;background:linear-gradient(90deg,transparent,var(--oro))}
+  .rasga .f i.b{background:linear-gradient(90deg,var(--oro),transparent)}
+  .rasga .f span{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:rgba(243,217,146,.85)}
+  .rasga .flecha{display:block;margin-top:10px;font-size:22px;color:var(--oro);animation:lat 1.8s ease-in-out infinite}
+  @keyframes lat{0%,100%{transform:translateX(-8px);opacity:.4}50%{transform:translateX(8px);opacity:1}}
 
-/* luz ambiente — el degradado radial ya se apaga solo: el blur(70px) de tres capas de
-   64vmax era rasterizar media pantalla tres veces por frame sin aportar nada */
-.ambiente{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.ambiente span{position:absolute;border-radius:50%;animation:respira 14s ease-in-out infinite}
-.ambiente .a1{width:64vmax;height:64vmax;left:50%;top:-30vmax;transform:translateX(-50%);
-  background:radial-gradient(circle,rgba(224,178,92,.13),rgba(224,178,92,0) 64%)}
-.ambiente .a2{width:52vmax;height:52vmax;right:-18vmax;top:14vh;
-  background:radial-gradient(circle,rgba(96,120,255,.10),rgba(96,120,255,0) 66%);animation-delay:-5s}
-.ambiente .a3{width:58vmax;height:58vmax;left:-20vmax;bottom:-24vmax;
-  background:radial-gradient(circle,rgba(150,86,220,.10),rgba(150,86,220,0) 66%);animation-delay:-9s}
-@keyframes respira{0%,100%{opacity:.75}50%{opacity:1}}
-/* grano de película */
-body::after{
-  content:'';position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.055;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
-}
+  /* ficha de carta ampliada (móvil) */
+  .ficha{position:fixed;left:50%;bottom:clamp(16px,3vh,34px);transform:translate(-50%,26px);z-index:6;
+    width:min(360px,calc(100vw - 32px));opacity:0;pointer-events:none;
+    transition:opacity .28s,transform .35s cubic-bezier(.2,.8,.2,1);
+    background:linear-gradient(165deg,rgba(20,22,28,.96),rgba(8,9,13,.97));
+    border:1px solid rgba(224,178,92,.4);border-radius:16px;padding:18px 20px 16px;
+    box-shadow:0 30px 70px rgba(0,0,0,.7)}
+  .ficha.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+  .ficha .k{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--oro);margin-bottom:7px}
+  .ficha h3{margin:0 0 6px;font-size:21px;font-weight:600;letter-spacing:-.02em}
+  .ficha p{margin:0 0 14px;font-size:13px;line-height:1.5;color:rgba(247,243,234,.66)}
+  .ficha a{display:flex;align-items:center;justify-content:space-between;text-decoration:none;
+    background:linear-gradient(160deg,#fbe7a8,#E0B25C 46%,#b08a38);color:#241a05;padding:12px 16px;
+    border-radius:11px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+  .ficha a svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+  .ficha .x{position:absolute;top:8px;right:10px;border:0;background:none;color:rgba(247,243,234,.5);
+    font-size:22px;line-height:1;padding:6px;cursor:pointer;font-family:inherit}
 
-/* ── portada: solo el sobre ─────────────────────────────── */
-.portada{
-  position:relative;z-index:2;
-  height:100svh;min-height:32rem;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:clamp(1.2rem,3vh,2.2rem);
-  padding:clamp(1rem,4vh,2rem);
-  transition:opacity .5s ease;
-  overflow:hidden;
-}
-.escena{position:relative;display:flex;align-items:center;justify-content:center}
-.escena::before{
-  content:'';position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);
-  background:radial-gradient(circle,rgba(224,178,92,.16),rgba(224,178,92,.06) 36%,rgba(224,178,92,0) 62%);
-  pointer-events:none;
-}
-#chispas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:5}
+  .contador{position:fixed;right:clamp(14px,3vw,32px);bottom:clamp(16px,3vh,30px);z-index:4;
+    font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:rgba(247,243,234,.45);
+    display:none;align-items:center;gap:8px}
+  .contador.on{display:flex}
+  .contador b{color:var(--oro-claro);font-size:1.4em;letter-spacing:.04em}
 
-/* el sobre: lámina holográfica con portal y pestaña que se tira */
-.pack{
-  position:relative;display:block;border:0;padding:0;background:none;cursor:grab;
-  touch-action:none;   /* el sobre se lleva el gesto: en la portada no hay nada que scrollear */
-  height:clamp(21.5rem,70svh,32rem);aspect-ratio:.66;
-  transform:rotate(-1.4deg) rotateX(calc(3deg + var(--tx,0deg))) rotateY(var(--ty,0deg));
-  transform-style:preserve-3d;
-  -webkit-tap-highlight-color:transparent;
-  transition:transform .45s var(--ease);
-}
-/* sin drop-shadow en el padre: un `filter` sobre un elemento con preserve-3d lo aplana
-   (adiós inclinación 3D real) y además se re-rasteriza en cada frame del seguimiento del
-   puntero. La sombra va en el cuerpo, que es quien la proyecta */
-.pack.siguiendo{transition:none}
-.pack:active{cursor:grabbing}
-.pack:hover{transform:rotate(-.4deg) rotateX(calc(3deg + var(--tx,0deg))) rotateY(var(--ty,0deg)) translateY(-6px)}
-.pack:focus-visible{outline:2px solid var(--oro);outline-offset:12px;border-radius:18px}
-.pack__cuerpo{
-  position:absolute;inset:0;border-radius:12px;overflow:hidden;
-  display:flex;flex-direction:column;align-items:center;
-  padding:19.5% 0 13.2%;
-  background:
-    repeating-linear-gradient(114deg,rgba(255,255,255,.6) 0 1px,rgba(148,154,168,.20) 1px 3px),
-    linear-gradient(158deg,#F7F8FB 0%,#C4C9D4 17%,#FDFEFF 33%,#A7AEBC 55%,#EEF0F5 73%,#B2B8C4 100%);
-  box-shadow:
-    inset 0 0 0 1px rgba(255,255,255,.75),
-    inset 0 2px 0 #fff,
-    inset 0 -2px 0 rgba(88,96,110,.45),
-    0 40px 52px -18px rgba(0,0,0,.82),
-    0 10px 22px -10px rgba(0,0,0,.6);
-}
-/* la irisación de la lámina */
-.pack__aro{
-  position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.92;
-  background:conic-gradient(from 196deg at 50% -4%,#9BD9FF,#FF9BE6,#FFE29B,#96FFD8,#9BD9FF);
-  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.95),rgba(0,0,0,.22) 42%,rgba(0,0,0,.75) 100%);
-  mask-image:linear-gradient(180deg,rgba(0,0,0,.95),rgba(0,0,0,.22) 42%,rgba(0,0,0,.75) 100%);
-}
-.pack__brillo{
-  position:absolute;inset:-40%;pointer-events:none;mix-blend-mode:screen;opacity:0;
-  background:linear-gradient(112deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.85) 48%,rgba(255,250,235,.5) 54%,rgba(255,255,255,0) 62%);
-  transform:translateX(-70%);transition:opacity .35s;
-}
-.pack:hover .pack__brillo{opacity:1;animation:barrido 1.4s var(--ease)}
-@keyframes barrido{from{transform:translateX(-70%)}to{transform:translateX(70%)}}
-.pack__serie{
-  position:relative;z-index:4;margin:0 0 auto;padding:0 8%;
-  font-size:clamp(1.05rem,3.2vh,1.45rem);font-weight:700;letter-spacing:.18em;text-indent:.18em;
-  text-transform:uppercase;color:#080A0E;
-}
-.pack__arte{
-  position:relative;z-index:2;width:100%;aspect-ratio:1.04;overflow:hidden;
-  box-shadow:inset 0 0 0 1px rgba(18,20,26,.5),inset 0 0 40px rgba(0,0,0,.6);
-}
-/* el halo del portal: lo que lo funde con la lámina en vez de pegarlo */
-.pack__arte::after{
-  content:'';position:absolute;inset:-14%;z-index:-1;pointer-events:none;
-  background:radial-gradient(closest-side at 50% 50%,rgba(150,110,255,.55),rgba(90,150,255,.14) 46%,rgba(90,150,255,.05) 62%,rgba(90,150,255,0) 78%);
-}
-.pack__arte img{
-  width:100%;height:100%;object-fit:cover;display:block;
-  -webkit-mask-image:radial-gradient(120% 100% at 50% 50%,#000 62%,transparent 100%);
-  mask-image:radial-gradient(120% 100% at 50% 50%,#000 62%,transparent 100%);
-}
-.pack__pie{
-  position:relative;z-index:4;margin-top:auto;padding:.7rem 8% 0;
-  display:flex;flex-direction:column;align-items:center;gap:.28rem;
-  color:#15181F;text-align:center;
-}
-.pack__pie span{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(21,24,31,.72)}
-.pack__pie b{font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
-/* cremallera de abajo */
-.pack__cremallera{
-  position:absolute;left:0;right:0;bottom:0;height:11px;pointer-events:none;z-index:2;
-  background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(70,78,92,.35)),
-             repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 2px,rgba(120,128,142,.35) 2px 5px);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(70,78,92,.5);
-}
-/* la tira que se rasga, con pestaña — y su gemela: la mitad que ya has cortado */
-.pack__tira,.pack__caida{
-  position:absolute;left:0;right:0;top:0;height:13.5%;
-  background:linear-gradient(180deg,rgba(248,249,252,.99),rgba(196,201,212,.96));
-  clip-path:polygon(0 0,100% 0,100% 74%,93% 96%,86% 74%,79% 96%,72% 74%,65% 96%,58% 74%,51% 96%,44% 74%,37% 96%,30% 74%,23% 96%,16% 74%,9% 96%,2% 74%,0 74%);
-  box-shadow:inset 0 1px 0 #fff;
-  pointer-events:none;
-}
-.pack__tira{
-  z-index:6;
-  transform-origin:top center;
-  transition:transform .55s var(--muelle),opacity .3s ease;
-  touch-action:none;
-  display:flex;justify-content:center;
-}
-/* cortar con el dedo: la tira se parte por donde va el dedo. La mitad izquierda
-   se levanta separándose (esta capa), la derecha se queda quieta (.pack__tira) */
-.pack__caida{
-  z-index:7;opacity:0;
-  transform-origin:var(--corte,0px) 0;
-  transform:rotate(calc(var(--p,0) * 15deg)) translateY(calc(var(--p,0) * -13px));
-  box-shadow:inset 0 1px 0 #fff,0 10px 24px -6px rgba(0,0,0,.6);
-  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(var(--corte,0px) - .5px),transparent var(--corte,0px));
-  mask-image:linear-gradient(90deg,#000 0,#000 calc(var(--corte,0px) - .5px),transparent var(--corte,0px));
-  transition:opacity .12s linear;
-}
-.pack.cortando .pack__caida{opacity:1}
-.pack.cortando .pack__tira{
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,transparent calc(var(--corte,0px) - .5px),#000 var(--corte,0px));
-  mask-image:linear-gradient(90deg,transparent 0,transparent calc(var(--corte,0px) - .5px),#000 var(--corte,0px));
-}
-/* la grieta que va abriendo el dedo */
-.pack__corte{
-  position:absolute;top:0;left:0;width:7px;height:14%;z-index:9;opacity:0;pointer-events:none;
-  transform:translateX(calc(var(--corte,0px) - 3.5px));
-  background:linear-gradient(180deg,#fff,rgba(255,255,255,.72) 55%,rgba(224,178,92,.7));
-  box-shadow:0 0 12px rgba(255,244,220,.95);
-  clip-path:polygon(40% 0,70% 9%,35% 19%,65% 28%,30% 38%,70% 47%,35% 57%,65% 66%,30% 76%,60% 86%,40% 95%,45% 100%,55% 95%,45% 86%,70% 76%,40% 66%,70% 57%,35% 47%,65% 38%,40% 28%,75% 19%,45% 9%,55% 0);
-  transition:opacity .12s linear;
-}
-.pack.cortando .pack__corte{opacity:1}
-.pack__lengueta{
-  position:absolute;top:-1.15rem;left:50%;transform:translateX(-50%);z-index:8;
-  width:5.6rem;height:1.5rem;border-radius:.7rem .7rem 0 0;
-  background:linear-gradient(180deg,#FFFFFF,#CBD1DB 78%,#AEB5C2);
-  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(90,98,112,.4),0 -4px 14px rgba(0,0,0,.55),0 0 22px rgba(150,190,255,.35);
-  display:grid;place-items:center;color:#1A1D24;font-size:.82rem;line-height:1;font-weight:600;
-}
-.pack__lengueta b{display:grid;place-items:center}
-.pack__lengueta b svg{width:1rem;height:1rem;transform:translateY(-1px)}
-html.abierto .pack__lengueta{transform:translate(-50%,-150%) rotate(-8deg);opacity:0;transition:transform .5s var(--muelle),opacity .25s ease}
-/* mientras cortas, la pestaña se aparta */
-.pack.cortando .pack__lengueta{opacity:calc(1 - var(--p,0) * 1.6)}
-/* la flecha invita al gesto: sube y baja sola (solo mueve el icono, para no pisar
-   el transform que el dedo escribe en la pestaña durante el arrastre) */
-@media (prefers-reduced-motion:no-preference){
-  .pack__lengueta b{animation:lenguetaViva 2.4s ease-in-out infinite}
-}
-@keyframes lenguetaViva{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-html.abierto .pack__lengueta b{animation:none}
-/* el borde desgarrado que queda al abrir */
-.pack__desgarro{
-  position:absolute;left:0;right:0;top:0;height:12.5%;opacity:0;z-index:5;
-  background:linear-gradient(180deg,#E9ECF1 0%,#B7BECB 68%,rgba(183,190,203,0) 100%);
-  clip-path:polygon(0 0,100% 0,100% 46%,93% 80%,86% 46%,79% 80%,72% 46%,65% 80%,58% 46%,51% 80%,44% 46%,37% 80%,30% 46%,23% 80%,16% 46%,9% 80%,2% 46%,0 46%);
-  transition:opacity .3s ease .1s;
-}
-.pack__desgarro::after{
-  content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(224,178,92,.45);
-}
-/* estallido de luz */
-.fulgor{
-  position:absolute;left:50%;top:10%;width:70%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.4);
-  background:radial-gradient(circle,rgba(255,252,244,.98),rgba(190,150,255,.6) 32%,rgba(120,180,255,.35) 52%,rgba(120,180,255,0) 70%);
-  opacity:0;pointer-events:none;z-index:7;filter:blur(8px);
-}
-
-/* estado abierto */
-html.abierto .pack__tira{transform:translateY(-130%) rotate(-7deg);opacity:0}
-html.abierto .pack__desgarro{opacity:1}
-html.abierto .escena{animation:estallaPack .9s var(--ease) both}
-@keyframes estallaPack{
-  0%{transform:none;opacity:1}
-  38%{transform:scale(1.06);opacity:1}
-  100%{transform:scale(.86) translateY(-8%);opacity:0}
-}
-html.abierto .fulgor{animation:fulgor .85s ease-out both}
-@keyframes fulgor{
-  0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}
-  22%{opacity:1}
-  100%{opacity:0;transform:translate(-50%,-50%) scale(2.6)}
-}
-html.abierto .pista{opacity:0;transition:opacity .3s}
-/* la portada sale de flujo (NO colapsa en alto): si colapsara, reflowearía justo
-   debajo del reveal y las cartas se verían deslizarse mientras entran, además de
-   recortar el fulgor y la onda a media animación */
-html.abierto .portada{
-  position:absolute;left:0;right:0;top:0;z-index:6;
-  height:100svh;pointer-events:none;
-}
-/* y cuando el estallido ya terminó, fuera del árbol: nada de animaciones infinitas
-   ni de capas enormes con blur trabajando de fondo mientras se ven las cartas */
-html.cerrado .portada{display:none}
-html.abierto .escena{pointer-events:none}
-
-/* ── las cartas ────────────────────────────────────────── */
-.cartas{position:relative;z-index:2;outline:none;padding:clamp(2rem,5vh,3.4rem) clamp(1rem,3.5vw,2.4rem) clamp(1.2rem,3vh,2rem)}
-html.js:not(.abierto) .cartas{display:none}
-.cartas__ojo{
-  margin:0 auto clamp(1.4rem,3vh,2rem);max-width:80rem;
-  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
-  font-size:.58rem;letter-spacing:.30em;text-transform:uppercase;color:var(--marfil-3);
-  border-bottom:1px solid var(--linea);padding-bottom:.9rem;
-}
-.cartas__ojo b{color:var(--oro);font-weight:500;letter-spacing:.2em}
-.rejilla{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17.5rem),1fr));
-  gap:clamp(.8rem,1.8vw,1.3rem);max-width:80rem;margin:0 auto;align-items:start;
-}
-
-@media (min-width:1060px){.rejilla{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.carta{
-  position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;
-  border-radius:16px;padding:.5rem .5rem .05rem;
-  background:linear-gradient(168deg,#10141B 0%,#0A0D12 58%,#0D1117 100%);
-  overflow:hidden;
-  box-shadow:inset 0 0 0 1px rgba(247,243,234,.08),inset 0 1px 0 rgba(247,243,234,.10),0 18px 34px -22px rgba(0,0,0,.95);
-  transform:translateY(0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
-  transition:transform .45s var(--ease),box-shadow .45s var(--ease),background .4s;
-}
-/* mientras el puntero la está inclinando, sin transición: con .45s el giro va 450ms por
-   detrás del ratón y se siente pastoso. will-change solo al usarla, no 8 capas fijas */
-.carta.siguiendo{transition:box-shadow .45s var(--ease),background .4s}
-.carta:hover,.carta:focus-visible{will-change:transform}
-.carta:hover,.carta:focus-visible{
-  transform:translateY(-8px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
-  box-shadow:
-    inset 0 0 0 1px rgba(247,243,234,.16),
-    0 0 0 1px color-mix(in srgb,var(--tono,#888) 55%,transparent),
-    0 30px 60px -26px color-mix(in srgb,var(--tono,#000) 70%,transparent),
-    0 0 70px -24px color-mix(in srgb,var(--tono,#000) 90%,transparent);
-  z-index:3;
-}
-.carta:focus-visible{outline:2px solid var(--oro);outline-offset:4px}
-.carta:active{transform:translateY(-2px) scale(.993)}
-/* carta que NO se puede abrir: no da pista de clic ni se hunde al pulsarla */
-.carta--quieta{cursor:default}
-.carta--quieta:active{transform:translateY(-8px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
-
-.carta__ventana{
-  position:relative;overflow:hidden;border-radius:11px;aspect-ratio:1/1.03;
-  background:linear-gradient(158deg,color-mix(in srgb,var(--tono,#333) 88%,#fff) 0%,var(--tono,#333) 100%);
-  isolation:isolate;
-  box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),inset 0 0 40px rgba(0,0,0,.35);
-}
-.carta__material{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  mix-blend-mode:overlay;opacity:.60;
-  transform:scale(1.04);transition:transform .9s var(--ease),opacity .5s;
-}
-.carta:hover .carta__material{transform:scale(1.1);opacity:.72}
-.carta__brillo{
-  position:absolute;inset:-45%;pointer-events:none;mix-blend-mode:screen;opacity:0;transform:translateX(-62%);
-  background:linear-gradient(115deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 58%);
-  transition:opacity .3s;
-}
-.carta:hover .carta__brillo{opacity:.85;animation:barridoCarta 1.2s var(--ease)}
-@keyframes barridoCarta{from{transform:translateX(-62%)}to{transform:translateX(62%)}}
-.carta__glifo{position:absolute;inset:0;display:grid;place-items:center;color:#fff;filter:drop-shadow(0 4px 16px rgba(0,0,0,.45))}
-.carta__glifo::before{
-  content:'';position:absolute;inset:0;
-  background:radial-gradient(closest-side at 50% 50%,rgba(0,0,0,.34),rgba(0,0,0,0) 78%);
-}
-.carta__glifo svg{position:relative;width:44%;height:44%}
-
-.carta__pie{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.68rem .3rem .6rem}
-.carta__nombre{
-  font-size:.95rem;font-weight:500;letter-spacing:-.015em;line-height:1.16;color:var(--marfil);
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-}
-.carta__rasgo{
-  flex:none;font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;
-  color:var(--marfil-2);background:rgba(247,243,234,.07);padding:.24rem .46rem;border-radius:999px;white-space:nowrap;
-}
-.carta__meta{
-  display:flex;align-items:center;justify-content:space-between;gap:.5rem;
-  border-top:1px solid var(--linea);margin:0 .3rem;padding:.42rem 0 .58rem;
-  font-size:.6rem;letter-spacing:.1em;color:var(--marfil-3);font-variant-numeric:tabular-nums;
-}
-.carta__rareza{display:inline-flex;align-items:center;gap:.32rem}
-.carta__rareza::before{content:'';width:.38rem;height:.38rem;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
-.carta[data-rareza="rara"] .carta__rareza{color:#A18BFF}
-.carta[data-rareza="holo"] .carta__rareza{color:#6FD3E8}
-.carta[data-rareza="legendaria"] .carta__rareza{color:var(--oro)}
-
-.carta[data-rareza="rara"] .carta__ventana::before,
-.carta[data-rareza="holo"] .carta__ventana::before,
-.carta[data-rareza="legendaria"] .carta__ventana::before{
-  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.30);
-}
-.carta[data-rareza="legendaria"] .carta__ventana::before{
-  box-shadow:inset 0 0 0 1px rgba(255,226,168,.65),inset 0 0 28px rgba(224,178,92,.30);
-}
-.carta[data-rareza="legendaria"]{
-  background:linear-gradient(168deg,#1A1509 0%,#0C0A05 60%,#151007 100%);
-}
-.carta__cinta{
-  position:absolute;top:.8rem;right:.8rem;z-index:4;display:inline-flex;align-items:center;gap:.36rem;
-  background:rgba(10,12,16,.86);color:var(--oro);border:1px solid rgba(224,178,92,.35);
-  font-size:.5rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;
-  padding:.26rem .48rem;border-radius:999px;backdrop-filter:blur(6px);
-}
-.carta__cinta i{width:.3rem;height:.3rem;border-radius:50%;background:#57C27A;box-shadow:0 0 8px #57C27A;animation:late 2.4s infinite}
-/* cinta de algo cerrado: punto apagado y sin latido */
-.carta__cinta--cerrada{color:var(--marfil-2);border-color:rgba(247,243,234,.20)}
-.carta__cinta--cerrada i{background:var(--marfil-3);box-shadow:none;animation:none}
-
-/* entrada en escena */
-/* ── la apertura, por beats: salen, se voltean una a una y la rara hace pausa ── */
-html.abierto .carta{
-  animation-name:reparte;
-  animation-duration:.86s;
-  animation-timing-function:var(--ease);
-  animation-fill-mode:both;
-  animation-delay:calc(var(--i,0) * 95ms + 240ms);
-}
-@keyframes reparte{
-  0%{opacity:0;transform:translateY(46px) rotateY(74deg) rotate(-3deg) scale(.9)}
-  40%{opacity:1}
-  100%{opacity:1;transform:none}
-}
-/* el dorso: la carta sale de espaldas y se gira */
-.carta__dorso{
-  position:absolute;inset:0;z-index:5;border-radius:inherit;pointer-events:none;
-  background:
-    radial-gradient(60% 46% at 50% 30%,rgba(224,178,92,.14),rgba(224,178,92,0) 70%),
-    linear-gradient(160deg,#171C24 0%,#0A0C11 62%,#12161D 100%);
-  box-shadow:inset 0 0 0 1px rgba(224,178,92,.38),inset 0 0 0 6px rgba(10,12,17,.9);
-  display:grid;place-items:center;opacity:0;
-}
-.carta__dorso::before{
-  content:'DA';font-size:.7rem;font-weight:700;letter-spacing:.14em;color:rgba(224,178,92,.75);
-  border:1px solid rgba(224,178,92,.35);border-radius:50%;
-  width:1.7rem;aspect-ratio:1;display:grid;place-items:center;
-}
-html.abierto .carta__dorso{
-  animation-name:dorsoFuera;animation-duration:.86s;animation-fill-mode:both;
-  animation-delay:calc(var(--i,0) * 95ms + 240ms);animation-timing-function:linear;
-}
-@keyframes dorsoFuera{0%,40%{opacity:1}56%,100%{opacity:0}}
-/* la legendaria llega la última y con flash */
-html.abierto .carta[data-rareza="legendaria"]{
-  animation-delay:calc(var(--i,0) * 95ms + 520ms);
-  animation-duration:1.05s;
-}
-html.abierto .carta[data-rareza="legendaria"] .carta__dorso{
-  animation-delay:calc(var(--i,0) * 95ms + 520ms);
-}
-.carta__destello{
-  position:absolute;inset:-30%;z-index:6;pointer-events:none;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,240,200,.95),rgba(224,178,92,.55) 32%,rgba(224,178,92,0) 66%);
-  mix-blend-mode:screen;opacity:0;
-}
-html.abierto .carta[data-rareza="legendaria"] .carta__destello{
-  animation:destelloRaro 1.5s ease-out both;
-  animation-delay:calc(var(--i,0) * 95ms + 1200ms);
-}
-@keyframes destelloRaro{0%{opacity:0;transform:scale(.4)}18%{opacity:.95}100%{opacity:0;transform:scale(1.5)}}
-@media (prefers-reduced-motion:reduce){
-  html.abierto .carta,html.abierto .carta__dorso,html.abierto .carta__destello{animation:none!important;opacity:1}
-  .carta__dorso{display:none}
-}
-
-@media (max-width:600px){
-  .rejilla{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
-  .carta{padding:.36rem .36rem 0;border-radius:14px}
-  .carta__ventana{border-radius:9px;aspect-ratio:1/1.12}
-  .carta__pie{padding:.5rem .14rem .45rem;flex-direction:column;align-items:flex-start;gap:.24rem}
-  .carta__nombre{font-size:.8rem}
-  .carta__rasgo{display:none}
-  .carta__meta{font-size:.52rem;margin:0 .14rem;padding:.36rem 0 .44rem}
-  .carta__cinta{top:.45rem;right:.45rem;font-size:.42rem;padding:.18rem .36rem;letter-spacing:.1em}
-  .cartas__ojo{font-size:.52rem;letter-spacing:.22em}
-  .pack{height:clamp(17rem,52svh,24rem)}
-}
-@media (max-width:359px){.rejilla{grid-template-columns:1fr}}
-
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
-}
-
-.noscript{position:relative;z-index:2;padding:0 clamp(1rem,3.5vw,2.4rem) 3rem;max-width:80rem;margin:0 auto}
-.noscript ul{list-style:none;margin:.7rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
-.noscript a{display:inline-block;padding:.5rem .85rem;border-radius:999px;border:1px solid var(--linea);text-decoration:none;font-size:.85rem;color:var(--marfil-2)}
-
-/* ── capa de efectos: lo que lo hace parecer un objeto ── */
-.escena{animation:flota 9s ease-in-out infinite}
-@keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-/* el reflejo que sigue al ratón: la señal de que es lámina */
-.pack__luz{
-  position:absolute;inset:0;z-index:3;border-radius:12px;pointer-events:none;
-  background:radial-gradient(40% 46% at var(--mx,30%) var(--my,16%),
-    rgba(255,255,255,.85),rgba(255,255,255,.16) 46%,rgba(255,255,255,0) 74%);
-  mix-blend-mode:screen;opacity:.5;transition:opacity .35s;
-}
-.pack:hover .pack__luz{opacity:.9}
-/* un reflejo que pasa solo cada pocos segundos */
-.pack__reflejo{
-  position:absolute;inset:-40%;pointer-events:none;mix-blend-mode:screen;opacity:0;
-  background:linear-gradient(112deg,rgba(255,255,255,0) 44%,rgba(255,255,255,.7) 50%,rgba(255,255,255,0) 56%);
-  animation:reflejoAuto 7s ease-in-out infinite;
-}
-@keyframes reflejoAuto{
-  0%,58%{opacity:0;transform:translateX(-75%)}
-  68%{opacity:.85}
-  100%{opacity:0;transform:translateX(75%)}
-}
-/* el portal gira: dos copias mezcladas en screen */
-.pack__arte-giro{
-  position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;
-  opacity:.34;mix-blend-mode:screen;animation:giraPortal 64s linear infinite;
-  -webkit-mask-image:radial-gradient(closest-side,#000 42%,transparent 76%);
-  mask-image:radial-gradient(closest-side,#000 42%,transparent 76%);
-}
-@keyframes giraPortal{to{transform:rotate(360deg)}}
-/* cremalleras con dientes redondeados */
-.pack__cremallera{
-  height:13px;
-  background:repeating-linear-gradient(90deg,rgba(255,255,255,.95) 0 2px,rgba(146,154,168,.55) 2px 4px);
-  box-shadow:inset 0 2px 0 rgba(255,255,255,.9),inset 0 -2px 2px rgba(60,68,84,.45);
-}
-.pack__tira::before{
-  content:'';position:absolute;left:0;right:0;top:0;height:12px;z-index:1;
-  background:repeating-linear-gradient(90deg,rgba(255,255,255,.95) 0 2px,rgba(146,154,168,.5) 2px 4px);
-  box-shadow:inset 0 2px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(90,98,112,.4);
-}
-@media (prefers-reduced-motion:reduce){
-  .escena{animation:none}
-  .pack__reflejo,.pack__arte-giro{animation:none;opacity:.18}
-}
-
-/* ── la apertura: luz, no purpurina ── */
-.fulgor{
-  position:absolute;left:50%;top:9%;width:86%;aspect-ratio:1;
-  transform:translate(-50%,-50%) scale(.25);
-  background:radial-gradient(circle,rgba(255,253,246,1) 0%,rgba(210,190,255,.75) 26%,rgba(140,180,255,.35) 48%,rgba(140,180,255,0) 72%);
-  opacity:0;pointer-events:none;z-index:9;filter:blur(10px);
-}
-html.abierto .fulgor{animation:fulgor .95s cubic-bezier(.2,.7,.2,1) both}
-@keyframes fulgor{
-  0%{opacity:0;transform:translate(-50%,-50%) scale(.25)}
-  14%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}
-  100%{opacity:0;transform:translate(-50%,-50%) scale(2.1)}
-}
-/* la onda: el aire que empuja el sobre al abrirse */
-.onda{
-  position:absolute;left:50%;top:11%;width:44%;aspect-ratio:1;z-index:8;pointer-events:none;
-  border-radius:50%;border:2px solid rgba(255,252,246,1);
-  box-shadow:0 0 34px rgba(200,210,255,.9),inset 0 0 30px rgba(255,255,255,.75);
-  opacity:0;transform:translate(-50%,-50%) scale(.2);
-}
-html.abierto .onda{animation:onda 1s ease-out both}
-html.abierto .onda:nth-of-type(2){animation-delay:.12s}
-@keyframes onda{
-  0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}
-  12%{opacity:.9}
-  100%{opacity:0;transform:translate(-50%,-50%) scale(2.5)}
-}
-/* el haz que sale del desgarro */
-.rayo{
-  position:absolute;left:50%;top:0;width:34%;height:74%;z-index:7;pointer-events:none;
-  transform:translate(-50%,-40%) scaleY(.3);transform-origin:top center;
-  background:linear-gradient(180deg,rgba(255,252,244,.9),rgba(200,190,255,.40) 34%,rgba(160,180,255,0) 78%);
-  clip-path:polygon(36% 0,64% 0,100% 100%,0 100%);
-  filter:blur(4px);opacity:0;
-}
-html.abierto .rayo{animation:rayo .8s ease-out both}
-@keyframes rayo{
-  0%{opacity:0;transform:translate(-50%,-40%) scaleY(.25)}
-  18%{opacity:.95;transform:translate(-50%,-46%) scaleY(1)}
-  100%{opacity:0;transform:translate(-50%,-52%) scaleY(1.15)}
-}
-@media (prefers-reduced-motion:reduce){
-  .fulgor,.onda,.rayo{display:none}
-}
-
-
-
-/* rejilla flexible: con siete cartas la última fila queda centrada, no coja */
-.rejilla{
-  display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;
-  gap:clamp(.9rem,1.8vw,1.35rem);max-width:80rem;margin:0 auto;
-}
-.rejilla>.carta{flex:0 1 clamp(14.5rem,21.5vw,18.4rem);min-width:0}
-@media (min-width:1060px){.rejilla{grid-template-columns:none}}
-
-.carta__meta{font-size:.72rem;letter-spacing:.09em;color:rgba(247,243,234,.68);padding:.5rem 0 .62rem}
-.carta__rareza{font-size:.72rem}
-.carta[data-rareza="comun"] .carta__rareza{color:#A9BACD}
-.carta[data-rareza="rara"] .carta__rareza{color:#C6B3FF}
-.carta[data-rareza="legendaria"] .carta__rareza{color:#F2D69B}
-.carta[data-rareza="rara"]{border-color:rgba(198,179,255,.45)}
-.carta[data-rareza="legendaria"]{
-  border-color:#F0CF8F;
-  box-shadow:inset 0 0 0 1px rgba(255,244,214,.22),0 0 42px -14px rgba(224,178,92,.65),0 18px 34px -22px rgba(0,0,0,.95);
-}
-.carta[data-rareza="legendaria"] .carta__ventana::after{opacity:.72}
-.carta__nombre{font-size:.95rem}
-.carta__tipo{display:none}
-
-.pie-sitio{
-  position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;
-  align-items:center;justify-content:center;text-align:center;
-  padding:clamp(1.6rem,4vh,2.6rem) 1.4rem clamp(2.2rem,6vh,3.4rem);
-  font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,243,234,.42);
-  border-top:1px solid rgba(224,178,92,.14);max-width:64rem;margin:clamp(.4rem,1.5vh,1rem) auto 0;
-}
-.pie-sitio b{color:var(--oro);font-weight:600;letter-spacing:.16em}
-.pie-sitio .corazon{width:.72em;height:.72em;color:#E0655F;vertical-align:-.05em;margin:0 .12em}
-
-/* arte dorado de la carta (sin imagen): rayos que giran + núcleo de luz */
-.pack__carta-arte{position:absolute;inset:0;overflow:hidden;border-radius:2px;
-  background:radial-gradient(closest-side at 50% 48%,#fffdf2 0%,#ffeab0 14%,#f6cd76 34%,#c9962f 62%,#6b4a12 88%,#3a2606 100%)}
-.arte-rayos{position:absolute;inset:-40%;display:block;
-  background:repeating-conic-gradient(from 0deg at 50% 50%,
-    rgba(255,250,230,.85) 0deg 3deg, rgba(255,250,230,0) 3deg 9deg,
-    rgba(255,236,175,.55) 9deg 11deg, rgba(255,236,175,0) 11deg 18deg);
-  mix-blend-mode:screen;opacity:.75;animation:girarArte 46s linear infinite;
-  -webkit-mask-image:radial-gradient(closest-side,#000 12%,rgba(0,0,0,.65) 48%,transparent 78%);
-  mask-image:radial-gradient(closest-side,#000 12%,rgba(0,0,0,.65) 48%,transparent 78%);
-}
-.arte-nucleo{position:absolute;left:50%;top:48%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);
-  border-radius:50%;display:block;
-  background:radial-gradient(closest-side,#fff 0%,#fff6d8 26%,rgba(255,220,140,.85) 46%,rgba(255,196,90,.28) 68%,rgba(255,180,60,0) 100%);
-  filter:blur(.3px);box-shadow:0 0 26px rgba(255,224,150,.75)}
-.arte-brillo{position:absolute;inset:-30%;display:block;
-  background:linear-gradient(112deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.9) 48%,rgba(255,248,220,.6) 53%,rgba(255,255,255,0) 62%);
-  mix-blend-mode:screen;transform:translateX(-80%);animation:barridoArte 5.6s ease-in-out infinite}
-@keyframes girarArte{to{transform:rotate(360deg)}}
-@keyframes barridoArte{0%,62%{transform:translateX(-80%)}82%{transform:translateX(80%)}100%{transform:translateX(80%)}}
-@media (prefers-reduced-motion:reduce){.arte-rayos,.arte-brillo{animation:none}}
-/* la carta que va dentro del sobre (como en los sobres de verdad) */
-.pack__arte{width:88%;aspect-ratio:.82;margin:.1rem 0 .3rem;background:none;box-shadow:none;overflow:visible;display:flex;align-items:center;justify-content:center}
-.pack__arte::after{display:none}
-.pack__carta{
-  position:relative;width:78%;aspect-ratio:.715;border-radius:9px;padding:5px;
-  display:flex;flex-direction:column;gap:4px;transform:rotate(-4.5deg);
-  background:linear-gradient(150deg,#fbe7a8 0%,#e0b25c 26%,#a8812f 54%,#f3d992 80%,#b9963c 100%);
-  box-shadow:0 18px 30px -12px rgba(0,0,0,.7),0 0 26px -6px rgba(224,178,92,.5);
-}
-.pack__carta-filo,.pack__carta-pie{
-  display:flex;align-items:center;justify-content:space-between;gap:.3rem;
-  background:linear-gradient(168deg,#24272f,#14161c);border-radius:3px;padding:.2rem .34rem;
-  font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;color:#f7f3ea;
-}
-.pack__carta-filo i{font-style:normal;font-weight:700;letter-spacing:.06em}
-.pack__carta-filo b{color:#8FD6A1;font-size:.5rem}
-.pack__carta-ventana{
-  position:relative;flex:1;border-radius:3px;overflow:hidden;
-  box-shadow:inset 0 0 0 2px rgba(224,178,92,.85);
-  background:#120d18;
-}
-.pack__carta-ventana img{width:100%;height:100%;object-fit:cover;display:block;
-  -webkit-mask-image:none;mask-image:none}
-.pack__carta-ventana::after{
-  content:'';position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.5;
-  background:repeating-linear-gradient(112deg,rgba(255,255,255,.65) 0 2px,rgba(255,255,255,0) 2px 8px);
-}
-.pack__carta-pie{color:#e0b25c;font-weight:700}
-/* la pestaña de la tira, en oro (era blanca) */
-.pack__lengueta{background:linear-gradient(180deg,#fdf4d8,#d9b26c)!important;box-shadow:0 4px 10px rgba(0,0,0,.4),inset 0 1px 0 #fff8e4!important}
-/* el pie del sobre: más grande y con más contraste */
-.pack__pie{padding:.45rem 7% .2rem;gap:.28rem}
-.pack__pie span{font-size:.66rem;letter-spacing:.18em;color:#241804;text-shadow:0 1px 0 rgba(255,249,231,.55)}
-.pack__pie b{font-size:.78rem;letter-spacing:.1em;color:#1a1202;text-shadow:0 1px 0 rgba(255,249,231,.55)}
-/* ══════════════════════════════════════════════════════════
-   v2 — el sobre pasa a booster de foil dorado: crimp arriba
-   y abajo, anillos, ventana de carta con marco de oro
-   ══════════════════════════════════════════════════════════ */
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-
-.pack{aspect-ratio:.62}
-.pack__cuerpo{
-  background:
-    repeating-linear-gradient(90deg,rgba(60,40,10,.42) 0 2px,rgba(255,247,222,.62) 2px 6px) bottom/100% 7.5% no-repeat,
-    radial-gradient(130% 92% at 50% 6%,#f9e3b8 0%,#e6c184 22%,#c09447 56%,#6a4a15 100%);
-  box-shadow:
-    inset 0 0 0 1px rgba(72,50,14,.5),
-    inset 0 0 80px rgba(58,40,10,.5),
-    0 40px 52px -18px rgba(0,0,0,.85),
-    0 10px 22px -10px rgba(0,0,0,.6);
-}
-.pack__aro{
-  background:
-    radial-gradient(closest-side at 50% 40%,
-      rgba(255,255,255,.50) 0 1.6%,transparent 2.2% 8%,
-      rgba(255,255,255,.34) 8.6% 9.2%,transparent 9.8% 16.5%,
-      rgba(255,255,255,.24) 17% 17.6%,transparent 18.2% 27%,
-      rgba(255,255,255,.14) 27.6% 28.2%,transparent 28.8%),
-    conic-gradient(from 196deg at 50% -4%,#ffeab9,#fff8e4,#d9ab5c,#fff2cd,#ffeab9);
-  mix-blend-mode:overlay;opacity:.88;
-}
-.pack__serie{color:#3a2708;font-size:clamp(.72rem,1.9vh,.86rem);letter-spacing:.34em;text-indent:.34em;opacity:.9}
-.pack__marca{
-  position:relative;z-index:4;margin:.1rem 0 .5rem;padding:0 8%;
-  display:flex;flex-direction:column;align-items:center;gap:.2rem;text-align:center;pointer-events:none;
-}
-.pack__marca b{
-  font-size:clamp(2.1rem,6.6vh,2.9rem);font-weight:700;line-height:.95;letter-spacing:-.015em;
-  color:#fdf8ea;text-shadow:0 2px 12px rgba(58,38,6,.55),0 1px 0 rgba(90,62,18,.5);
-}
-.pack__marca i{
-  font-style:normal;font-size:.56rem;letter-spacing:.26em;text-transform:uppercase;
-  color:rgba(60,40,8,.8);font-weight:600;
-}
-.pack__arte{
-  width:86%;aspect-ratio:.9;margin:0 0 .2rem;border-radius:9px;
-  box-shadow:
-    0 0 0 2px #f6dc9f,
-    0 0 0 4px #8a6522,
-    0 20px 34px -14px rgba(0,0,0,.75),
-    inset 0 0 34px rgba(0,0,0,.45);
-  background:#1a1206;
-}
-.pack__arte::before{
-  content:'';position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:overlay;
-  background:repeating-linear-gradient(112deg,rgba(255,255,255,.5) 0 2px,rgba(255,255,255,0) 2px 9px);
-}
-.pack__arte img{filter:saturate(1.06) contrast(1.02)}
-.pack__pie{color:#2a1c05;padding:.5rem 8% .55rem}
-.pack__pie span,.pack__pie b{color:rgba(42,28,5,.8);text-shadow:0 1px 0 rgba(255,246,214,.5)}
-.pack__cremallera{display:none}
-/* la tira que se rasga, en oro */
-.pack__tira,.pack__caida{
-  background:linear-gradient(180deg,#fdf4d8,#e6c887 58%,#b58c3c);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 5px 12px rgba(0,0,0,.35);
-}
-.pack__caida{filter:brightness(.94)}
-.pack__lengueta b{color:#3a2708}
-.pack__desgarro,.pack__corte{background:rgba(255,247,222,.9)}
-
-/* ── las cartas: marco de oro y ventana holográfica ── */
-.carta{
-  border:2px solid rgba(224,178,92,.5);
-  background:linear-gradient(168deg,#181207 0%,#0b0805 58%,#120d07 100%);
-  box-shadow:inset 0 0 0 1px rgba(255,240,205,.07),0 18px 34px -22px rgba(0,0,0,.95);
-}
-.carta:hover,.carta:focus-visible{
-  border-color:rgba(240,207,143,.95);
-  box-shadow:
-    inset 0 0 0 1px rgba(255,244,214,.16),
-    0 0 0 1px rgba(240,207,143,.5),
-    0 30px 60px -26px rgba(0,0,0,.9),
-    0 0 60px -22px rgba(224,178,92,.55);
-}
-.carta[data-rareza="legendaria"]{border-color:rgba(240,207,143,.85)}
-.carta__ventana{
-  border-radius:8px;
-  box-shadow:inset 0 0 0 2px rgba(224,178,92,.7),inset 0 0 40px rgba(0,0,0,.45);
-}
-.carta__ventana::after{
-  content:'';position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;
-  mix-blend-mode:soft-light;opacity:.5;
-  background:linear-gradient(135deg,#ff9ad5 0%,#ffd59a 22%,#a8f0c6 44%,#9ad8ff 66%,#c8a8ff 88%,#ff9ad5 100%);
-}
-.carta__pie{padding:.62rem .35rem .5rem;gap:.45rem;align-items:flex-start}
-.carta__nombre{font-size:.9rem;font-weight:600;letter-spacing:-.01em}
-.carta__tipo{font-style:normal;color:var(--oro);margin-right:.32rem;font-size:.78rem}
-.carta__pv{
-  flex:none;font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;
-  color:rgba(247,243,234,.62);border:1px solid rgba(224,178,92,.4);border-radius:4px;
-  padding:.18rem .38rem;white-space:nowrap;font-variant-numeric:tabular-nums;
-}
-.carta__pv b{color:#8FD6A1;font-size:.62rem}
-.carta__meta{border-top:1px solid rgba(224,178,92,.22);color:rgba(247,243,234,.46)}
-.cartas__ojo b{color:var(--oro)}
-@media (prefers-reduced-motion:reduce){
-  .pack__aro,.carta__ventana::after{opacity:.35}
-}
+  .aviso{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9;max-width:340px;
+    background:rgba(10,11,15,.95);border:1px solid rgba(224,178,92,.4);border-radius:14px;padding:22px;
+    font-size:14px;line-height:1.5;text-align:center;display:none}
+  .sin3d{color:rgba(247,243,234,.4);font-size:11.5px;text-decoration:none;border-bottom:1px solid rgba(247,243,234,.18);padding-bottom:2px;white-space:nowrap}
+  .sin3d:hover{color:var(--oro-claro);border-color:rgba(224,178,92,.5)}
+  @media (max-width:760px){.sin3d .largo{display:none}}
+  .sin3d:hover{color:var(--oro-claro)}
+  .solo-lectores{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .solo-lectores-fijo{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:18px;background:#0A0C11;border-top:1px solid rgba(224,178,92,.3)}
+  .solo-lectores-fijo ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .solo-lectores-fijo a{color:var(--oro-claro);text-decoration:none;border:1px solid rgba(224,178,92,.35);border-radius:999px;padding:8px 14px;font-size:13px}
+  @media (max-width:760px){
+    .hud{padding:16px 15px 18px}
+    .pie{flex-direction:column;align-items:flex-start;gap:14px}
+    h1{max-width:13ch;font-size:clamp(27px,7.6vw,38px)}
+    .cta{padding:13px 22px;font-size:12px}
+    .rasga{top:12%}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
-<div class="ambiente" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+<canvas id="lienzo" aria-label="Sobre dorado tridimensional. Arrastra el dedo por el borde para rasgarlo."></canvas>
+<div class="atmosfera"></div><div class="grano"></div>
 
-<main>
-  <h1 class="sr-only">Siete cartas, un solo sitio</h1>
-  <section class="portada" id="portada">
-    <div class="escena">
-      <button class="pack" id="pack" type="button" aria-expanded="false" aria-controls="cartas" aria-label="Abrir el sobre y ver las cartas: toca, desliza hacia arriba o corta la tira con el dedo">
-        <span class="pack__cuerpo">
-          <span class="pack__aro" aria-hidden="true"></span>
-          <span class="pack__luz" aria-hidden="true"></span>
-          <span class="pack__reflejo" aria-hidden="true"></span>
-          <span class="pack__brillo" aria-hidden="true"></span>
-          <span class="pack__serie">serie 01</span>
-          <span class="pack__marca" aria-hidden="true"><b>Ntizar</b><i>davidantizar.com</i></span>
-          <span class="pack__arte">
-            <span class="pack__carta">
-              <span class="pack__carta-filo"><i>Portada</i><b>PV 8H</b></span>
-              <span class="pack__carta-ventana">
-                <span class="pack__carta-arte" aria-hidden="true">
-                  <i class="arte-rayos"></i>
-                  <i class="arte-nucleo"></i>
-                  <i class="arte-brillo"></i>
-                </span>
-              </span>
-              <span class="pack__carta-pie">★ Legendaria · la web</span>
-            </span>
-          </span>
-          <span class="pack__pie" aria-hidden="true">
-            <span>7 cartas · 1 legendaria</span>
-            <b>desliza ↑ o corta la tira</b>
-          </span>
-          <span class="pack__cremallera" aria-hidden="true"></span>
-        </span>
-        <span class="pack__desgarro" aria-hidden="true"></span>
-        <span class="pack__tira" aria-hidden="true"></span>
-        <span class="pack__caida" aria-hidden="true"></span>
-        <span class="pack__corte" aria-hidden="true"></span>
-        <span class="pack__lengueta" aria-hidden="true"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 12l6-6 6 6"/></svg></b></span>
-        <span class="fulgor" aria-hidden="true"></span>
-        <span class="onda" aria-hidden="true"></span>
-        <span class="rayo" aria-hidden="true"></span>
-      </button>
-    </div>
-  </section>
-
-  <section class="cartas" id="cartas" tabindex="-1">
-    <p class="cartas__ojo"><span>serie 01 — siete cartas</span><b>un solo sitio</b></p>
-    <div class="rejilla" id="rejilla"></div>
-  </section>
-
-  <footer class="pie-sitio">
-    <span>Serie 01 — siete cartas</span>
-    <b>davidantizar.com</b>
-  </footer>
-</main>
-
-<noscript>
-  <div class="noscript">
-    <ul>
-      <li><a href="https://www.linkedin.com/in/davidantizar/">LinkedIn</a></li>
-      <li><a href="https://www.instagram.com/DNtizar/">Instagram</a></li>
-      <li><a href="https://x.com/DNtizar">X</a></li>
-      <li><a href="mailto:dantizar@gmail.com">Escríbeme</a></li>
-      <li><a href="https://github.com/Ntizar?tab=repositories">GitHub</a></li>
-      <li><a href="https://kit72h.com/">Kit72h</a></li>
-      <li><a href="https://www.amazon.es/dp/B0CP8HS3TZ?tag=ntizar-21">El poni de Von der Leyen</a></li>
-    </ul>
+<header class="hud">
+  <div class="cab">
+    <div class="marca">Ntizar<small>davidantizar.com</small></div>
+    <div class="pilula"><i></i><span id="estado">Booster cerrado</span></div>
+    <a class="sin3d" href="clasico.html" title="Versión sin 3D, con el mazo en HTML"><span class="largo">versión </span>clásica</a>
   </div>
-</noscript>
+  <div class="pie">
+    <div>
+      <h1 id="titulo">Rásgalo.<br>Siete <em>puertas</em>.</h1>
+      <p class="sub" id="sub">Arrastra el dedo por el borde del sobre, como quien abre un sobre de verdad.</p>
+    </div>
+    <button class="cta" id="cta">Rasgar el sobre
+      <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+</header>
 
+<div class="rasga" id="rasga">
+  <div class="t">Arrastra de izquierda a derecha</div>
+  <div class="f"><i></i><span>rasga aquí</span><i class="b"></i></div>
+  <span class="flecha">→</span>
+</div>
+
+<aside class="ficha" id="ficha" aria-live="polite">
+  <button class="x" id="fichaX" aria-label="Cerrar">×</button>
+  <div class="k" id="fK"></div>
+  <h3 id="fH"></h3>
+  <p id="fP"></p>
+  <a id="fA" href="#">Abrir puerta <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
+</aside>
+
+<div class="contador" id="contador"><b id="cNum">1</b> / 7 · toca otra</div>
+<nav class="solo-lectores" aria-label="Puertas del sitio"><ul id="lectores"></ul></nav>
+<div class="aviso" id="aviso"></div>
+<noscript><nav class="solo-lectores-fijo" aria-label="Puertas del sitio"><ul>
+<li><a href="https://www.linkedin.com/in/davidantizar/">LinkedIn</a></li>
+<li><a href="https://www.instagram.com/DNtizar/">Instagram</a></li>
+<li><a href="https://x.com/DNtizar">X</a></li>
+<li><a href="mailto:dantizar@gmail.com">Escríbeme</a></li>
+<li><a href="https://github.com/Ntizar?tab=repositories">GitHub</a></li>
+<li><a href="https://kit72h.com/">Kit72h</a></li>
+<li><a href="https://www.amazon.es/dp/B0CP8HS3TZ?tag=ntizar-21">El poni de Von der Leyen</a></li>
+</ul></nav></noscript>
+
+<script src="assets/js/three.min.js"></script>
+<script>window.CARTA_BASE = "assets/"; window.CLASSIC_FALLBACK = "clasico.html";</script>
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/carta.js"></script>
 <script>
-document.documentElement.classList.add('js');
+(() => {
+  'use strict';
+  const MAZO = window.MAZO;
+  const esMovil = () => innerWidth < 760;
+  document.getElementById('lectores').innerHTML =
+    MAZO.map(d => `<li><a href="${d.url}"${d.ext?' target="_blank" rel="noopener"':''}>${d.nombre}</a></li>`).join('');
 
-/* las fuentes de las cartas (500/600/700) viven en un subárbol display:none, así que el
-   navegador no las pide hasta abrir: se fuerzan AHORA para que el reveal no cambie de letra */
-if (document.fonts && document.fonts.load) {
-  ['500 16px "Space Grotesk"','600 16px "Space Grotesk"','700 16px "Space Grotesk"']
-    .forEach(f => document.fonts.load(f).catch(() => {}));
-}
+  const aviso = t => { const a = document.getElementById('aviso'); a.textContent = t; a.style.display = 'block'; };
+  const irClasica = () => { if (window.CLASSIC_FALLBACK) setTimeout(() => location.replace(window.CLASSIC_FALLBACK), 900); };
+  if (!window.THREE) { aviso('No se pudo cargar la escena. Abriendo la versión sin 3D…'); irClasica(); return; }
+  const lienzo = document.getElementById('lienzo');
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas: lienzo, antialias: !esMovil(), alpha: false }); }
+  catch (e) { aviso('Este navegador no puede pintar la escena. Abriendo la versión sin 3D…'); irClasica(); return; }
+  renderer.shadowMap.enabled = false;   // no hay superficie que reciba sombra: sólo auto-sombreado y artefactos
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.06;
 
-/* ══════════════════════════════════════════════════════════
-   LAS CARTAS — añade un objeto y sale su carta sola
-   rareza: "comun" | "rara" | "holo" | "legendaria"
-   ══════════════════════════════════════════════════════════ */
-const GLIFOS = {
-  linkedin:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM2.4 21h5.16V9.5H2.4V21zm8.1 0h5.16v-6.2c0-1.65.31-3.25 2.36-3.25 2.02 0 2.05 1.9 2.05 3.36V21h5.16v-7.1c0-4.48-.96-7.05-5.35-7.05-2.17 0-3.63 1.2-4.22 2.33h-.07V9.5h-4.95V21z"/></svg>',
-  github:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>',
-  x:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644z"/></svg>',
-  instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.05" fill="currentColor" stroke="none"/></svg>',
-  correo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.8" y="5.2" width="18.4" height="13.6" rx="2.4"/><path d="m3.6 6.7 8.4 6.3 8.4-6.3"/></svg>',
-  kit72h:'<svg viewBox="0 0 24 24"><text x="12" y="16.2" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10.2" font-weight="600" letter-spacing="-0.5" fill="currentColor">72h</text></svg>',
-  libro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4.2 5.1A2.1 2.1 0 0 1 6.3 3h13.5v15.9H6.3a2.1 2.1 0 0 0-2.1 2.1V5.1Z"/><path d="M4.2 18.9V21h15.6"/><path d="M8.2 7.2h7"/></svg>',
-};
+  const escena = new THREE.Scene();
+  escena.background = new THREE.Color('#05070A');
+  escena.fog = new THREE.FogExp2('#05070A', 0.05);
+  const camara = new THREE.PerspectiveCamera(36, innerWidth / innerHeight, 0.1, 120);
+  camara.position.set(0, 0.1, 7.0);
+  const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const SECCIONES = [
-  { id:'linkedin', nombre:'LinkedIn', rasgo:'profesional', pv:6, tipo:'◆',
-    url:'https://www.linkedin.com/in/davidantizar/', ext:true,
-    tono:'#1E6FC4', rareza:'comun', material:'linkedin', alt:'Cubo de cristal azul cobalto' },
-  { id:'instagram', nombre:'Instagram', rasgo:'vida', pv:7, tipo:'●',
-    url:'https://www.instagram.com/DNtizar/', ext:true,
-    tono:'#B0346F', rareza:'comun', material:'instagram', alt:'Papel holográfico arrugado' },
-  { id:'x', nombre:'X', rasgo:'conversación', pv:8, tipo:'✦',
-    url:'https://x.com/DNtizar', ext:true,
-    tono:'#5A6070', rareza:'comun', material:'x', alt:'Monolito de vidrio negro' },
-  { id:'correo', nombre:'Escríbeme', rasgo:'contacto', pv:5, tipo:'▲',
-    url:'mailto:dantizar@gmail.com', ext:false,
-    tono:'#8A6A3E', rareza:'comun', material:'archivo', glifo:'correo', alt:'Fajo de hojas sepia' },
-  { id:'github', nombre:'GitHub', rasgo:'código', pv:6, tipo:'◆',
-    url:'https://github.com/Ntizar?tab=repositories', ext:true,
-    tono:'#4A5464', rareza:'rara', material:'github', alt:'Esfera de grafito con anillo de cromo' },
-  { id:'kit72h', nombre:'Kit72h', rasgo:'producto', pv:3, tipo:'▲',
-    url:'https://kit72h.com/', ext:true,
-    tono:'#C01630', rareza:'rara', material:'kit72h', alt:'Caja roja con franja crema' },
-  { id:'libro', nombre:'El poni de Von der Leyen', rasgo:'libro', pv:4, tipo:'✦',
-    url:'https://www.amazon.es/dp/B0CP8HS3TZ?tag=ntizar-21', ext:true,
-    tono:'#0E4230', rareza:'legendaria', material:'libro', alt:'Libro de tela verde con cantos de papel' }
-];
+  /* ---------------- luces ---------------- */
+  escena.add(new THREE.HemisphereLight('#ffeccb', '#08090d', 0.9));
+  const key = new THREE.DirectionalLight('#fff2d0', 3.0); key.position.set(2.2, 3.4, 4.0);
+  escena.add(key);
+  const rim = new THREE.DirectionalLight('#8fb0ff', 0.75); rim.position.set(-3.4, 0.8, -2.6); escena.add(rim);
+  const foco = new THREE.PointLight('#E0B25C', 14, 18, 2); foco.position.set(0, -0.4, 2.6); escena.add(foco);
 
-const RAREZAS = { comun:'común', rara:'rara', holo:'holo rara', legendaria:'legendaria' };
-const rejilla = document.getElementById('rejilla');
-const total = String(SECCIONES.length).padStart(2,'0');
+  /* ---------------- textura del sobre ---------------- */
+  const SW = 900, SH = 1260;
+  function texturaSobre() {
+    const c = document.createElement('canvas'); c.width = SW; c.height = SH;
+    const g = c.getContext('2d');
 
-rejilla.innerHTML = SECCIONES.map((s,i) => {
-  const num = String(i+1).padStart(2,'0');
-  /* una sección sin url NO se puede abrir: se queda en el mazo como <div>, nunca como <a> */
-  const etiqueta = `class="carta${s.url ? '' : ' carta--quieta'}" data-rareza="${s.rareza}" data-id="${s.id}" style="--i:${i};--tono:${s.tono}" aria-label="${s.nombre} — ${s.rasgo}"`;
-  const abre = s.url
-    ? `<a ${etiqueta} href="${s.url}"${s.ext ? ' target="_blank" rel="noopener"' : ''}>`
-    : `<div ${etiqueta}>`;
-  return abre + `
-    ${s.cinta ? `<span class="carta__cinta${s.cintaCerrada ? ' carta__cinta--cerrada' : ''}"><i aria-hidden="true"></i>${s.cinta}</span>` : ''}
-    <span class="carta__dorso" aria-hidden="true"></span>
-    <span class="carta__destello" aria-hidden="true"></span>
-    <span class="carta__ventana">
-      <img class="carta__material" src="assets/cartas/${s.material}.webp" alt="${s.alt}" width="720" height="720" decoding="async">
-      <span class="carta__glifo" aria-hidden="true">${GLIFOS[s.glifo || s.material] || ''}</span>
-      <span class="carta__brillo" aria-hidden="true"></span>
-    </span>
-    <span class="carta__pie">
-      <span class="carta__nombre"><i class="carta__tipo" aria-hidden="true">${s.tipo}</i>${s.nombre}</span>
-      <span class="carta__pv">PV <b>${s.pv}</b></span>
-    </span>
-    <span class="carta__meta">
-      <span>N.º ${num}/${total}</span>
-      <span class="carta__rareza">${RAREZAS[s.rareza]}</span>
-    </span>
-  ` + (s.url ? '</a>' : '</div>');
-}).join('');
+    const foil = g.createLinearGradient(0, 0, SW, SH);
+    foil.addColorStop(0, '#ffeeb8'); foil.addColorStop(.16, '#e6c375');
+    foil.addColorStop(.34, '#a8812f'); foil.addColorStop(.5, '#f8e6ae');
+    foil.addColorStop(.66, '#8f6c22'); foil.addColorStop(.84, '#e8c882'); foil.addColorStop(1, '#fff3c9');
+    g.fillStyle = foil; g.fillRect(0, 0, SW, SH);
 
-/* ── el sobre: rasgar ─────────────────────────────────── */
-const pack = document.getElementById('pack');
-const raiz = document.documentElement;
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const tira = document.querySelector('.pack__tira');
-const lengueta = document.querySelector('.pack__lengueta');
-let gestoReciente = -1e9;   /* instante del último gesto: sirve para comerse el clic fantasma */
-
-/* deja el sobre como estaba: tira en su sitio, sin corte ni tirón */
-function limpiarSobre(){
-  if (tira){ tira.style.transition = ''; tira.style.transform = ''; tira.style.opacity = ''; }
-  if (lengueta){ lengueta.style.transition = ''; lengueta.style.transform = ''; lengueta.style.opacity = ''; }
-  pack.classList.remove('cortando', 'tirando');
-  pack.style.removeProperty('--corte');
-  pack.style.removeProperty('--p');
-}
-
-function rasgar(){
-  if (raiz.classList.contains('abierto')) return;
-  limpiarSobre();
-  raiz.classList.add('abierto');
-  pack.setAttribute('aria-expanded','true');
-  setTimeout(() => {
-    const sec = document.getElementById('cartas');
-    if (sec) sec.focus({ preventScroll:true });
-  }, reduce ? 60 : 1200);
-  /* el estallido dura ~1.9s (la legendaria es la última): cuando acaba, la portada
-     sale del árbol y deja de haber capas y animaciones corriendo de fondo */
-  setTimeout(() => raiz.classList.add('cerrado'), reduce ? 700 : 1900);
-}
-pack.addEventListener('click', (e) => {
-  /* después de un gesto el navegador suelta un clic fantasma en el mismo sitio */
-  if (performance.now() - gestoReciente < 700){ e.preventDefault(); return; }
-  rasgar();
-});
-
-/* las ocho láminas se decodifican ANTES de abrir: sin esto llegan en el clic, dentro de
-   un contenedor display:none, y las cartas salen vacías y luego "aparecen" */
-const laminas = [...rejilla.querySelectorAll('img.carta__material')];
-const calentar = () => laminas.forEach(img => { if (img.decode) img.decode().catch(() => {}); });
-if (document.readyState === 'complete') calentar();
-else addEventListener('load', calentar, { once:true });
-
-/* el reflejo sigue al puntero (dentro del mismo rAF que la inclinación: un solo
-   cálculo por frame en vez de tres escrituras de estilo por evento) */
-const luzPack = document.querySelector('.pack__luz');
-
-/* ── gestos del sobre: deslizar hacia arriba o cortar la tira con el dedo ──
-   Un solo gesto por puntero, decidido en el primer movimiento real:
-   · vertical en cualquier punto → tirón (la tira sube con el dedo; al soltar
-     por encima del umbral, o con un latigazo, el sobre se abre)
-   · horizontal empezando en la franja de la tira → corte (la tira se parte por
-     donde va el dedo, la mitad cortada se levanta; pasada la mitad del ancho,
-     el sobre revienta y salen las cartas)
-   Sin movimiento (un toque) → lo resuelve el clic. */
-if (tira){
-  const FRANJA = .22;   /* alto de la zona donde el dedo corta (22% del sobre) */
-  const ABRIR = 30;     /* px de tirón que abren al soltar */
-  const CORTE = .5;     /* fracción del ancho que hay que cortar para abrir */
-  const SLOP = 6;       /* px de movimiento antes de decidir qué gesto es */
-  let g = null;
-
-  const empezar = (e) => {
-    if (reduce || raiz.classList.contains('abierto')) return;
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    const r = pack.getBoundingClientRect();
-    if (!r.width) return;
-    g = { id:e.pointerId, x0:e.clientX, y0:e.clientY, r, w:r.width, t0:performance.now(),
-          modo:null, dy:0, p:0, franja:(e.clientY - r.top) < r.height * FRANJA };
-    try { pack.setPointerCapture(e.pointerId); } catch(_) {}
-  };
-
-  const mover = (e) => {
-    if (!g || e.pointerId !== g.id) return;
-    const dx = e.clientX - g.x0, dy = e.clientY - g.y0;
-    if (!g.modo){
-      if (Math.abs(dx) < SLOP && Math.abs(dy) < SLOP) return;
-      g.modo = (g.franja && Math.abs(dx) > Math.abs(dy) * 1.15) ? 'corte' : 'tiron';
-      pack.classList.add(g.modo === 'corte' ? 'cortando' : 'tirando');
-      tira.style.transition = 'none';
+    g.globalCompositeOperation = 'overlay';
+    for (let x = -SH; x < SW + SH; x += 34) {
+      g.beginPath(); g.moveTo(x, 0); g.lineTo(x + SH * .55, SH);
+      g.strokeStyle = 'rgba(255,255,255,' + (Math.random() * .05 + .04) + ')';
+      g.lineWidth = 14; g.stroke();
     }
-    if (g.modo === 'corte'){
-      const p = Math.min(1, Math.max(0, (e.clientX - g.r.left) / g.w));
-      g.p = p;
-      pack.style.setProperty('--corte', (p * g.w).toFixed(1) + 'px');
-      pack.style.setProperty('--p', p.toFixed(3));
-      return;
+
+    g.globalCompositeOperation = 'soft-light';
+    for (let r = 60; r < 820; r += 42) {
+      g.beginPath(); g.arc(SW / 2, SH * .46, r, 0, Math.PI * 2);
+      g.strokeStyle = 'rgba(60,40,8,.28)'; g.lineWidth = 2.4; g.stroke();
+      g.beginPath(); g.arc(SW / 2, SH * .46, r + 12, 0, Math.PI * 2);
+      g.strokeStyle = 'rgba(255,248,215,.35)'; g.lineWidth = 1.4; g.stroke();
     }
-    g.dy = Math.max(-96, Math.min(0, dy));
-    tira.style.transform = 'translateY(' + g.dy + 'px) rotate(' + (g.dy / 22) + 'deg)';
-    tira.style.opacity = String(Math.max(.35, 1 + g.dy / 120));
-    if (lengueta) lengueta.style.transform = 'translate(-50%,' + g.dy + 'px) rotate(' + (g.dy / 26) + 'deg)';
-  };
 
-  const soltar = (e) => {
-    if (!g || e.pointerId !== g.id) return;
-    const m = g; g = null;
-    try { pack.releasePointerCapture(e.pointerId); } catch(_) {}
-    if (!m.modo){ limpiarSobre(); return; }   /* fue un toque: abre por clic */
-    gestoReciente = performance.now();
-    const v = m.dy / Math.max(1, performance.now() - m.t0);   /* px/ms; negativo = hacia arriba */
-    const abre = m.modo === 'corte' ? (m.p >= CORTE) : (m.dy <= -ABRIR || v <= -.35);
-    if (abre) rasgar();
-    else limpiarSobre();   /* vuelve a su sitio con su muelle */
-  };
-
-  pack.addEventListener('pointerdown', empezar);
-  pack.addEventListener('pointermove', mover);
-  pack.addEventListener('pointerup', soltar);
-  pack.addEventListener('pointercancel', soltar);
-}
-
-/* inclinación del sobre con el puntero — 1 cálculo por frame (rAF), sin transición
-   mientras se sigue, y el rect se cachea: leerlo en cada pointermove forzaba layout */
-if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce){
-  const escena = document.querySelector('.escena');
-  let r = pack.getBoundingClientRect(), pend = null, raf = 0;
-  const pintar = () => {
-    raf = 0;
-    if (!pend) return;
-    const { x, y } = pend; pend = null;
-    pack.style.setProperty('--ty', (((x - r.left) / r.width - .5) * 16).toFixed(2) + 'deg');
-    pack.style.setProperty('--tx', (-((y - r.top) / r.height - .5) * 12).toFixed(2) + 'deg');
-    if (luzPack){
-      luzPack.style.setProperty('--mx', Math.round((x - r.left) / r.width * 100) + '%');
-      luzPack.style.setProperty('--my', Math.round((y - r.top) / r.height * 100) + '%');
+    function crimp(y0) {
+      const gr = g.createLinearGradient(0, y0, 0, y0 + 54);
+      gr.addColorStop(0, 'rgba(255,244,205,.95)'); gr.addColorStop(.5, 'rgba(170,132,52,.95)');
+      gr.addColorStop(1, 'rgba(255,238,190,.9)');
+      g.globalCompositeOperation = 'source-over';
+      g.fillStyle = gr; g.fillRect(0, y0, SW, 54);
+      g.globalCompositeOperation = 'overlay';
+      for (let x = 0; x < SW; x += 7) {
+        g.fillStyle = 'rgba(0,0,0,.22)'; g.fillRect(x, y0, 3, 54);
+        g.fillStyle = 'rgba(255,255,255,.22)'; g.fillRect(x + 3, y0, 2, 54);
+      }
+      g.globalCompositeOperation = 'source-over';
+      g.fillStyle = 'rgba(70,50,14,.45)'; g.fillRect(0, y0 + 54, SW, 2);
     }
-  };
-  escena.addEventListener('pointerenter', () => {
-    r = pack.getBoundingClientRect();
-    pack.classList.add('siguiendo');
-  });
-  escena.addEventListener('pointermove', (e) => {
-    pend = { x: e.clientX, y: e.clientY };
-    if (!raf) raf = requestAnimationFrame(pintar);
-  });
-  escena.addEventListener('pointerleave', () => {
-    pack.classList.remove('siguiendo');
-    pend = null;
-    pack.style.removeProperty('--tx'); pack.style.removeProperty('--ty');
-  });
-}
+    crimp(0); crimp(SH - 54);
 
-/* inclinación de cada carta — la que se abandona se endereza sola (antes se quedaba
-   torcida hasta salir de la rejilla entera) */
-if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce){
-  let actual = null, r = null, pend = null, raf = 0;
-  const enderezar = (c) => {
-    c.classList.remove('siguiendo');
-    c.style.removeProperty('--rx'); c.style.removeProperty('--ry');
-  };
-  const pintar = () => {
-    raf = 0;
-    if (!pend || !actual) return;
-    const { x, y } = pend; pend = null;
-    actual.style.setProperty('--ry', (((x - r.left) / r.width - .5) * 8).toFixed(2) + 'deg');
-    actual.style.setProperty('--rx', (-((y - r.top) / r.height - .5) * 8).toFixed(2) + 'deg');
-  };
-  rejilla.addEventListener('pointermove', (e) => {
-    const carta = e.target.closest ? e.target.closest('.carta') : null;
-    if (!carta) return;
-    if (carta !== actual){
-      if (actual) enderezar(actual);
-      actual = carta; r = carta.getBoundingClientRect();
-      carta.classList.add('siguiendo');
+    g.globalCompositeOperation = 'source-over';
+    const VX = 96, VY = 336, VW = SW - 192, VH = 436;
+    g.save(); g.beginPath(); g.rect(VX, VY, VW, VH); g.clip();
+    const gr2 = g.createLinearGradient(VX, VY, VX + VW, VY + VH);
+    gr2.addColorStop(0, '#4a3408'); gr2.addColorStop(.5, '#12100a'); gr2.addColorStop(1, '#3a2706');
+    g.fillStyle = gr2; g.fillRect(VX, VY, VW, VH);
+    g.translate(VX + VW / 2, VY + VH / 2);
+    for (let i = 0; i < 34; i++) {
+      g.rotate(Math.PI * 2 / 34);
+      const rg = g.createLinearGradient(0, 0, 0, -VH * .52);
+      rg.addColorStop(0, 'rgba(255,231,170,.75)'); rg.addColorStop(1, 'rgba(255,200,90,0)');
+      g.fillStyle = rg; g.beginPath(); g.moveTo(-7, 0); g.lineTo(7, 0); g.lineTo(0, -VH * .55); g.fill();
     }
-    pend = { x: e.clientX, y: e.clientY };
-    if (!raf) raf = requestAnimationFrame(pintar);
-  });
-  rejilla.addEventListener('pointerleave', () => {
-    if (actual) { enderezar(actual); actual = null; }
-    pend = null;
-  }, true);
-}
+    const nucleo = g.createRadialGradient(0, 0, 4, 0, 0, 150);
+    nucleo.addColorStop(0, '#fffdf2'); nucleo.addColorStop(.35, 'rgba(255,226,150,.9)');
+    nucleo.addColorStop(1, 'rgba(255,200,90,0)');
+    g.fillStyle = nucleo; g.beginPath(); g.arc(0, 0, 150, 0, Math.PI * 2); g.fill();
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.globalCompositeOperation = 'screen';
+    const esp = g.createLinearGradient(VX, VY + VH, VX + VW, VY);
+    esp.addColorStop(.3, 'rgba(255,255,255,0)'); esp.addColorStop(.5, 'rgba(255,255,255,.30)');
+    esp.addColorStop(.7, 'rgba(255,255,255,0)');
+    g.fillStyle = esp; g.fillRect(VX, VY, VW, VH);
+    g.restore();
+    g.globalCompositeOperation = 'source-over';
+    g.strokeStyle = 'rgba(255,248,214,.85)'; g.lineWidth = 5; g.strokeRect(VX, VY, VW, VH);
 
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.shadowColor = 'rgba(255,248,220,.85)'; g.shadowBlur = 14;
+    g.fillStyle = '#2a1d05';
+    g.font = '700 48px "Space Grotesk", system-ui, sans-serif';
+    g.letterSpacing = '14px'; g.fillText('NTIZAR', SW / 2, 158);
+    g.font = '500 21px "Space Grotesk", system-ui, sans-serif';
+    g.letterSpacing = '7px'; g.fillStyle = 'rgba(42,29,5,.82)';
+    g.fillText('DAVIDANTIZAR.COM', SW / 2, 208);
+    g.shadowBlur = 0;
+
+    g.letterSpacing = '5px'; g.font = '600 24px "Space Grotesk", system-ui, sans-serif';
+    g.fillStyle = '#2a1d05';
+    g.fillText('7 CARTAS · 1 LEGENDARIA', SW / 2, SH - 152);
+    g.font = '500 17px "Space Grotesk", system-ui, sans-serif';
+    g.fillStyle = 'rgba(42,29,5,.62)'; g.letterSpacing = '4px';
+    g.fillText('SERIE 01 — SIETE PUERTAS', SW / 2, SH - 112);
+    g.letterSpacing = '0px';
+
+    /* línea de rasgado punteada, en la misma altura que el corte 3D */
+    g.strokeStyle = 'rgba(70,50,14,.4)'; g.lineWidth = 3;
+    g.setLineDash([12, 14]); g.beginPath();
+    g.moveTo(26, SH * 0.22); g.lineTo(SW - 26, SH * 0.22); g.stroke();
+    g.setLineDash([]);
+    g.textAlign = 'right';
+    g.font = '600 16px "Space Grotesk", system-ui, sans-serif';
+    g.letterSpacing = '5px'; g.fillStyle = 'rgba(60,42,10,.6)';
+    g.fillText('RASGA AQUÍ', SW - 30, SH * 0.22 - 18);
+    g.textAlign = 'center'; g.letterSpacing = '0px';
+
+    g.globalCompositeOperation = 'multiply';
+    const vig = g.createRadialGradient(SW / 2, SH / 2, SH * .28, SW / 2, SH / 2, SH * .78);
+    vig.addColorStop(0, 'rgba(255,255,255,1)'); vig.addColorStop(1, 'rgba(120,92,40,1)');
+    g.fillStyle = vig; g.fillRect(0, 0, SW, SH);
+
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 1;
+    t.generateMipmaps = false; t.minFilter = THREE.LinearFilter;
+    return t;
+  }
+
+  /* ---------------- sobre partido en dos ---------------- */
+  const ANCHO_S = 2.05, ALTO_S = 2.78, FRAC_TAPA = 0.22;
+  const ALTO_TAPA = ALTO_S * FRAC_TAPA, ALTO_CUERPO = ALTO_S - ALTO_TAPA;
+  const Y_CORTE = -ALTO_S / 2 + ALTO_CUERPO;          // línea de rasgado
+
+  const sobre = new THREE.Group();
+  escena.add(sobre);
+  const pivoteTapa = new THREE.Group();
+  let grieta = null, halo = null;
+  const cartas = [];
+  const anchoC = 1.5, altoC = anchoC * (CARTA.H / CARTA.W);
+
+  let fase = 0;              // 0 cerrado, 1 abriendo, 2 abierto
+  let tInicio = 0, hover = -1;
+  let rasgando = false, prog = 0, progObj = 0, xIni = 0, xDown = 0;
+  let ampliada = -1;
+  let panelAbierto = false;
+
+  const puntosGrieta = [];
+  (function generarGrieta() {
+    const n = 90; let y = 0;
+    for (let i = 0; i <= n; i++) {
+      const x = -ANCHO_S / 2 + (ANCHO_S * i) / n;
+      y += (Math.random() - .5) * 0.035;
+      y = Math.max(-0.05, Math.min(0.05, y * 0.85 + (Math.random() - .5) * 0.03));
+      puntosGrieta.push(new THREE.Vector3(x, Y_CORTE + y, 0.118));
+    }
+  })();
+
+  async function montar() {
+    escena.environment = CARTA.entorno(renderer, '#8A6A3E');
+
+    const texFull = texturaSobre();
+    const oro = new THREE.MeshStandardMaterial({ color: '#F0CD80', metalness: .45, roughness: .38, envMapIntensity: 1.1 });
+
+    function cara(repY, offY) {
+      const t = texFull.clone();
+      t.needsUpdate = true;
+      t.repeat.set(1, repY); t.offset.set(0, offY);
+      return new THREE.MeshStandardMaterial({
+        map: t, metalness: .30, roughness: .44, envMapIntensity: 1.0,
+        emissive: '#2a1e08', emissiveIntensity: .55
+      });
+    }
+
+    const matCuerpo = cara(ALTO_CUERPO / ALTO_S, 0);
+    const cuerpo = new THREE.Mesh(new THREE.BoxGeometry(ANCHO_S, ALTO_CUERPO, 0.22),
+      [oro, oro, oro, oro, matCuerpo, oro]);
+    cuerpo.position.y = -ALTO_S / 2 + ALTO_CUERPO / 2;
+
+    sobre.add(cuerpo);
+
+    pivoteTapa.position.set(0, Y_CORTE, 0);
+    sobre.add(pivoteTapa);
+    const matTapa = cara(ALTO_TAPA / ALTO_S, 1 - ALTO_TAPA / ALTO_S);
+    const tapa = new THREE.Mesh(new THREE.BoxGeometry(ANCHO_S, ALTO_TAPA, 0.22),
+      [oro, oro, oro, oro, matTapa, oro]);
+    tapa.position.y = ALTO_TAPA / 2;
+
+    pivoteTapa.add(tapa);
+
+    /* grieta luminosa que avanza con el dedo */
+    const geoG = new THREE.BufferGeometry().setFromPoints(puntosGrieta);
+    geoG.setDrawRange(0, 0);
+    grieta = new THREE.Line(geoG, new THREE.LineBasicMaterial({
+      color: '#FFFDF2', transparent: true, opacity: .95, blending: THREE.AdditiveBlending, depthTest: false
+    }));
+    grieta.renderOrder = 5;
+    sobre.add(grieta);
+
+    /* sin sprite de halo: se comía las cartas por sobreexposición */
+
+    /* cartas */
+    const geo = new THREE.BoxGeometry(anchoC, altoC, 0.014);
+    const canto = new THREE.MeshStandardMaterial({ color: '#E8C681', metalness: .45, roughness: .36, envMapIntensity: 1.1 });
+    for (let i = 0; i < MAZO.length; i++) {
+      const d = MAZO[i];
+      const tex = await CARTA.textura(d, i, MAZO.length, 0.8);
+      /* la carta es una lámina impresa: color fiel al arte, sin depender de la luz */
+      const m = new THREE.MeshBasicMaterial({ map: tex });
+      /* la carta es una lámina: el arte va en toda la caja (los cantos miden 0,014) */
+      const malla = new THREE.Mesh(geo, [m, m, m, m, m, m]);
+      const g = new THREE.Group();
+      g.add(malla);
+      g.userData = { i, d, malla, mat: m, pos: new THREE.Vector3(), rot: new THREE.Euler(), esc: 1 };
+      g.visible = false;
+      escena.add(g);
+      cartas.push(g);
+    }
+
+    colocar();
+    window.__dbg = { renderer, escena, camara, sobre, cartas };
+    window.__listo = true;
+    window.__estado = () => ({ fase, prog: +prog.toFixed(2), cartas: cartas.length,
+      hover, ampliada, abiertas: cartas.filter(c => c.visible).length, fps: fpsMedidos,
+      layout: esMovil() ? 'rejilla' : 'abanico',
+      dentro: bordeFalso() });
+  }
+
+  /* comprobación objetiva: ¿alguna carta se sale del encuadre? */
+  function bordeFalso() {
+    if (!cartas.length) return null;
+    let mn = 9, mx = -9;
+    const cam = camara;
+    cartas.forEach(g => {
+      const s = g.userData.esc, p = g.userData.pos;
+      [-1, 1].forEach(sx => [-1, 1].forEach(sy => {
+        const v = new THREE.Vector3(p.x + sx * anchoC * s / 2, p.y + sy * altoC * s / 2, p.z).project(cam);
+        mn = Math.min(mn, v.x); mx = Math.max(mx, v.x);
+      }));
+    });
+    return [+mn.toFixed(2), +mx.toFixed(2)];
+  }
+
+  /* abanico en escritorio, rejilla 4+3 en móvil */
+  function colocar() {
+    const n = cartas.length;
+    if (esMovil()) {
+      const filas = [[0, 1, 2, 3], [4, 5, 6]];
+      const sep = 1.00;
+      filas.forEach((fila, f) => fila.forEach((idx, c) => {
+        const g = cartas[idx]; if (!g) return;
+        const x = (c - (fila.length - 1) / 2) * sep;
+        const y = f === 0 ? 0.95 : -0.95;
+        g.userData.pos.set(x, y, 0);
+        g.userData.rot.set(-0.05, 0, (c - (fila.length - 1) / 2) * -0.03);
+        g.userData.esc = 0.66;
+      }));
+    } else {
+      const centro = (n - 1) / 2;
+      cartas.forEach((g, i) => {
+        const u = (i - centro) / centro;
+        g.userData.pos.set(u * 2.42, 0.46 - Math.pow(Math.abs(u), 1.7) * 0.92, -Math.pow(Math.abs(u), 2) * 0.9);
+        g.userData.rot.set(0, -u * 0.34, -u * 0.10);
+        g.userData.esc = 1;
+      });
+    }
+  }
+
+  /* ---------------- chispas ---------------- */
+  let chispas = null;
+  function lanzarChispas(n = 260, fuerza = 1, ancho = 1.6) {
+    const pos = new Float32Array(n * 3), vel = [];
+    for (let i = 0; i < n; i++) {
+      pos[i * 3] = (Math.random() - .5) * ancho;
+      pos[i * 3 + 1] = Y_CORTE + (Math.random() - .5) * .12;
+      pos[i * 3 + 2] = .2;
+      const a = Math.random() * Math.PI * 2, e = (Math.random() - .2) * 2.0;
+      const s = (1.0 + Math.random() * 2.4) * fuerza;
+      vel.push(new THREE.Vector3(Math.cos(a) * Math.cos(e) * s, Math.sin(e) * s + .9, Math.sin(a) * Math.cos(e) * s * .55));
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const mat = new THREE.PointsMaterial({ size: .07, map: CARTA.glow(64), transparent: true,
+      opacity: 1, depthWrite: false, blending: THREE.AdditiveBlending, color: '#FFE7AE' });
+    if (chispas) { escena.remove(chispas); chispas.geometry.dispose(); chispas.material.dispose(); }
+    chispas = new THREE.Points(geo, mat);
+    chispas.userData = { vel, vida: 0 };
+    escena.add(chispas);
+  }
+
+  /* ---------------- rasgado ---------------- */
+  function aplicarGrieta() {
+    const k = Math.round(prog * (puntosGrieta.length - 1));
+    grieta.geometry.setDrawRange(0, k + 1);
+    const vis = prog > 0.002;
+    grieta.visible = vis;
+    document.getElementById('rasga').style.opacity = prog < 0.03 ? '1' : '0';
+  }
+
+  function empezarRasgado(x) {
+    if (fase !== 0) return;
+    rasgando = true; xIni = x;
+    lienzo.classList.add('rasgando');
+  }
+  function moverRasgado(x) {
+    if (!rasgando) return;
+    const objetivo = Math.max(0, Math.min(1, (x - xIni) / (innerWidth * 0.55)));
+    progObj = objetivo;
+    if (objetivo > prog && Math.random() < 0.4) lanzarChispas(5, .45, Math.max(0.3, prog * 1.6));
+  }
+  function soltarRasgado() {
+    if (!rasgando) return;
+    rasgando = false; lienzo.classList.remove('rasgando');
+    if (progObj >= 0.42) abrir();
+    else progObj = 0;                         // se "cura": la grieta retrocede
+  }
+
+  function abrir() {
+    if (fase !== 0) return;
+    fase = 1; tInicio = performance.now(); progObj = 1;
+    lanzarChispas(320, 1, 2.0);
+    const cta = document.getElementById('cta');
+    cta.textContent = 'Abriendo…'; cta.setAttribute('disabled', '');
+    document.getElementById('estado').textContent = 'Rasgado';
+    document.getElementById('rasga').style.opacity = '0';
+    document.getElementById('titulo').innerHTML = 'Siete <em>puertas</em>.';
+    document.getElementById('sub').textContent = 'Toca una carta para verla de cerca y abrirla.';
+  }
+
+  document.getElementById('cta').addEventListener('click', e => { e.stopPropagation(); abrir(); });
+  addEventListener('keydown', e => {
+    if ((e.key === ' ' || e.key === 'Enter') && fase === 0) { e.preventDefault(); abrir(); }
+  });
+
+  /* ---------------- puntero ---------------- */
+  const rastro = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  function cartaBajo(ev) {
+    const r = lienzo.getBoundingClientRect();
+    ndc.x = ((ev.clientX - r.left) / r.width) * 2 - 1;
+    ndc.y = -((ev.clientY - r.top) / r.height) * 2 + 1;
+    rastro.setFromCamera(ndc, camara);
+    const vis = cartas.filter(c => c.visible);
+    const hit = rastro.intersectObjects(vis.map(c => c.userData.malla), false);
+    if (!hit.length) return -1;
+    return cartas.findIndex(c => c.userData.malla === hit[0].object);
+  }
+
+  lienzo.addEventListener('pointerdown', ev => {
+    lienzo.setPointerCapture(ev.pointerId);
+    xDown = ev.clientX;
+    if (fase === 0) empezarRasgado(ev.clientX);
+  });
+  lienzo.addEventListener('pointermove', ev => {
+    if (rasgando) { moverRasgado(ev.clientX); return; }
+    if (fase !== 2) return;
+    const idx = cartaBajo(ev);
+    if (idx !== hover) { hover = idx; lienzo.classList.toggle('puntero', idx >= 0); }
+  });
+  lienzo.addEventListener('pointerup', ev => {
+    if (rasgando) { soltarRasgado(); return; }
+    if (fase !== 2) return;
+    if (Math.abs(ev.clientX - xDown) > 14) return;      // fue un arrastre, no un toque
+    const idx = cartaBajo(ev);
+    if (esMovil()) {
+      if (idx >= 0) ampliar(idx);
+      else if (panelAbierto) cerrarFicha();
+    } else if (idx >= 0) {
+      const d = MAZO[idx];
+      if (d.ext) window.open(d.url, '_blank', 'noopener'); else location.href = d.url;
+    }
+  });
+  lienzo.addEventListener('pointerleave', () => { hover = -1; lienzo.classList.remove('puntero'); });
+
+  /* ---------------- ficha de carta (móvil) ---------------- */
+  const fichaEl = document.getElementById('ficha');
+  function ampliar(i) {
+    const d = MAZO[i];
+    ampliada = i; panelAbierto = true;
+    document.getElementById('fK').textContent = `${d.etiqueta} · ${d.rasgo}`;
+    document.getElementById('fH').textContent = d.nombre;
+    document.getElementById('fP').textContent = d.flavor;
+    const a = document.getElementById('fA');
+    a.href = d.url; a.target = d.ext ? '_blank' : '_self'; a.rel = 'noopener';
+    a.innerHTML = `Abrir ${d.nombre} <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg>`;
+    fichaEl.classList.add('on');
+    document.getElementById('contador').classList.add('on');
+    document.getElementById('cNum').textContent = String(i + 1);
+  }
+  function cerrarFicha() {
+    ampliada = -1; panelAbierto = false; fichaEl.classList.remove('on');
+  }
+  document.getElementById('fichaX').addEventListener('click', cerrarFicha);
+
+  /* ---------------- resize ---------------- */
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  function medir() {
+    renderer.setPixelRatio(esMovil() ? Math.min(dpr, 1.35) : dpr);
+    renderer.setSize(innerWidth, innerHeight, false);
+    camara.aspect = innerWidth / innerHeight;
+    camara.position.set(0, esMovil() ? 0.25 : 0.1, esMovil() ? 14.2 : 7.0);
+    camara.lookAt(0, esMovil() ? 0.35 : 0, 0);
+    camara.updateProjectionMatrix();
+    if (cartas.length) colocar();
+  }
+  addEventListener('resize', medir); medir();
+
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+  let t0 = performance.now(), frames = 0, fpsMedidos = 0, ultimoFps = t0;
+
+  function bucle(ahora) {
+    const dt = Math.min((ahora - t0) / 1000, .05); t0 = ahora;
+    frames++;
+    if (ahora - ultimoFps > 900) { fpsMedidos = Math.round(frames * 1000 / (ahora - ultimoFps)); frames = 0; ultimoFps = ahora; }
+    const t = ahora / 1000;
+
+    /* progreso de la grieta */
+    if (prog < progObj) prog = Math.min(progObj, prog + dt * (rasgando ? 5.5 : 3.2));
+    else if (prog > progObj) prog = Math.max(progObj, prog - dt * 2.2);
+    if (grieta && fase === 0) aplicarGrieta();
+
+    if (fase === 0) {
+      sobre.rotation.y = reducido ? 0 : Math.sin(t * .7) * .14;
+      sobre.rotation.z = reducido ? 0 : Math.sin(t * .53) * .012;
+      sobre.position.y = reducido ? 0 : Math.sin(t * .9) * .05;
+      sobre.position.x = rasgando ? (Math.random() - .5) * 0.012 * prog : 0;
+      foco.intensity = 12 + Math.sin(t * 2) * 3 + prog * 26;
+      if (grieta) grieta.material.opacity = 0.55 + prog * 0.45;
+    } else if (fase === 1) {
+      const p = Math.min((ahora - tInicio) / 1150, 1);
+      const e = easeInOut(p);
+      /* la tapa gira hacia atrás sobre la línea de rasgado y cae */
+      pivoteTapa.rotation.x = -e * 2.55;
+      pivoteTapa.position.z = e * 0.30;
+      sobre.position.y = -e * 0.18;
+      sobre.position.x = 0;
+      sobre.rotation.y = (1 - e) * sobre.rotation.y;
+      sobre.rotation.z = 0;
+
+      const tTrans = (ahora - tInicio) / 1000;
+      if (grieta) grieta.visible = tTrans < 0.30;
+      if (halo) { halo.material.opacity = Math.max(0.10, 0.26 - e * 0.16); halo.scale.setScalar(5.0 - e * 1.6); }
+
+      cartas.forEach((g, i) => {
+        const tp = (ahora - tInicio - 260 - i * 95) / 950;
+        if (tp < 0) return;
+        g.visible = true;
+        const q = Math.min(tp, 1), e2 = easeOut(q);
+        const d = g.userData;
+        const arcoY = Math.sin(q * Math.PI) * (1.35 + i * .05);
+        g.position.set(d.pos.x * e2, d.pos.y * e2 + arcoY, d.pos.z * e2 + (1 - e2) * 0.9);
+        g.rotation.set(
+          (1 - e2) * (Math.random() * .5 - .25),
+          d.rot.y * e2 + (1 - e2) * .5,
+          d.rot.z * e2 + (1 - e2) * .8
+        );
+        g.scale.setScalar(d.esc * (0.55 + .45 * e2));
+      });
+
+      if (p >= 1 && ahora - tInicio > 260 + cartas.length * 95 + 950) {
+        fase = 2;
+        sobre.visible = false;
+        document.getElementById('estado').textContent = 'Siete puertas abiertas';
+        const cta = document.getElementById('cta');
+        cta.textContent = 'Volver a guardar'; cta.removeAttribute('disabled');
+        cta.onclick = ev => { ev.stopPropagation(); location.reload(); };
+        if (esMovil()) {
+          document.getElementById('contador').classList.add('on');
+          document.getElementById('cNum').textContent = '1';
+        }
+      }
+    } else {
+      const k = Math.min(1, dt * 8);
+      cartas.forEach((g, i) => {
+        const d = g.userData;
+        const esAmp = i === ampliada;
+        let tx, ty, tz, rx, ry, rz, sc;
+        if (esAmp) {
+          tx = 0; ty = esMovil() ? 0.62 : 0.9; tz = esMovil() ? 3.4 : 0.9;
+          rx = 0; ry = 0; rz = 0;
+          sc = esMovil() ? 1.6 : 1.1;
+        } else if (esMovil()) {
+          tx = d.pos.x; ty = d.pos.y + (reducido ? 0 : Math.sin(t * 1.1 + i * .5) * .02);
+          tz = d.pos.z - (panelAbierto ? .5 : 0);
+          rx = d.rot.x; ry = d.rot.y; rz = d.rot.z;
+          sc = d.esc * (panelAbierto ? .94 : 1);
+        } else {
+          const esH = i === hover;
+          tx = d.pos.x; ty = d.pos.y + (esH ? .30 : 0) + (reducido ? 0 : Math.sin(t * 1.1 + i * .6) * .022);
+          tz = d.pos.z + (esH ? .55 : 0);
+          rx = esH ? -.14 : 0; ry = d.rot.y * (esH ? .35 : 1); rz = d.rot.z * (esH ? .3 : 1);
+          sc = esH ? 1.08 : 1;
+        }
+        g.position.x += (tx - g.position.x) * k;
+        g.position.y += (ty - g.position.y) * k;
+        g.position.z += (tz - g.position.z) * k;
+        g.rotation.x += (rx - g.rotation.x) * k;
+        g.rotation.y += (ry - g.rotation.y) * k;
+        g.rotation.z += (rz - g.rotation.z) * k;
+        g.scale.x += (sc - g.scale.x) * k;
+        g.scale.y += (sc - g.scale.y) * k;
+        g.scale.z += (sc - g.scale.z) * k;
+
+        /* sin atenuación: cambiar transparent en caliente rompe el shader en GPU por software */
+      });
+    }
+
+    /* chispas */
+    if (chispas) {
+      const d = chispas.userData, p = chispas.geometry.attributes.position;
+      d.vida += dt;
+      for (let i = 0; i < p.count; i++) {
+        const v = d.vel[i];
+        p.array[i * 3] += v.x * dt;
+        p.array[i * 3 + 1] += v.y * dt - 0.9 * dt * d.vida;
+        p.array[i * 3 + 2] += v.z * dt;
+        v.multiplyScalar(Math.pow(0.16, dt));
+      }
+      p.needsUpdate = true;
+      chispas.material.opacity = Math.max(0, 1 - d.vida * .55);
+      if (d.vida > 1.9) { escena.remove(chispas); chispas.geometry.dispose(); chispas.material.dispose(); chispas = null; }
+    }
+
+    renderer.render(escena, camara);
+    requestAnimationFrame(bucle);
+  }
+
+  montar().then(() => { aplicarGrieta(); requestAnimationFrame(bucle); })
+    .catch(e => { console.error(e); aviso('La escena no arrancó. Abriendo la versión sin 3D…'); irClasica(); });
+})();
 </script>
 </body>
 </html>
