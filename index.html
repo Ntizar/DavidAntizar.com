@@ -186,6 +186,7 @@
   window.SIN_GPU = /swiftshader|software|llvmpipe/i.test(_tarjeta);
   window.MIPMAPS = !window.SIN_GPU;
   window.ANISO = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+  renderer.localClippingEnabled = true;   // el sobre se parte con un plano de recorte
   renderer.shadowMap.enabled = false;   // no hay superficie que reciba sombra: sólo auto-sombreado y artefactos
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -404,78 +405,137 @@ escena.fog = new THREE.FogExp2('#05070A', esMovil() ? 0.012 : 0.05);
     return t;
   }
 
-  /* ---------------- sobre partido en dos ---------------- */
-  const ANCHO_S = 2.05, ALTO_S = 2.78, FRAC_TAPA = 0.22;
-  const ALTO_TAPA = ALTO_S * FRAC_TAPA, ALTO_CUERPO = ALTO_S - ALTO_TAPA;
-  const Y_CORTE = -ALTO_S / 2 + ALTO_CUERPO;          // línea de rasgado
+  function texturaGrieta() {
+    const W = 512, H = 64;
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d');
+    const grd = g.createLinearGradient(0, 0, 0, H);
+    grd.addColorStop(0, 'rgba(255,250,235,0)');
+    grd.addColorStop(.30, 'rgba(255,246,220,.45)');
+    grd.addColorStop(.46, 'rgba(255,255,252,1)');
+    grd.addColorStop(.54, 'rgba(255,255,252,1)');
+    grd.addColorStop(.70, 'rgba(255,246,220,.45)');
+    grd.addColorStop(1, 'rgba(255,250,235,0)');
+    g.fillStyle = grd; g.fillRect(0, 0, W, H);
+    /* dentellado: muerde los bordes de la banda */
+    g.globalCompositeOperation = 'destination-out';
+    for (let x = 0; x < W; x += 4) {
+      const d = (Math.sin(x * 1.7) * .5 + .5) * .34 + Math.random() * .10;
+      g.fillRect(x, 0, 4, H * d);
+      g.fillRect(x, H - H * d, 4, H * d);
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  }
+
+  /* ---------------- el sobre: una caja que se parte por donde arrastras ---------------- */
+  const ANCHO_S = 2.05, ALTO_S = 2.78, GROSOR = 0.22;
+  const Z_CARA = GROSOR / 2;
 
   const sobre = new THREE.Group();
   escena.add(sobre);
-  const pivoteTapa = new THREE.Group();
-  let grieta = null, halo = null, ambienteFondo = null, polvo = null, flash = 0;
+  let mitadA = null, mitadB = null, pivote = null, bisagra = null, contra = null, grieta = null;
+  let planoA = null, planoB = null, planoBase = new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.3);
+  let ambienteFondo = null, polvo = null, flash = 0, chispas = null;
   const cartas = [];
   const anchoC = 1.5, altoC = anchoC * (CARTA.H / CARTA.W);
 
   let fase = 0;              // 0 cerrado, 1 abriendo, 2 abierto
   let tInicio = 0, hover = -1;
-  let rasgando = false, prog = 0, progObj = 0, xIni = 0, xDown = 0;
-  let px = 0, py = 0, pxS = 0, pyS = 0;   // puntero normalizado y suavizado
+  let rasgando = false, prog = 0, progObj = 0, xDown = 0;
+  let px = 0, py = 0, pxS = 0, pyS = 0;
   let ampliada = -1;
   let panelAbierto = false;
 
-  const puntosGrieta = [];
-  (function generarGrieta() {
-    const n = 90; let y = 0;
-    for (let i = 0; i <= n; i++) {
-      const x = -ANCHO_S / 2 + (ANCHO_S * i) / n;
-      y += (Math.random() - .5) * 0.035;
-      y = Math.max(-0.05, Math.min(0.05, y * 0.85 + (Math.random() - .5) * 0.03));
-      puntosGrieta.push(new THREE.Vector3(x, Y_CORTE + y, 0.118));
+  /* estado del corte: punto de apoyo, dirección del trazo y su perpendicular */
+  const p0 = new THREE.Vector3(0, 0.3, 0);
+  const dirC = new THREE.Vector2(1, 0);
+  const perp = new THREE.Vector2(0, 1);
+  let hayCorte = false;
+
+  /* dentellado fijo: el jitter no vibra entre frames */
+  const Dientes = [];
+  (function(){ let x = 20251203;
+    for (let i = 0; i < 160; i++) { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; x |= 0;
+      Dientes.push((((x >>> 8) & 255) / 255 - .5)); } })();
+
+  function fijarCorte(x, y, dx, dy) {
+    p0.set(x, y, 0);
+    const l = Math.hypot(dx, dy) || 1;
+    dirC.set(dx / l, dy / l);
+    perp.set(-dirC.y, dirC.x);
+    planoBase.setFromNormalAndCoplanarPoint(new THREE.Vector3(perp.x, perp.y, 0), p0);
+    /* las dos mitades son complementarias: una conserva un lado, la otra el opuesto */
+    if (planoA) planoA.copy(planoBase);
+    if (planoB) planoB.copy(planoBase).negate();
+    hayCorte = true;
+    if (pivote) {
+      const ang = Math.atan2(dirC.y, dirC.x);
+      pivote.position.set(p0.x, p0.y, 0);
+      pivote.rotation.z = ang;
+      contra.rotation.z = -ang;
+      if (mitadB) mitadB.position.set(-p0.x, -p0.y, 0);
     }
-  })();
+    if (grieta) actualizarGrieta();
+  }
+
+  function actualizarGrieta() {
+    /* largo exacto del tramo de recta que cae dentro del sobre (ray-box 2D) */
+    const mx = ANCHO_S / 2 - .012, my = ALTO_S / 2 - .012;
+    const alcance = (sx, sy) => {
+      let t = Infinity;
+      if (sx > 1e-6) t = Math.min(t, (mx - p0.x) / sx);
+      if (sx < -1e-6) t = Math.min(t, (-mx - p0.x) / sx);
+      if (sy > 1e-6) t = Math.min(t, (my - p0.y) / sy);
+      if (sy < -1e-6) t = Math.min(t, (-my - p0.y) / sy);
+      return Math.max(0, t);
+    };
+    const tPos = alcance(dirC.x, dirC.y), tNeg = alcance(-dirC.x, -dirC.y);
+    const medio = (tPos - tNeg) / 2;
+    grieta.position.set(p0.x + dirC.x * medio, p0.y + dirC.y * medio, Z_CARA + 0.006);
+    grieta.rotation.z = Math.atan2(dirC.y, dirC.x);
+    grieta.scale.set(Math.max(0.05, tPos + tNeg), 0.055 + (esMovil() ? .03 : 0), 1);
+  }
 
   async function montar() {
     escena.environment = CARTA.estudio(renderer);
 
     const texFull = texturaSobre();
     const rugFull = rugosidadSobre();
-    const oro = new THREE.MeshStandardMaterial({ color: '#F3D69B', metalness: .96, roughness: .24, envMapIntensity: 2.1 });
+    const matCara = new THREE.MeshStandardMaterial({
+      map: texFull, roughnessMap: rugFull, metalness: 1.0, roughness: 1.0, envMapIntensity: 2.6,
+      emissiveMap: texFull, emissive: '#FFD98F', emissiveIntensity: .10
+    });
+    const matOro = new THREE.MeshStandardMaterial({ color: '#F3D69B', metalness: .96, roughness: .24, envMapIntensity: 2.1 });
 
-    function cara(repY, offY) {
-      const t = texFull.clone(); t.needsUpdate = true;
-      t.repeat.set(1, repY); t.offset.set(0, offY);
-      const r = rugFull.clone(); r.needsUpdate = true;
-      r.repeat.set(1, repY); r.offset.set(0, offY);
-      return new THREE.MeshStandardMaterial({
-        map: t, roughnessMap: r, bumpMap: r, bumpScale: .014, metalness: .78, roughness: 1.0, envMapIntensity: 2.9,
-        emissiveMap: t, emissive: '#FFD98F', emissiveIntensity: .10
-      });
-    }
+    const geoCaja = new THREE.BoxGeometry(ANCHO_S, ALTO_S, GROSOR);
+    const caras = [matOro, matOro, matOro, matOro, matCara, matOro];
 
-    const matCuerpo = cara(ALTO_CUERPO / ALTO_S, 0);
-    const cuerpo = new THREE.Mesh(new THREE.BoxGeometry(ANCHO_S, ALTO_CUERPO, 0.22),
-      [oro, oro, oro, oro, matCuerpo, oro]);
-    cuerpo.position.y = -ALTO_S / 2 + ALTO_CUERPO / 2;
+    planoA = new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.3);
+    planoB = planoA.clone();
+    const conPlano = pl => caras.map(m => { const c = m.clone(); c.clippingPlanes = [pl]; return c; });
 
-    sobre.add(cuerpo);
+    mitadA = new THREE.Mesh(geoCaja, conPlano(planoA));
+    sobre.add(mitadA);
 
-    pivoteTapa.position.set(0, Y_CORTE, 0);
-    sobre.add(pivoteTapa);
-    const matTapa = cara(ALTO_TAPA / ALTO_S, 1 - ALTO_TAPA / ALTO_S);
-    const tapa = new THREE.Mesh(new THREE.BoxGeometry(ANCHO_S, ALTO_TAPA, 0.22),
-      [oro, oro, oro, oro, matTapa, oro]);
-    tapa.position.y = ALTO_TAPA / 2;
+    /* tres grupos encadenados: el de fuera orienta el eje de la bisagra con la
+       línea de corte, el de dentro gira (la puerta) y el tercero deshace la
+       orientación para que la mitad no salga torcida */
+    pivote = new THREE.Group();       // rot Z = ángulo del corte
+    bisagra = new THREE.Group();      // rot X = apertura
+    contra = new THREE.Group();       // rot Z = -ángulo
+    sobre.add(pivote); pivote.add(bisagra); bisagra.add(contra);
+    mitadB = new THREE.Mesh(geoCaja, conPlano(planoB));
+    contra.add(mitadB);
 
-    pivoteTapa.add(tapa);
-
-    /* grieta luminosa que avanza con el dedo */
-    const geoG = new THREE.BufferGeometry().setFromPoints(puntosGrieta);
-    geoG.setDrawRange(0, 0);
-    grieta = new THREE.Line(geoG, new THREE.LineBasicMaterial({
-      color: '#FFFDF2', transparent: true, opacity: .95, blending: THREE.AdditiveBlending, depthTest: false
-    }));
-    grieta.renderOrder = 5;
+    /* la grieta: una banda de luz (una Line de 1 px no se ve en movil) */
+    grieta = new THREE.Mesh(new THREE.PlaneGeometry(1, 1),
+      new THREE.MeshBasicMaterial({ map: texturaGrieta(), transparent: true, opacity: .9,
+        blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, side: THREE.DoubleSide }));
+    grieta.renderOrder = 6;
     sobre.add(grieta);
+    fijarCorte(0, 0.3, 1, 0);
 
     /* resplandor de fondo, muy tenue y detras: da aire, no lava nada */
     const fondo = new THREE.Sprite(new THREE.SpriteMaterial({
@@ -521,7 +581,8 @@ escena.fog = new THREE.FogExp2('#05070A', esMovil() ? 0.012 : 0.05);
     }
 
     colocar();
-    window.__dbg = { renderer, escena, camara, sobre, cartas };
+    window.__dbg = { renderer, escena, camara, sobre, cartas, grieta, mitadA, mitadB, pivote };
+
     window.__listo = true;
     window.__estado = () => ({ fase, prog: +prog.toFixed(2), cartas: cartas.length,
       hover, ampliada, abiertas: cartas.filter(c => c.visible).length, fps: fpsMedidos,
@@ -570,12 +631,11 @@ escena.fog = new THREE.FogExp2('#05070A', esMovil() ? 0.012 : 0.05);
   }
 
   /* ---------------- chispas ---------------- */
-  let chispas = null;
   function lanzarChispas(n = 260, fuerza = 1, ancho = 1.6) {
     const pos = new Float32Array(n * 3), vel = [];
     for (let i = 0; i < n; i++) {
       pos[i * 3] = (Math.random() - .5) * ancho;
-      pos[i * 3 + 1] = Y_CORTE + (Math.random() - .5) * .12;
+      pos[i * 3 + 1] = p0.y + (Math.random() - .5) * .12;
       pos[i * 3 + 2] = .2;
       const a = Math.random() * Math.PI * 2, e = (Math.random() - .2) * 2.0;
       const s = (1.0 + Math.random() * 2.4) * fuerza;
@@ -591,41 +651,78 @@ escena.fog = new THREE.FogExp2('#05070A', esMovil() ? 0.012 : 0.05);
     escena.add(chispas);
   }
 
-  /* ---------------- rasgado ---------------- */
-  function aplicarGrieta() {
-    const k = Math.round(prog * (puntosGrieta.length - 1));
-    grieta.geometry.setDrawRange(0, k + 1);
-    const vis = prog > 0.002;
-    grieta.visible = vis;
-    }
+  /* ---------------- rasgado libre ---------------- */
+  const planoPuntero = new THREE.Plane(new THREE.Vector3(0, 0, 1), -Z_CARA);
+  const puntoM = new THREE.Vector3(), puntoL = new THREE.Vector3();
 
-  function empezarRasgado(x) {
+  function puntoEnSobre(ev, recortar) {
+    const r = lienzo.getBoundingClientRect();
+    ndc.x = ((ev.clientX - r.left) / r.width) * 2 - 1;
+    ndc.y = -((ev.clientY - r.top) / r.height) * 2 + 1;
+    rastro.setFromCamera(ndc, camara);
+    if (!rastro.ray.intersectPlane(planoPuntero, puntoM)) return null;
+    puntoL.copy(puntoM); sobre.worldToLocal(puntoL);
+    /* al recortar se pierde la direccion del gesto que empieza fuera del sobre:
+       por eso la direccion se mide siempre con el punto real */
+    if (recortar) {
+      puntoL.x = Math.max(-ANCHO_S / 2, Math.min(ANCHO_S / 2, puntoL.x));
+      puntoL.y = Math.max(-ALTO_S / 2, Math.min(ALTO_S / 2, puntoL.y));
+    }
+    return puntoL;
+  }
+
+  let dirFijada = false;
+
+  function empezarRasgado(ev) {
     if (fase !== 0) return;
-    rasgando = true; xIni = x;
+    const p = puntoEnSobre(ev, true);
+    if (!p) return;
+    rasgando = true; xDown = ev.clientX;
+    progObj = 0; prog = 0; dirFijada = false;
+    rasgoIni.copy(p);
     lienzo.classList.add('rasgando');
   }
-  function moverRasgado(x) {
+
+  const rasgoIni = new THREE.Vector3(), dif = new THREE.Vector3();
+
+  function moverRasgado(ev) {
     if (!rasgando) return;
-    const objetivo = Math.max(0, Math.min(1, (x - xIni) / (innerWidth * 0.55)));
-    progObj = objetivo;
-    if (objetivo > prog && Math.random() < 0.4) lanzarChispas(5, .45, Math.max(0.3, prog * 1.6));
+    const p = puntoEnSobre(ev, false);
+    if (!p) return;
+    dif.subVectors(p, rasgoIni);
+
+    /* el primer tramo decide la direccion del corte; despues el corte es recto */
+    if (!dirFijada && dif.length() > 0.05) {
+      const l = Math.hypot(dif.x, dif.y) || 1;
+      fijarCorte(rasgoIni.x + dif.x * .5, rasgoIni.y + dif.y * .5, dif.x / l, dif.y / l);
+      dirFijada = true;
+      lanzarChispas(16, 1.1, .6);
+    }
+    if (!dirFijada) return;
+
+    /* avance = cuanto ha recorrido el dedo a lo largo del corte */
+    const avance = Math.abs(dif.x * dirC.x + dif.y * dirC.y);
+    const nuevo = Math.min(1, avance / (ALTO_S * (esMovil() ? .38 : .55)));
+    if (nuevo > progObj && Math.random() < .5) lanzarChispas(4, .8, .5 + progObj);
+    progObj = Math.max(progObj, nuevo);
   }
+
   function soltarRasgado() {
     if (!rasgando) return;
     rasgando = false; lienzo.classList.remove('rasgando');
-    if (progObj >= 0.42) abrir();
-    else progObj = 0;                         // se "cura": la grieta retrocede
+    if (progObj >= (esMovil() ? 0.30 : 0.42)) abrir();
+    else { progObj = 0; }
   }
 
   function abrir() {
     document.body.classList.add('abierto');
     flash = 1;
     if (fase !== 0) return;
+    if (!hayCorte) fijarCorte(0, ALTO_S * .18, 1, 0);
     fase = 1; tInicio = performance.now(); progObj = 1;
     lanzarChispas(320, 1, 2.0);
     const cta = document.getElementById('cta');
     cta.textContent = 'Abriendo…'; cta.setAttribute('disabled', '');
-    const est = document.getElementById('estado'); if (est) est.textContent = 'Rasgado';
   }
 
   document.getElementById('cta').addEventListener('click', e => { e.stopPropagation(); abrir(); });
@@ -649,12 +746,12 @@ escena.fog = new THREE.FogExp2('#05070A', esMovil() ? 0.012 : 0.05);
   lienzo.addEventListener('pointerdown', ev => {
     lienzo.setPointerCapture(ev.pointerId);
     xDown = ev.clientX;
-    if (fase === 0) empezarRasgado(ev.clientX);
+    if (fase === 0) empezarRasgado(ev);
   });
   lienzo.addEventListener('pointermove', ev => {
     px = (ev.clientX / window.innerWidth) * 2 - 1;
     py = (ev.clientY / window.innerHeight) * 2 - 1;
-    if (rasgando) { moverRasgado(ev.clientX); return; }
+    if (rasgando) { moverRasgado(ev); return; }
     if (fase !== 2) return;
     const idx = cartaBajo(ev);
     if (idx !== hover) { hover = idx; lienzo.classList.toggle('puntero', idx >= 0); }
@@ -712,8 +809,10 @@ escena.fog = new THREE.FogExp2('#05070A', esMovil() ? 0.012 : 0.05);
 
   let t0 = performance.now(), frames = 0, fpsMedidos = 0, ultimoFps = t0;
 
-  function bucle(ahora) {
-    const dt = Math.min((ahora - t0) / 1000, .05); t0 = ahora;
+  function bucle(_ahora) {
+    const dt = Math.min((_ahora - t0) / 1000, .05); t0 = _ahora;
+    /* __paso congela la animacion de apertura en un instante (para revisarla) */
+    const ahora = window.__paso != null ? tInicio + window.__paso : _ahora;
     frames++;
     if (ahora - ultimoFps > 900) { fpsMedidos = Math.round(frames * 1000 / (ahora - ultimoFps)); frames = 0; ultimoFps = ahora; }
     const t = ahora / 1000;
@@ -721,7 +820,10 @@ escena.fog = new THREE.FogExp2('#05070A', esMovil() ? 0.012 : 0.05);
     /* progreso de la grieta */
     if (prog < progObj) prog = Math.min(progObj, prog + dt * (rasgando ? 5.5 : 3.2));
     else if (prog > progObj) prog = Math.max(progObj, prog - dt * 2.2);
-    if (grieta && fase === 0) aplicarGrieta();
+    if (grieta) {
+      grieta.visible = fase === 0 && hayCorte && prog > 0.004;
+      grieta.material.opacity = 0.30 + prog * 0.70;
+    }
 
     if (fase === 0) {
       pxS += (px - pxS) * .055; pyS += (py - pyS) * .055;
@@ -745,32 +847,48 @@ escena.fog = new THREE.FogExp2('#05070A', esMovil() ? 0.012 : 0.05);
       if (grieta) grieta.material.opacity = 0.55 + prog * 0.45;
     } else if (fase === 1) {
       if (flash > 0) {
-        flash = Math.max(0, flash - dt * 2.2);
+        flash = Math.max(0, flash - dt * 1.8);
         foco.intensity = 12 + flash * 90;
         if (ambienteFondo) ambienteFondo.material.opacity = .16 + flash * .5;
       }
-      const p = Math.min((ahora - tInicio) / 1150, 1);
-      const e = easeInOut(p);
-      /* la tapa gira hacia atrás sobre la línea de rasgado y cae */
-      pivoteTapa.rotation.x = -e * 2.55;
-      pivoteTapa.position.z = e * 0.30;
-      sobre.position.y = -e * 0.18;
-      sobre.position.x = 0;
-      sobre.rotation.y = (1 - e) * sobre.rotation.y;
-      sobre.rotation.z = 0;
+      const p = Math.min((ahora - tInicio) / 1180, 1);
+      /* arranque decidido y frenada: easeInOut se quedaba dormido los primeros 500 ms */
+      const e = 1 - Math.pow(1 - p, 2.7);
 
-      const tTrans = (ahora - tInicio) / 1000;
-      if (grieta) grieta.visible = tTrans < 0.30;
-      if (halo) { halo.material.opacity = Math.max(0.10, 0.26 - e * 0.16); halo.scale.setScalar(5.0 - e * 1.6); }
+      /* se endereza de golpe y la mitad arrancada abre como una puerta sobre el corte */
+      sobre.rotation.y *= (1 - Math.min(1, dt * 9));
+      sobre.rotation.x *= (1 - Math.min(1, dt * 9));
+      sobre.rotation.z = 0;
+      sobre.position.x = 0;
+      sobre.position.y = -e * 0.12;
+
+      bisagra.rotation.x = -e * 1.95 - Math.sin(p * Math.PI) * .12;         /* la puerta gira sobre la línea de corte */
+      pivote.position.z = e * 1.25;           /* y se va hacia atrás, sin tapar las cartas */
+      pivote.position.y = p0.y - e * 0.55;
+      pivote.visible = e < 0.94;
+
+      /* la otra mitad se hunde y se va */
+      mitadA.position.y = -e * 1.75;
+      mitadA.position.z = -e * 0.30;
+      mitadA.scale.setScalar(1 - e * 0.55);
+      mitadA.visible = e < 0.985;
+
+      /* el plano de corte viaja con cada mitad: si no, la puerta se recorta sola */
+      mitadA.updateWorldMatrix(true, false);
+      planoA.copy(planoBase).negate().applyMatrix4(mitadA.matrixWorld);
+      mitadB.updateWorldMatrix(true, false);
+      planoB.copy(planoBase).applyMatrix4(mitadB.matrixWorld);
+
+      if (grieta) { grieta.material.opacity = Math.max(0, 1 - e * 2.6); grieta.visible = e < 0.4; }
 
       cartas.forEach((g, i) => {
-        const tp = (ahora - tInicio - 260 - i * 95) / 950;
+        const tp = (ahora - tInicio - 300 - i * 85) / 1000;
         if (tp < 0) return;
         g.visible = true;
         const q = Math.min(tp, 1), e2 = easeOut(q);
         const d = g.userData;
-        const arcoY = Math.sin(q * Math.PI) * (1.35 + i * .05);
-        g.position.set(d.pos.x * e2, d.pos.y * e2 + arcoY, d.pos.z * e2 + (1 - e2) * 0.9);
+        const arcoY = Math.sin(q * Math.PI) * (1.45 + i * .05);
+        g.position.set(d.pos.x * e2, d.pos.y * e2 + arcoY, d.pos.z * e2 + (1 - e2) * 1.1);
         g.rotation.set(
           (1 - e2) * (Math.random() * .5 - .25),
           d.rot.y * e2 + (1 - e2) * .5,
@@ -779,10 +897,9 @@ escena.fog = new THREE.FogExp2('#05070A', esMovil() ? 0.012 : 0.05);
         g.scale.setScalar(d.esc * (0.55 + .45 * e2));
       });
 
-      if (p >= 1 && ahora - tInicio > 260 + cartas.length * 95 + 950) {
+      if (p >= 1 && ahora - tInicio > 300 + cartas.length * 85 + 900) {
         fase = 2;
         sobre.visible = false;
-        const est = document.getElementById('estado'); if (est) est.textContent = 'Siete puertas abiertas';
         const cta = document.getElementById('cta');
         cta.textContent = 'Volver a guardar'; cta.removeAttribute('disabled');
         cta.onclick = ev => { ev.stopPropagation(); location.reload(); };
@@ -847,7 +964,7 @@ escena.fog = new THREE.FogExp2('#05070A', esMovil() ? 0.012 : 0.05);
     requestAnimationFrame(bucle);
   }
 
-  montar().then(() => { aplicarGrieta(); requestAnimationFrame(bucle); })
+  montar().then(() => { requestAnimationFrame(bucle); })
     .catch(e => { console.error(e); aviso('La escena no arrancó. Abriendo la versión sin 3D…'); irClasica(); });
 })();
 </script>
