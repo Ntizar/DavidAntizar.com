@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>David Antizar — un sobre de cartas</title>
 <meta name="description" content="Un sobre con siete cartas: LinkedIn, Instagram, X, correo, GitHub, Kit72h y mi libro. Rasga el sobre y entra.">
-<meta name="theme-color" content="#05070A">
+<meta name="theme-color" content="#050609">
 <link rel="canonical" href="https://davidantizar.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="David Antizar">
@@ -33,7 +33,7 @@
   @font-face{font-family:"Space Grotesk";src:url(assets/fonts/space-grotesk-500.woff2) format("woff2");font-weight:500;font-display:swap}
   @font-face{font-family:"Space Grotesk";src:url(assets/fonts/space-grotesk-600.woff2) format("woff2");font-weight:600;font-display:swap}
   @font-face{font-family:"Space Grotesk";src:url(assets/fonts/space-grotesk-700.woff2) format("woff2");font-weight:700;font-display:swap}
-  :root{--oro:#E0B25C;--oro-claro:#F3D992;--marfil:#F7F3EA;--negro:#05070A}
+  :root{--oro:#D9C9A6;--oro-claro:#F3ECDC;--marfil:#F7F4EE;--negro:#050609}
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;background:var(--negro);color:var(--marfil);overflow:hidden;
     font-family:"Space Grotesk",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
@@ -41,8 +41,8 @@
   #lienzo.rasgando{cursor:grabbing}
   #lienzo.puntero{cursor:pointer}
   .atmosfera{position:fixed;inset:0;pointer-events:none;z-index:1;
-    background:radial-gradient(58% 46% at 50% 44%,rgba(224,178,92,.16),rgba(224,178,92,0) 64%),
-      radial-gradient(100% 70% at 50% 116%,rgba(140,96,28,.22),rgba(0,0,0,0) 62%),
+    background:radial-gradient(58% 46% at 50% 44%,rgba(217,201,166,.16),rgba(217,201,166,0) 64%),
+      radial-gradient(100% 70% at 50% 116%,rgba(120,112,96,.22),rgba(0,0,0,0) 62%),
       linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 24%,rgba(0,0,0,0) 60%,rgba(0,0,0,.8))}
   .grano{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.05;mix-blend-mode:overlay;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -56,22 +56,21 @@
   .sub{margin:.8em 0 0;max-width:36ch;color:rgba(247,243,234,.62);font-size:clamp(13px,1.02vw,16px);line-height:1.5;
     opacity:0;transform:translateY(8px);transition:opacity .6s ease .4s,transform .6s cubic-bezier(.2,.8,.2,1) .4s}
   body.abierto .sub{opacity:1;transform:none}
-  .cta{pointer-events:auto;border:0;cursor:pointer;font-family:inherit;white-space:nowrap;
-    display:inline-flex;align-items:center;gap:11px;padding:15px 26px;border-radius:999px;
-    background:#E8BC6E;color:#241a05;
-    font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
-    box-shadow:0 16px 40px rgba(224,178,92,.28),inset 0 1px 0 rgba(255,255,255,.55);
-    transition:transform .18s ease,box-shadow .18s ease}
-  .cta:hover{transform:translateY(-2px);background:#F0C67C;box-shadow:0 22px 48px rgba(224,178,92,.32),inset 0 1px 0 rgba(255,255,255,.55)}
-  .cta[disabled]{opacity:.35;pointer-events:none}
-  .cta svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  /* sin botón de abrir: la magia es el sobre. Esto es solo un enlace discreto para volver a cerrar */
+  .cta{pointer-events:none;border:0;cursor:pointer;font-family:inherit;white-space:nowrap;background:none;
+    display:inline-flex;align-items:center;gap:8px;padding:6px 2px;color:rgba(247,244,238,.46);
+    font-size:11.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+    opacity:0;transform:translateY(6px);transition:opacity .55s ease .35s,transform .55s ease .35s,color .2s}
+  body.abierto .cta{opacity:1;transform:none;pointer-events:auto}
+  .cta:hover{color:var(--oro-claro)}
+  .cta svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
   body.abierto .contador{opacity:1}
   /* pista de apertura: un toque y el corte se dibuja solo */
   .rasga{position:fixed;left:50%;bottom:clamp(84px,14vh,160px);transform:translateX(-50%);
     z-index:4;pointer-events:none;text-align:center;transition:opacity .45s;opacity:1;
     background:rgba(6,7,10,.58);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-    border:1px solid rgba(224,178,92,.26);border-radius:20px;padding:13px 24px 14px;
+    border:1px solid rgba(217,201,166,.26);border-radius:20px;padding:13px 24px 14px;
     box-shadow:0 10px 40px rgba(0,0,0,.5)}
   body.abierto .rasga,body.cine .rasga{opacity:0}
   .rasga .fila-toca{display:flex;align-items:center;justify-content:center;gap:11px}
@@ -87,14 +86,14 @@
     width:min(360px,calc(100vw - 32px));opacity:0;pointer-events:none;
     transition:opacity .28s,transform .35s cubic-bezier(.2,.8,.2,1);
     background:linear-gradient(165deg,rgba(20,22,28,.96),rgba(8,9,13,.97));
-    border:1px solid rgba(224,178,92,.4);border-radius:16px;padding:18px 20px 16px;
+    border:1px solid rgba(217,201,166,.4);border-radius:16px;padding:18px 20px 16px;
     box-shadow:0 30px 70px rgba(0,0,0,.7)}
   .ficha.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
   .ficha .k{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--oro);margin-bottom:7px}
   .ficha h3{margin:0 0 6px;font-size:21px;font-weight:600;letter-spacing:-.02em}
   .ficha p{margin:0 0 14px;font-size:13px;line-height:1.5;color:rgba(247,243,234,.66)}
   .ficha a{display:flex;align-items:center;justify-content:space-between;text-decoration:none;
-    background:#E8BC6E;color:#241a05;padding:12px 16px;
+    background:#E8BC6E;color:#2A2620;padding:12px 16px;
     border-radius:11px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
   .ficha a svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
   .ficha .x{position:absolute;top:8px;right:10px;border:0;background:none;color:rgba(247,243,234,.5);
@@ -107,19 +106,19 @@
   .contador b{color:var(--oro-claro);font-size:1.4em;letter-spacing:.04em}
 
   .aviso{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9;max-width:340px;
-    background:rgba(10,11,15,.95);border:1px solid rgba(224,178,92,.4);border-radius:14px;padding:22px;
+    background:rgba(10,11,15,.95);border:1px solid rgba(217,201,166,.4);border-radius:14px;padding:22px;
     font-size:14px;line-height:1.5;text-align:center;display:none}
   .solo-lectores{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .solo-lectores-fijo{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:18px;background:#0A0C11;border-top:1px solid rgba(224,178,92,.3)}
+  .solo-lectores-fijo{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:18px;background:#0A0C11;border-top:1px solid rgba(217,201,166,.3)}
   .solo-lectores-fijo ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-  .solo-lectores-fijo a{color:var(--oro-claro);text-decoration:none;border:1px solid rgba(224,178,92,.35);border-radius:999px;padding:8px 14px;font-size:13px}
+  .solo-lectores-fijo a{color:var(--oro-claro);text-decoration:none;border:1px solid rgba(217,201,166,.35);border-radius:999px;padding:8px 14px;font-size:13px}
   /* ---- v2: apertura épica ---- */
   .cine-i,.cine-d{position:fixed;left:0;right:0;height:0;background:#020304;z-index:7;pointer-events:none;
     transition:height .5s cubic-bezier(.2,.8,.2,1)}
   .cine-i{top:0}.cine-d{bottom:0}
   body.cine .cine-i,body.cine .cine-d{height:11vh}
   .sonido{pointer-events:auto;align-self:flex-end;width:40px;height:40px;border-radius:50%;cursor:pointer;padding:0;
-    border:1px solid rgba(224,178,92,.4);background:rgba(12,13,18,.55);backdrop-filter:blur(6px);
+    border:1px solid rgba(217,201,166,.4);background:rgba(12,13,18,.55);backdrop-filter:blur(6px);
     display:grid;place-items:center;color:var(--oro);
     transition:color .2s,border-color .2s,transform .15s}
   .sonido:hover{transform:scale(1.06)}
@@ -130,13 +129,13 @@
   .leyenda{position:fixed;left:50%;top:15%;transform:translate(-50%,-50%) scale(.9);z-index:6;pointer-events:none;
     opacity:0;transition:opacity .45s ease,transform .45s cubic-bezier(.2,1.4,.35,1);
     font-size:clamp(15px,2.1vw,23px);font-weight:600;letter-spacing:.34em;text-transform:uppercase;
-    color:var(--oro-claro);text-shadow:0 0 26px rgba(224,178,92,.7),0 0 70px rgba(224,178,92,.35);white-space:nowrap}
+    color:var(--oro-claro);text-shadow:0 0 26px rgba(217,201,166,.7),0 0 70px rgba(217,201,166,.35);white-space:nowrap}
   .leyenda.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
   @media (max-width:760px){
     .hud{padding:16px 15px 18px}
     .pie{flex-direction:column;align-items:flex-start;gap:14px}
     h1{max-width:13ch;font-size:clamp(27px,7.6vw,38px)}
-    .cta{padding:13px 22px;font-size:12px}
+    .cta{font-size:10.5px;letter-spacing:.16em}
     .rasga{bottom:132px}
     .sonido{width:36px;height:36px}
     .leyenda{top:12%;font-size:15px;letter-spacing:.26em}
@@ -166,8 +165,8 @@
   </button>
   <div class="pie">
     <p class="sub">Cada carta es una puerta.</p>
-    <button class="cta" id="cta">Rasgar el sobre
-      <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+    <button class="cta" id="cta" type="button">Volver a cerrar el sobre
+      <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v4h4"/></svg>
     </button>
   </div>
 </header>
@@ -332,19 +331,19 @@
   renderer.toneMappingExposure = 1.30;
 
   const escena = new THREE.Scene();
-  escena.background = new THREE.Color('#05070A');
+  escena.background = new THREE.Color('#050609');
   /* la niebla se come el oro en movil: la camara esta al doble de distancia */
-escena.fog = new THREE.FogExp2('#05070A', esMovil() ? 0.012 : 0.05);
+escena.fog = new THREE.FogExp2('#050609', esMovil() ? 0.012 : 0.05);
   const camara = new THREE.PerspectiveCamera(36, innerWidth / innerHeight, 0.1, 120);
   camara.position.set(0, 0.1, 7.0);
   const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------------- luces ---------------- */
-  escena.add(new THREE.HemisphereLight('#ffeccb', '#08090d', 0.9));
-  const key = new THREE.DirectionalLight('#fff2d0', 3.0); key.position.set(2.2, 3.4, 4.0);
+  escena.add(new THREE.HemisphereLight('#f2ead6', '#08090d', 0.9));
+  const key = new THREE.DirectionalLight('#fff8ec', 3.0); key.position.set(2.2, 3.4, 4.0);
   escena.add(key);
-  const rim = new THREE.DirectionalLight('#8fb0ff', 0.75); rim.position.set(-3.4, 0.8, -2.6); escena.add(rim);
-  const foco = new THREE.PointLight('#E0B25C', 14, 18, 2); foco.position.set(0, -0.4, 2.6); escena.add(foco);
+  const rim = new THREE.DirectionalLight('#9fb6ff', 0.75); rim.position.set(-3.4, 0.8, -2.6); escena.add(rim);
+  const foco = new THREE.PointLight('#D9C9A6', 14, 18, 2); foco.position.set(0, -0.4, 2.6); escena.add(foco);
 
   /* ---------------- textura del sobre ---------------- */
   const ESC_SOBRE = window.SIN_GPU ? 1 : 1.4;
@@ -364,162 +363,151 @@ escena.fog = new THREE.FogExp2('#05070A', esMovil() ? 0.012 : 0.05);
     g.putImageData(img, 0, 0);
   }
 
+  /* arrugas del foil: campo de altura procedural -> bumpMap + grosor de iridiscencia */
+  function arrugas() {
+    const S = 512;
+    const c = document.createElement('canvas'); c.width = c.height = S;
+    const g = c.getContext('2d');
+    g.fillStyle = '#808080'; g.fillRect(0, 0, S, S);
+    for (let i = 0; i < 80; i++) {
+      const x = Math.random() * S, y = Math.random() * S, r = 18 + Math.random() * 95;
+      const v = Math.random() > .5 ? 255 : 0;
+      const grd = g.createRadialGradient(x, y, 0, x, y, r);
+      grd.addColorStop(0, 'rgba(' + v + ',' + v + ',' + v + ',' + (.10 + Math.random() * .16).toFixed(3) + ')');
+      grd.addColorStop(1, 'rgba(' + v + ',' + v + ',' + v + ',0)');
+      g.save(); g.translate(x, y); g.rotate(Math.random() * Math.PI); g.scale(1, .35 + Math.random() * .5); g.translate(-x, -y);
+      g.fillStyle = grd; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); g.restore();
+    }
+    g.globalAlpha = .05;
+    for (let i = 0; i < 46; i++) {
+      g.strokeStyle = Math.random() > .5 ? '#fff' : '#000'; g.lineWidth = 1 + Math.random() * 2;
+      g.beginPath(); let x = Math.random() * S, y = Math.random() * S; g.moveTo(x, y);
+      for (let k = 0; k < 5; k++) { x += (Math.random() - .5) * 130; y += (Math.random() - .5) * 130; g.lineTo(x, y); }
+      g.stroke();
+    }
+    g.globalAlpha = 1;
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+  }
+
   function texturaSobre() {
     const c = document.createElement('canvas'); c.width = SW; c.height = SH;
     const g = c.getContext('2d');
+    const cx = SW / 2, cy = SH * 0.40, R = SW * 0.30;   /* etiqueta circular de coleccionista */
 
-    /* 1. oro base: UNIFORME y rico. El volumen lo da el reflejo del estudio, no el dibujo. */
-    g.fillStyle = '#F3C559'; g.fillRect(0, 0, SW, SH);
-    const luz = g.createLinearGradient(0, 0, 0, SH);
-    /* oro plano: el volumen lo dan el bisel y el reflejo, no una rampa de color */
-    luz.addColorStop(0, 'rgba(255,252,240,.20)');
-    luz.addColorStop(.12, 'rgba(255,248,226,.14)');
-    luz.addColorStop(.42, 'rgba(255,238,200,.04)');
-    luz.addColorStop(.62, 'rgba(92,58,12,.09)');
-    luz.addColorStop(.88, 'rgba(120,78,20,.06)');
-    luz.addColorStop(1, 'rgba(255,246,222,.12)');
+    /* 1. base: foil champán plateado, uniforme */
+    g.fillStyle = '#E5D7B6'; g.fillRect(0, 0, SW, SH);
+    const luz = g.createLinearGradient(0, 0, SW, SH);
+    luz.addColorStop(0, 'rgba(255,253,246,.22)');
+    luz.addColorStop(.5, 'rgba(255,248,232,.05)');
+    luz.addColorStop(1, 'rgba(150,140,118,.10)');
     g.fillStyle = luz; g.fillRect(0, 0, SW, SH);
 
-    /* 2. vetas del foil: bandas anchas y suaves, nunca rayas */
+    /* 2. sheen holográfico: bandas arcoíris sutiles en diagonal, como el foil de verdad */
+    g.save(); g.globalCompositeOperation = 'overlay';
+    const holo = g.createLinearGradient(0, SH, SW, 0);
+    holo.addColorStop(0.00, 'rgba(120,220,180,0)');
+    holo.addColorStop(0.18, 'rgba(120,220,180,.20)');
+    holo.addColorStop(0.34, 'rgba(255,180,220,.20)');
+    holo.addColorStop(0.50, 'rgba(180,160,255,.20)');
+    holo.addColorStop(0.66, 'rgba(150,210,255,.20)');
+    holo.addColorStop(0.82, 'rgba(255,225,150,.20)');
+    holo.addColorStop(1.00, 'rgba(120,220,180,0)');
+    g.fillStyle = holo; g.fillRect(0, 0, SW, SH); g.restore();
+
+    /* 3. vetas del foil */
     g.globalCompositeOperation = 'overlay';
-    for (let k = 0; k < 7; k++) {
-      const x0 = (k / 7) * SW * 1.6 - SW * .3;
-      const vb = g.createLinearGradient(x0, 0, x0 + SW * .45, SH);
+    for (let k = 0; k < 6; k++) {
+      const x0 = (k / 6) * SW * 1.5 - SW * .25;
+      const vb = g.createLinearGradient(x0, 0, x0 + SW * .4, SH);
       vb.addColorStop(0, 'rgba(255,255,255,0)');
-      vb.addColorStop(.5, 'rgba(255,252,240,' + (.10 + Math.random() * .07).toFixed(3) + ')');
+      vb.addColorStop(.5, 'rgba(255,253,246,' + (.08 + Math.random() * .06).toFixed(3) + ')');
       vb.addColorStop(1, 'rgba(0,0,0,0)');
       g.fillStyle = vb; g.fillRect(0, 0, SW, SH);
     }
     g.globalCompositeOperation = 'source-over';
 
-    /* 3. grano: lo que separa foil de cartulina */
-    
-
-    /* 4. crimp estriado arriba y abajo */
+    /* 4. crimp troquelado arriba y abajo: el cierre del sobre */
     function crimp(y0) {
-      const gr = g.createLinearGradient(0, y0, 0, y0 + 58);
-      gr.addColorStop(0, 'rgba(255,248,220,.55)');
-      gr.addColorStop(.42, 'rgba(226,192,130,.60)');
-      gr.addColorStop(.62, 'rgba(184,146,78,.60)');
-      gr.addColorStop(1, 'rgba(255,240,205,.50)');
-      g.fillStyle = gr; g.fillRect(0, y0, SW, 58);
+      const gr = g.createLinearGradient(0, y0, 0, y0 + 64);
+      gr.addColorStop(0, 'rgba(255,251,240,.6)');
+      gr.addColorStop(.42, 'rgba(228,216,188,.62)');
+      gr.addColorStop(.62, 'rgba(176,164,138,.62)');
+      gr.addColorStop(1, 'rgba(255,248,232,.55)');
+      g.fillStyle = gr; g.fillRect(0, y0, SW, 64);
       g.globalCompositeOperation = 'overlay';
-      for (let x = 0; x < SW; x += 8) {
-        g.fillStyle = 'rgba(0,0,0,.30)'; g.fillRect(x, y0, 3, 58);
-        g.fillStyle = 'rgba(255,255,255,.34)'; g.fillRect(x + 3, y0, 2, 58);
+      for (let x = 0; x < SW; x += 9) {
+        g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(x, y0, 3, 64);
+        g.fillStyle = 'rgba(255,255,255,.34)'; g.fillRect(x + 3, y0, 2, 64);
       }
       g.globalCompositeOperation = 'source-over';
-      g.fillStyle = 'rgba(58,40,10,.55)'; g.fillRect(0, y0 + 58, SW, 2);
-      g.fillStyle = 'rgba(255,252,236,.35)'; g.fillRect(0, y0 + 60, SW, 1);
+      g.fillStyle = 'rgba(96,88,72,.5)'; g.fillRect(0, y0 + 64, SW, 2);
+      g.fillStyle = 'rgba(255,252,240,.35)'; g.fillRect(0, y0 + 66, SW, 1);
     }
-    crimp(0); crimp(SH - 58);
+    crimp(0); crimp(SH - 64);
 
-    /* 5. bisel de pieza maciza: filo exterior, cara inclinada, filo interior */
+    /* 5. bisel de pieza sellada */
     const bisel = 12;
     g.lineWidth = bisel * 2; g.strokeStyle = 'rgba(255,255,250,.9)';
     g.beginPath(); g.moveTo(bisel, SH - bisel); g.lineTo(bisel, bisel); g.lineTo(SW - bisel, bisel); g.stroke();
-    g.lineWidth = bisel * 2; g.strokeStyle = 'rgba(64,44,10,.40)';
+    g.lineWidth = bisel * 2; g.strokeStyle = 'rgba(100,92,76,.4)';
     g.beginPath(); g.moveTo(bisel, SH - bisel); g.lineTo(SW - bisel, SH - bisel); g.lineTo(SW - bisel, bisel); g.stroke();
     g.lineWidth = 2.2; g.strokeStyle = 'rgba(255,255,252,.95)'; g.strokeRect(bisel + 1, bisel + 1, SW - bisel * 2 - 2, SH - bisel * 2 - 2);
-    g.lineWidth = 2.4; g.strokeStyle = 'rgba(58,40,10,.42)'; g.strokeRect(bisel + 5, bisel + 5, SW - bisel * 2 - 10, SH - bisel * 2 - 10);
 
-    /* 5b. barrido especular: la luz corriendo por una cara pulida */
+    /* 6. etiqueta circular: cielo estrellado + estrella legendaria, como un booster real */
     g.save();
-    g.globalCompositeOperation = 'screen';
-    const barrido = g.createLinearGradient(SW * .08, SH * .12, SW * .92, SH * .62);
-    barrido.addColorStop(.00, 'rgba(255,255,255,0)');
-    barrido.addColorStop(.34, 'rgba(255,252,240,0)');
-    barrido.addColorStop(.46, 'rgba(255,255,255,.20)');
-    barrido.addColorStop(.50, 'rgba(255,255,255,.30)');
-    barrido.addColorStop(.55, 'rgba(255,252,240,.10)');
-    barrido.addColorStop(.70, 'rgba(255,255,255,0)');
-    g.fillStyle = barrido; g.fillRect(0, 0, SW, SH);
+    g.shadowColor = 'rgba(40,36,28,.5)'; g.shadowBlur = 26; g.shadowOffsetY = 6;
+    g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fillStyle = '#0a1024'; g.fill();
     g.restore();
-
-    /* 6. ventana de arte */
     g.save();
-    g.beginPath(); g.rect(VX, VY, VW, VH); g.clip();
-    const fondo = g.createLinearGradient(VX, VY, VX, VY + VH);
-    fondo.addColorStop(0, '#0b0703'); fondo.addColorStop(.45, '#1d1206'); fondo.addColorStop(1, '#0a0602');
-    g.fillStyle = fondo; g.fillRect(VX, VY, VW, VH);
-
-    g.translate(VX + VW / 2, VY + VH / 2);
-    /* rayos: muchos y finos, con caida suave */
-    for (let i = 0; i < 72; i++) {
-      g.rotate(Math.PI * 2 / 72);
-      const largo = VH * (.34 + (i % 3) * .07);
-      const rg = g.createLinearGradient(0, 0, 0, -largo);
-      rg.addColorStop(0, 'rgba(255,236,190,.55)');
-      rg.addColorStop(.55, 'rgba(255,206,110,.22)');
-      rg.addColorStop(1, 'rgba(255,190,80,0)');
-      g.fillStyle = rg;
-      g.beginPath(); g.moveTo(-2.6, 0); g.lineTo(2.6, 0); g.lineTo(0, -largo); g.fill();
+    g.beginPath(); g.arc(cx, cy, R - 6, 0, Math.PI * 2); g.clip();
+    const cielo = g.createRadialGradient(cx, cy - R * .3, R * .1, cx, cy, R);
+    cielo.addColorStop(0, '#1a2450'); cielo.addColorStop(.6, '#0c1430'); cielo.addColorStop(1, '#060a18');
+    g.fillStyle = cielo; g.fillRect(cx - R, cy - R, R * 2, R * 2);
+    for (let i = 0; i < 170; i++) {
+      const a = Math.random() * Math.PI * 2, rr = Math.sqrt(Math.random()) * (R - 10);
+      g.fillStyle = 'rgba(255,255,255,' + (.2 + Math.random() * .6).toFixed(2) + ')';
+      g.fillRect(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, Math.random() * 2 + .5, Math.random() * 2 + .5);
     }
-    g.globalCompositeOperation = 'lighter';
-    const halo = g.createRadialGradient(0, 0, 6, 0, 0, VH * .46);
-    halo.addColorStop(0, 'rgba(255,252,236,.95)');
-    halo.addColorStop(.18, 'rgba(255,226,150,.55)');
-    halo.addColorStop(.55, 'rgba(200,140,50,.16)');
-    halo.addColorStop(1, 'rgba(120,70,20,0)');
-    g.fillStyle = halo; g.beginPath(); g.arc(0, 0, VH * .46, 0, Math.PI * 2); g.fill();
-    const nucleo = g.createRadialGradient(0, 0, 0, 0, 0, VH * .10);
-    nucleo.addColorStop(0, '#ffffff'); nucleo.addColorStop(.55, 'rgba(255,246,214,.95)');
-    nucleo.addColorStop(1, 'rgba(255,214,130,0)');
-    g.fillStyle = nucleo; g.beginPath(); g.arc(0, 0, VH * .10, 0, Math.PI * 2); g.fill();
-    g.globalCompositeOperation = 'source-over';
-    /* barrido especular diagonal */
-    const esp = g.createLinearGradient(-VW / 2, VH / 2, VW / 2, -VH / 2);
-    esp.addColorStop(.32, 'rgba(255,255,255,0)');
-    esp.addColorStop(.48, 'rgba(255,255,255,.16)');
-    esp.addColorStop(.56, 'rgba(255,255,255,.05)');
-    esp.addColorStop(.70, 'rgba(255,255,255,0)');
-    g.fillStyle = esp; g.fillRect(-VW / 2, -VH / 2, VW, VH);
+    g.translate(cx, cy - R * .14);
+    g.fillStyle = '#F3ECDC'; g.shadowColor = 'rgba(255,240,200,.9)'; g.shadowBlur = 30;
+    g.beginPath();
+    for (let i = 0; i < 8; i++) { const rr = i % 2 ? R * .12 : R * .30; const a = (i / 8) * Math.PI * 2 - Math.PI / 2;
+      g[i ? 'lineTo' : 'moveTo'](Math.cos(a) * rr, Math.sin(a) * rr); }
+    g.closePath(); g.fill(); g.shadowBlur = 0;
     g.restore();
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = '#F3ECDC'; g.letterSpacing = '3px';
+    g.font = '700 ' + Math.round(R * .20) + 'px "Space Grotesk", system-ui, sans-serif';
+    g.fillText('7 CARTAS', cx, cy + R * .44);
+    g.font = '600 ' + Math.round(R * .11) + 'px "Space Grotesk", system-ui, sans-serif';
+    g.fillStyle = 'rgba(243,236,220,.82)';
+    g.fillText('1 LEGENDARIA', cx, cy + R * .64);
+    g.letterSpacing = '0px';
+    g.lineWidth = 8; g.strokeStyle = '#E2D3AE'; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.stroke();
+    g.lineWidth = 2.5; g.strokeStyle = 'rgba(255,250,236,.9)'; g.beginPath(); g.arc(cx, cy, R - 7, 0, Math.PI * 2); g.stroke();
+    g.lineWidth = 2; g.strokeStyle = 'rgba(120,110,88,.7)'; g.beginPath(); g.arc(cx, cy, R + 5, 0, Math.PI * 2); g.stroke();
 
-    /* la ventana va hundida: sombra arrojada hacia fuera y bisel interior */
-    g.save();
-    g.shadowColor = 'rgba(42,26,4,.75)'; g.shadowBlur = 22; g.shadowOffsetY = 7;
-    g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = 3;
-    g.strokeRect(VX - 2, VY - 2, VW + 4, VH + 4);
-    g.restore();
-    /* marco de la ventana: doble filo, uno claro y otro oscuro */
-    g.lineWidth = 7; g.strokeStyle = 'rgba(255,250,228,.5)'; g.strokeRect(VX - 3.5, VY - 3.5, VW + 7, VH + 7);
-    g.lineWidth = 3; g.strokeStyle = 'rgba(52,36,8,.75)'; g.strokeRect(VX, VY, VW, VH);
-    g.lineWidth = 1.5; g.strokeStyle = 'rgba(255,244,208,.55)'; g.strokeRect(VX + 3, VY + 3, VW - 6, VH - 6);
+    /* 7. línea de rasgado troquelada bajo el crimp + muesca de inicio */
+    const yR = 64 + 26;
+    g.setLineDash([10, 9]); g.lineWidth = 2.6; g.strokeStyle = 'rgba(96,88,72,.55)';
+    g.beginPath(); g.moveTo(26, yR); g.lineTo(SW - 26, yR); g.stroke(); g.setLineDash([]);
+    g.fillStyle = 'rgba(255,250,236,.5)'; g.fillRect(26, yR + 2.6, SW - 52, 1.2);
+    g.fillStyle = 'rgba(70,64,52,.7)';
+    g.beginPath(); g.moveTo(0, yR - 9); g.lineTo(20, yR); g.lineTo(0, yR + 9); g.fill();
 
-    /* 7. tipografia grabada: hundida, no impresa encima */
-    function grabado(txt, x, y, fuente, tracking, alfa) {
-      g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.font = fuente; g.letterSpacing = tracking + 'px';
-      g.fillStyle = 'rgba(255,250,232,' + (alfa * .55) + ')';
-      g.fillText(txt, x, y + 2.2);
-      g.fillStyle = 'rgba(38,25,5,' + alfa + ')';
-      g.fillText(txt, x, y);
-      g.letterSpacing = '0px';
-    }
+    /* 8. serie grabada abajo */
+    g.fillStyle = 'rgba(70,64,52,.72)'; g.textAlign = 'center';
+    g.font = '600 ' + Math.round(SW * .030) + 'px "Space Grotesk", system-ui, sans-serif';
+    g.letterSpacing = '5px'; g.fillText('SERIE 01 — SIETE PUERTAS', cx, SH - 110); g.letterSpacing = '0px';
 
-    grabado('7 CARTAS · 1 LEGENDARIA', SW / 2, SH - 168, '700 46px "Space Grotesk", system-ui, sans-serif', 6, .80);
-    grabado('SERIE 01 — SIETE PUERTAS', SW / 2, SH - 106, '700 36px "Space Grotesk", system-ui, sans-serif', 5, .58);
-
-    /* 8. linea de rasgado: punteado fino + muescas en los extremos */
-    const yR = SH * .22;
-    g.setLineDash([9, 11]); g.lineWidth = 2.4; g.strokeStyle = 'rgba(58,40,9,.5)';
-    g.beginPath(); g.moveTo(30, yR); g.lineTo(SW - 30, yR); g.stroke(); g.setLineDash([]);
-    g.fillStyle = 'rgba(255,250,230,.5)';
-    g.fillRect(30, yR + 2.6, SW - 60, 1.2);
-    g.fillStyle = 'rgba(40,27,6,.55)';
-    g.beginPath(); g.moveTo(0, yR - 7); g.lineTo(16, yR); g.lineTo(0, yR + 7); g.fill();
-    g.beginPath(); g.moveTo(SW, yR - 7); g.lineTo(SW - 16, yR); g.lineTo(SW, yR + 7); g.fill();
-
-    /* 9. vineta suave en los bordes: el foil se curva */
+    /* 9. viñeta: el foil se curva */
     g.globalCompositeOperation = 'multiply';
-    const vig = g.createRadialGradient(SW / 2, SH * .46, SH * .30, SW / 2, SH * .46, SH * .82);
-    vig.addColorStop(0, 'rgba(255,255,255,1)');
-    vig.addColorStop(1, 'rgba(238,222,188,1)');
+    const vig = g.createRadialGradient(cx, SH * .44, SH * .30, cx, SH * .44, SH * .82);
+    vig.addColorStop(0, 'rgba(255,255,255,1)'); vig.addColorStop(1, 'rgba(236,228,210,1)');
     g.fillStyle = vig; g.fillRect(0, 0, SW, SH);
     g.globalCompositeOperation = 'source-over';
 
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 1;
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
     t.generateMipmaps = !!window.MIPMAPS;
     t.minFilter = window.MIPMAPS ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter;
     t.anisotropy = window.ANISO || 1;
@@ -530,14 +518,13 @@ escena.fog = new THREE.FogExp2('#05070A', esMovil() ? 0.012 : 0.05);
   function rugosidadSobre() {
     const c = document.createElement('canvas'); c.width = SW; c.height = SH;
     const g = c.getContext('2d');
-    g.fillStyle = '#3d3d3d'; g.fillRect(0, 0, SW, SH);   // base: espejo ancho, no rampa
-    g.fillStyle = '#6a6a6a'; g.fillRect(0, 0, SW, 58); g.fillRect(0, SH - 58, SW, 58);  // crimp mate
-    g.fillStyle = '#454545'; g.fillRect(VX, VY, VW, VH);  // ventana lisa
-    const centro = g.createRadialGradient(SW / 2, SH * .46, 40, SW / 2, SH * .46, SW * .8);
-    centro.addColorStop(0, 'rgba(20,20,20,.55)');
-    centro.addColorStop(1, 'rgba(20,20,20,0)');
+    const cx = SW / 2, cy = SH * 0.40, R = SW * 0.30;
+    g.fillStyle = '#3d3d3d'; g.fillRect(0, 0, SW, SH);
+    g.fillStyle = '#6a6a6a'; g.fillRect(0, 0, SW, 64); g.fillRect(0, SH - 64, SW, 64);
+    g.fillStyle = '#565656'; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fill();
+    const centro = g.createRadialGradient(cx, SH * .44, 40, cx, SH * .44, SW * .8);
+    centro.addColorStop(0, 'rgba(20,20,20,.5)'); centro.addColorStop(1, 'rgba(20,20,20,0)');
     g.fillStyle = centro; g.fillRect(0, 0, SW, SH);
-    
     const t = new THREE.CanvasTexture(c); t.anisotropy = 1;
     t.generateMipmaps = !!window.MIPMAPS;
     t.minFilter = window.MIPMAPS ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter;
@@ -703,17 +690,26 @@ escena.fog = new THREE.FogExp2('#05070A', esMovil() ? 0.012 : 0.05);
 
     const texFull = texturaSobre();
     const rugFull = rugosidadSobre();
-    matCaraSobre = new THREE.MeshStandardMaterial({
-      map: texFull, roughnessMap: rugFull, metalness: .86, roughness: 1.0, envMapIntensity: 1.9,
-      emissiveMap: texFull, emissive: '#FFD98F', emissiveIntensity: .16
+    const arrFull = arrugas();   /* relieve de arrugas: también modula el arcoíris del foil */
+    /* foil holográfico de verdad: iridiscencia de película fina + arrugas + barniz */
+    const HOLO = {
+      metalness: .92, roughness: 1.0, envMapIntensity: 2.2,
+      iridescence: 1.0, iridescenceIOR: 1.32, iridescenceThicknessRange: [140, 480],
+      iridescenceThicknessMap: arrFull,
+      clearcoat: .55, clearcoatRoughness: .3,
+      bumpMap: arrFull, bumpScale: .02,
+      emissiveMap: texFull, emissive: '#F3ECDC', emissiveIntensity: .12
+    };
+    matCaraSobre = new THREE.MeshPhysicalMaterial(Object.assign({ map: texFull, roughnessMap: rugFull }, HOLO));
+    matOro = new THREE.MeshPhysicalMaterial({
+      color: '#E2D3AE', metalness: .96, roughness: .26, envMapIntensity: 2.1,
+      iridescence: .85, iridescenceIOR: 1.3, iridescenceThicknessRange: [120, 420],
+      clearcoat: .5, clearcoatRoughness: .3
     });
-    matOro = new THREE.MeshStandardMaterial({ color: '#F3D69B', metalness: .96, roughness: .24, envMapIntensity: 2.1 });
 
     /* las piezas comparten la textura del sobre; sus UV se recalculan en geometriaDe */
-    matCaraUV = new THREE.MeshStandardMaterial({
-      map: texFull, roughnessMap: rugFull, metalness: 1.0, roughness: 1.0, envMapIntensity: 2.6,
-      emissiveMap: texFull, emissive: '#FFD98F', emissiveIntensity: .10
-    });
+    matCaraUV = new THREE.MeshPhysicalMaterial(Object.assign({ map: texFull, roughnessMap: rugFull }, HOLO,
+      { metalness: 1.0, envMapIntensity: 2.6, emissiveIntensity: .08 }));
 
     caja = new THREE.Mesh(new THREE.BoxGeometry(ANCHO_S, ALTO_S, GROSOR),
       [matOro, matOro, matOro, matOro, matCaraSobre, matOro]);
@@ -734,7 +730,7 @@ escena.fog = new THREE.FogExp2('#05070A', esMovil() ? 0.012 : 0.05);
     sobre.add(grieta);
     /* resplandor de fondo, muy tenue y detras: da aire, no lava nada */
     const fondo = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: CARTA.glow(256, 'rgba(255,226,168,.55)'), color: '#FFE8BC',
+      map: CARTA.glow(256, 'rgba(248,240,220,.55)'), color: '#F2EAD8',
       transparent: true, opacity: .16, blending: THREE.AdditiveBlending, depthWrite: false
     }));
     fondo.scale.setScalar(9.5); fondo.position.set(0, .1, -3.4);
@@ -752,7 +748,7 @@ escena.fog = new THREE.FogExp2('#05070A', esMovil() ? 0.012 : 0.05);
     const geoP = new THREE.BufferGeometry();
     geoP.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     polvo = new THREE.Points(geoP, new THREE.PointsMaterial({
-      color: '#FFE3B0', size: .026, transparent: true, opacity: .55,
+      color: '#F2EAD8', size: .026, transparent: true, opacity: .55,
       blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true
     }));
     escena.add(polvo);
@@ -845,7 +841,7 @@ escena.fog = new THREE.FogExp2('#05070A', esMovil() ? 0.012 : 0.05);
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     const mat = new THREE.PointsMaterial({ size: .07, map: CARTA.glow(64), transparent: true,
-      opacity: 1, depthWrite: false, blending: THREE.AdditiveBlending, color: '#FFE7AE' });
+      opacity: 1, depthWrite: false, blending: THREE.AdditiveBlending, color: '#FFF4DE' });
     if (chispas) { escena.remove(chispas); chispas.geometry.dispose(); chispas.material.dispose(); }
     chispas = new THREE.Points(geo, mat);
     chispas.userData = { vel, vida: 0 };
@@ -910,7 +906,7 @@ escena.fog = new THREE.FogExp2('#05070A', esMovil() ? 0.012 : 0.05);
       /* no ha llegado: la grieta se apaga, el sobre sigue cerrado */
       progObj = 0; trazo.length = 0;
       if (grieta) { grieta.visible = false; }
-      document.getElementById('cta').textContent = 'Rasgar el sobre';
+      document.getElementById('cta').textContent = 'Volver a cerrar el sobre';
     }
   }
 
@@ -987,14 +983,14 @@ escena.fog = new THREE.FogExp2('#05070A', esMovil() ? 0.012 : 0.05);
   /* los tres golpes de luz del rompimiento: destello, anillo y haz */
   function beatsDeLuz(medio) {
     const destello = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: CARTA.glow(256, 'rgba(255,241,208,.98)'), color: '#FFF6DE',
+      map: CARTA.glow(256, 'rgba(255,250,238,.98)'), color: '#FFFAF0',
       transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false
     }));
     destello.position.set(medio.x, medio.y, .8);
     destello.scale.setScalar(.5);
     const cA = document.createElement('canvas'); cA.width = cA.height = 256;
     const gA = cA.getContext('2d');
-    gA.strokeStyle = 'rgba(255,238,196,.95)'; gA.lineWidth = 9;
+    gA.strokeStyle = 'rgba(250,244,228,.95)'; gA.lineWidth = 9;
     gA.beginPath(); gA.arc(128, 128, 108, 0, Math.PI * 2); gA.stroke();
     gA.strokeStyle = 'rgba(255,252,240,.9)'; gA.lineWidth = 2.5;
     gA.beginPath(); gA.arc(128, 128, 112, 0, Math.PI * 2); gA.stroke();
@@ -1007,7 +1003,7 @@ escena.fog = new THREE.FogExp2('#05070A', esMovil() ? 0.012 : 0.05);
     const cH = document.createElement('canvas'); cH.width = 256; cH.height = 256;
     const gH = cH.getContext('2d');
     const lg = gH.createLinearGradient(0, 256, 0, 0);
-    lg.addColorStop(0, 'rgba(255,242,205,.9)'); lg.addColorStop(.32, 'rgba(255,226,152,.38)'); lg.addColorStop(1, 'rgba(255,220,140,0)');
+    lg.addColorStop(0, 'rgba(255,250,236,.9)'); lg.addColorStop(.32, 'rgba(244,234,208,.38)'); lg.addColorStop(1, 'rgba(236,226,200,0)');
     gH.fillStyle = lg;
     gH.beginPath(); gH.moveTo(98, 256); gH.lineTo(158, 256); gH.lineTo(238, 0); gH.lineTo(18, 0); gH.closePath(); gH.fill();
     const texHaz = new THREE.CanvasTexture(cH); texHaz.colorSpace = THREE.SRGBColorSpace;
@@ -1027,7 +1023,7 @@ escena.fog = new THREE.FogExp2('#05070A', esMovil() ? 0.012 : 0.05);
   function coronar(g) {
     SONIDO.legendaria();
     coronaFX = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: CARTA.glow(256, 'rgba(255,235,180,.98)'), color: '#FFD98F',
+      map: CARTA.glow(256, 'rgba(255,248,228,.98)'), color: '#F3ECDC',
       transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false
     }));
     coronaFX.position.copy(g.position); coronaFX.position.z += .35;
@@ -1304,7 +1300,7 @@ escena.fog = new THREE.FogExp2('#05070A', esMovil() ? 0.012 : 0.05);
         document.body.classList.remove('cine');
         sobre.visible = false;
         const cta = document.getElementById('cta');
-        cta.textContent = 'Volver a guardar'; cta.removeAttribute('disabled');
+        cta.textContent = 'Volver a cerrar el sobre'; cta.removeAttribute('disabled');
         cta.onclick = ev => { ev.stopPropagation(); location.reload(); };
         if (esMovil()) {
           document.getElementById('contador').classList.add('on');

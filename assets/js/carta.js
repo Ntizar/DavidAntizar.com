@@ -62,12 +62,12 @@
 
     /* ---------- 1. marco metálico ---------- */
     const oro = g.createLinearGradient(0, 0, W, H);
-    oro.addColorStop(0.00, '#fbe7a8');
-    oro.addColorStop(0.20, '#e9c877');
-    oro.addColorStop(0.42, '#a8812f');
-    oro.addColorStop(0.62, '#f3d992');
-    oro.addColorStop(0.82, '#b9963c');
-    oro.addColorStop(1.00, '#f6e2a6');
+    oro.addColorStop(0.00, '#F7F0DE');
+    oro.addColorStop(0.20, '#E6D8B8');
+    oro.addColorStop(0.42, '#B6AA8E');
+    oro.addColorStop(0.62, '#F0E6CC');
+    oro.addColorStop(0.82, '#C2B69A');
+    oro.addColorStop(1.00, '#F4EDDA');
     rr(g, 0, 0, W, H, 56); g.fillStyle = oro; g.fill();
 
     /* filo interior del marco */
@@ -93,9 +93,9 @@
     g.save();
     g.beginPath(); g.arc(M + 32, yNom + 32, 32, 0, Math.PI * 2);
     const cg = g.createRadialGradient(M + 24, yNom + 22, 4, M + 32, yNom + 32, 34);
-    cg.addColorStop(0, '#ffeeb8'); cg.addColorStop(1, '#b08a38');
+    cg.addColorStop(0, '#FFF6E0'); cg.addColorStop(1, '#B6AA8E');
     g.fillStyle = cg; g.fill();
-    g.fillStyle = '#241a05';
+    g.fillStyle = '#2A2620';
     g.font = '700 34px "Space Grotesk", system-ui, sans-serif';
     g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillText(d.tipo, M + 32, yNom + 34);
@@ -124,7 +124,7 @@
       }
       lineas = [a, b].filter(Boolean);
     }
-    g.fillStyle = '#F7F3EA';
+    g.fillStyle = '#F7F4EE';
     g.textAlign = 'left'; g.textBaseline = 'middle';
     g.letterSpacing = '2px';
     const yBase = lineas.length > 1 ? yNom + 12 : yNom + 34;
@@ -143,7 +143,7 @@
     g.fillText(String(d.pv), W - M, yNom + 34);
 
     /* hairline */
-    g.strokeStyle = 'rgba(224,178,92,.45)'; g.lineWidth = 1.5;
+    g.strokeStyle = 'rgba(217,201,166,.45)'; g.lineWidth = 1.5;
     g.beginPath(); g.moveTo(M, yNom + 88); g.lineTo(W - M, yNom + 88); g.stroke();
 
     /* ---------- 4. ventana con arte ---------- */
@@ -210,7 +210,7 @@
 
     /* borde dorado de la ventana */
     rr(g, VX, VY, VW, VH, 18);
-    g.strokeStyle = 'rgba(224,178,92,.92)'; g.lineWidth = 4; g.stroke();
+    g.strokeStyle = 'rgba(217,201,166,.92)'; g.lineWidth = 4; g.stroke();
 
     /* ---------- 5. fila de ataque ---------- */
     const yAta = VY + VH + 30;
@@ -220,7 +220,7 @@
     g.fillText('Abrir esta puerta', M, yAta + 14);
     g.textAlign = 'right';
     g.font = '600 27px "Space Grotesk", system-ui, sans-serif';
-    g.fillStyle = '#E0B25C';
+    g.fillStyle = '#D9C9A6';
     g.letterSpacing = '3px';
     g.fillText(d.etiqueta, W - M, yAta + 14);
     g.letterSpacing = '0px';
@@ -248,7 +248,7 @@
     g.textAlign = 'left';
     g.font = '600 23px "Space Grotesk", system-ui, sans-serif';
     g.letterSpacing = '2px';
-    g.fillStyle = d.rareza === 'legendaria' ? '#F3D992' : (d.rareza === 'rara' ? '#CFA9F0' : '#A9A296');
+    g.fillStyle = d.rareza === 'legendaria' ? '#F3ECDC' : (d.rareza === 'rara' ? '#CFA9F0' : '#A9A296');
     g.fillText(NOMBRE_RAREZA[d.rareza] || 'COMÚN', M, yPie);
 
     g.textAlign = 'right';
@@ -286,14 +286,14 @@
     c.width = 1024; c.height = 512;
     const g = c.getContext('2d');
     const bg = g.createLinearGradient(0, 0, 0, 512);
-    bg.addColorStop(0, '#2b2418');
+    bg.addColorStop(0, '#262420');
     bg.addColorStop(0.42, '#14151a');
     bg.addColorStop(0.5, '#0b0c10');
     bg.addColorStop(1, '#05060a');
     g.fillStyle = bg; g.fillRect(0, 0, 1024, 512);
     /* manchas de luz: dos focos cálidos y uno frío */
-    const focos = [[210, 150, 240, 'rgba(255,226,160,.95)'], [790, 190, 210, 'rgba(224,178,92,.85)'],
-                   [520, 90, 170, 'rgba(150,190,255,.55)'], [980, 300, 150, tono || 'rgba(255,180,120,.35)']];
+    const focos = [[210, 150, 240, 'rgba(250,242,222,.95)'], [790, 190, 210, 'rgba(217,201,166,.85)'],
+                   [520, 90, 170, 'rgba(150,190,255,.55)'], [980, 300, 150, tono || 'rgba(236,224,200,.35)']];
     for (const [x, y, r, col] of focos) {
       const rad = g.createRadialGradient(x, y, 2, x, y, r);
       rad.addColorStop(0, col); rad.addColorStop(1, 'rgba(0,0,0,0)');
@@ -321,10 +321,10 @@
     const cielo = g.createLinearGradient(0, 0, 0, H);
     cielo.addColorStop(0.00, '#15171c');
     cielo.addColorStop(0.30, '#0a0b0e');
-    cielo.addColorStop(0.47, '#100d09');
-    cielo.addColorStop(0.50, '#3a2f22');
-    cielo.addColorStop(0.505, '#f7e9cf');
-    cielo.addColorStop(0.52, '#2a2218');
+    cielo.addColorStop(0.47, '#0e0d0c');
+    cielo.addColorStop(0.50, '#33302a');
+    cielo.addColorStop(0.505, '#f4efe2');
+    cielo.addColorStop(0.52, '#262420');
     cielo.addColorStop(0.62, '#0a0806');
     cielo.addColorStop(1.00, '#010101');
     g.fillStyle = cielo; g.fillRect(0, 0, W, H);
@@ -346,8 +346,8 @@
     caja(1600, 60, 180, 760, '#f2f6ff', .70, 8);       /* tira vertical derecha */
     caja(-40, 120, 240, 700, '#fffaf0', .72, 10);      /* softbox frontal izquierda */
     caja(1848, 120, 240, 700, '#fffaf0', .72, 10);     /* softbox frontal derecha */
-    caja(300, 860, 900, 70, '#ffd9a0', .45, 12);       /* rebote calido */
-    caja(1300, 880, 620, 60, '#ffcf92', .30, 12);
+    caja(300, 860, 900, 70, '#f0e6d0', .45, 12);       /* rebote calido */
+    caja(1300, 880, 620, 60, '#ece0c8', .30, 12);
 
     /* especular puntual, muy duro: una chispa blanca */
     g.save();
@@ -373,8 +373,8 @@
     const rad = g.createRadialGradient(c.width / 2, c.height / 2, 0, c.width / 2, c.height / 2, c.width / 2);
     rad.addColorStop(0, 'rgba(255,255,255,1)');
     rad.addColorStop(0.18, color || 'rgba(255,230,170,.95)');
-    rad.addColorStop(0.55, 'rgba(224,178,92,.32)');
-    rad.addColorStop(1, 'rgba(224,178,92,0)');
+    rad.addColorStop(0.55, 'rgba(217,201,166,.32)');
+    rad.addColorStop(1, 'rgba(217,201,166,0)');
     g.fillStyle = rad; g.fillRect(0, 0, c.width, c.height);
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
