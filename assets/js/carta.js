@@ -28,7 +28,8 @@
       const img = new Image();
       img.onload = () => res(img);
       img.onerror = () => res(null);
-      img.src = BASE() + 'cartas/' + d.material + '.webp';
+      /* file:// contamina el canvas con imágenes del disco: ahí usamos el arte embebido */
+      img.src = (window.ARTE_INLINE && window.ARTE_INLINE[d.material]) || BASE() + 'cartas/' + d.material + '.webp';
     });
     return CACHE[d.id];
   }
