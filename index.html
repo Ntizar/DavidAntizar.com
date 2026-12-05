@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>David Antizar — un sobre de cartas</title>
-<meta name="description" content="Un sobre con siete cartas: LinkedIn, Instagram, X, correo, GitHub, Kit72h y mi libro. Rasga el sobre y entra.">
-<meta name="theme-color" content="#050609">
+<meta name="description" content="Un sobre con siete cartas: LinkedIn, Instagram, X, correo, GitHub, Kit72h y mi libro. Abre el sobre y entra.">
+<meta name="theme-color" content="#101A33">
 <link rel="canonical" href="https://davidantizar.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="David Antizar">
 <meta property="og:locale" content="es_ES">
 <meta property="og:title" content="David Antizar — un sobre de cartas">
-<meta property="og:description" content="Siete cartas dentro del sobre. Rasga el sobre y entra.">
+<meta property="og:description" content="Siete cartas dentro del sobre. Abre el sobre y entra.">
 <meta property="og:url" content="https://davidantizar.com/">
 <meta property="og:image" content="https://davidantizar.com/assets/img/og-cartas.jpg">
 <meta property="og:image:width" content="1200">
@@ -33,122 +33,181 @@
   @font-face{font-family:"Space Grotesk";src:url(assets/fonts/space-grotesk-500.woff2) format("woff2");font-weight:500;font-display:swap}
   @font-face{font-family:"Space Grotesk";src:url(assets/fonts/space-grotesk-600.woff2) format("woff2");font-weight:600;font-display:swap}
   @font-face{font-family:"Space Grotesk";src:url(assets/fonts/space-grotesk-700.woff2) format("woff2");font-weight:700;font-display:swap}
-  :root{--oro:#D9C9A6;--oro-claro:#F3ECDC;--marfil:#F7F4EE;--negro:#050609}
+
+  /* ---- paleta de la casa: una sola fuente para CSS y 3D ---- */
+  :root{
+    --fondo:#101A33;--fondo-rgb:16,26,51;
+    --hondo:#0A1226;
+    --acento:#F0CE86;--acento-rgb:240,206,134;
+    --acento-claro:#FBEECF;
+    --tinta:#F6F1E6;--tinta-rgb:246,241,230;
+    --tinta-boton:#171106;
+    --cristal:rgba(24,36,64,.55);
+    --bruma-rgb:90,138,224;--bruma-2-rgb:40,64,120;
+    --borde:rgba(240,206,134,.22);
+  }
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:var(--negro);color:var(--marfil);overflow:hidden;
-    font-family:"Space Grotesk",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-  #lienzo{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+  html,body{margin:0;height:100%;background:var(--fondo);color:var(--tinta);overflow:hidden;
+    font-family:"Space Grotesk",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent}
+  #lienzo{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:default}
   #lienzo.rasgando{cursor:grabbing}
   #lienzo.puntero{cursor:pointer}
+
+  /* profundidad: oro arriba, azul abajo, viñeta. Nada de negro plano. */
   .atmosfera{position:fixed;inset:0;pointer-events:none;z-index:1;
-    background:radial-gradient(58% 46% at 50% 44%,rgba(217,201,166,.16),rgba(217,201,166,0) 64%),
-      radial-gradient(100% 70% at 50% 116%,rgba(120,112,96,.22),rgba(0,0,0,0) 62%),
-      linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 24%,rgba(0,0,0,0) 60%,rgba(0,0,0,.8))}
-  .grano{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.05;mix-blend-mode:overlay;
+    background:
+      radial-gradient(54% 42% at 50% 40%,rgba(var(--acento-rgb),.16),rgba(var(--acento-rgb),0) 62%),
+      radial-gradient(96% 62% at 50% 114%,rgba(var(--bruma-rgb),.34),rgba(0,0,0,0) 64%),
+      radial-gradient(130% 96% at 50% 46%,rgba(var(--bruma-2-rgb),.5),rgba(0,0,0,0) 72%),
+      linear-gradient(180deg,rgba(3,5,12,.72),rgba(3,5,12,0) 26%,rgba(3,5,12,0) 60%,rgba(2,4,10,.92))}
+  .grano{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.045;mix-blend-mode:overlay;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  /* ---- arranque: lo primero que se ve, mientras se cuece la escena ---- */
+  .arranque{position:fixed;inset:0;z-index:20;display:grid;place-items:center;
+    background:radial-gradient(62% 50% at 50% 44%,var(--fondo),var(--hondo) 72%);
+    transition:opacity .65s ease,visibility .65s}
+  .arranque__in{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .arranque__marca{font-size:clamp(22px,3.2vw,34px);font-weight:600;letter-spacing:.34em;
+    color:var(--acento-claro);text-indent:.34em}
+  .arranque__hilo{display:block;width:96px;height:1px;background:rgba(var(--acento-rgb),.2);overflow:hidden}
+  .arranque__hilo i{display:block;width:38%;height:100%;background:var(--acento);
+    animation:hilo 1.35s cubic-bezier(.5,0,.5,1) infinite}
+  @keyframes hilo{0%{transform:translateX(-110%)}100%{transform:translateX(300%)}}
+  .arranque__nota{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:rgba(var(--tinta-rgb),.4)}
+  body.listo .arranque{opacity:0;visibility:hidden;pointer-events:none}
+
   .hud{position:fixed;inset:0;z-index:3;pointer-events:none;padding:clamp(18px,3.4vw,46px);
     display:flex;flex-direction:column;justify-content:space-between;
     opacity:0;transform:translateY(10px);transition:opacity .9s ease .3s,transform .9s cubic-bezier(.2,.8,.2,1) .3s}
   body.listo .hud{opacity:1;transform:none}
   .pie{display:flex;justify-content:space-between;align-items:flex-end;gap:26px;align-self:end;width:100%}
   h1{margin:0;font-weight:600;line-height:.98;letter-spacing:-.025em;font-size:clamp(28px,4.4vw,64px);max-width:15ch}
-  h1 em{font-style:normal;color:var(--oro-claro)}
-  .sub{margin:.8em 0 0;max-width:36ch;color:rgba(247,243,234,.62);font-size:clamp(13px,1.02vw,16px);line-height:1.5;
+  h1 em{font-style:normal;color:var(--acento-claro)}
+  .sub{margin:.8em 0 0;max-width:36ch;color:rgba(var(--tinta-rgb),.6);font-size:clamp(13px,1.02vw,16px);line-height:1.5;
     opacity:0;transform:translateY(8px);transition:opacity .6s ease .4s,transform .6s cubic-bezier(.2,.8,.2,1) .4s}
   body.abierto .sub{opacity:1;transform:none}
-  /* sin botón de abrir: la magia es el sobre. Esto es solo un enlace discreto para volver a cerrar */
-  .cta{pointer-events:none;border:0;cursor:pointer;font-family:inherit;white-space:nowrap;background:none;
-    display:inline-flex;align-items:center;gap:8px;padding:6px 2px;color:rgba(247,244,238,.46);
-    font-size:11.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
-    opacity:0;transform:translateY(6px);transition:opacity .55s ease .35s,transform .55s ease .35s,color .2s}
+
+  /* volver a cerrar: secundario, fantasma. El primario es «Abre el sobre». */
+  .cta{pointer-events:none;border:1px solid rgba(var(--acento-rgb),.26);cursor:pointer;font-family:inherit;white-space:nowrap;
+    background:rgba(10,14,26,.4);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;color:rgba(var(--tinta-rgb),.72);
+    font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+    opacity:0;transform:translateY(6px);transition:opacity .55s ease .35s,transform .55s ease .35s,color .2s,border-color .2s,background .2s}
   body.abierto .cta{opacity:1;transform:none;pointer-events:auto}
-  .cta:hover{color:var(--oro-claro)}
+  .cta:hover{color:var(--acento-claro);border-color:rgba(var(--acento-rgb),.55);background:rgba(16,22,38,.62)}
   .cta svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
   body.abierto .contador{opacity:1}
-  /* pista de apertura: un toque y el corte se dibuja solo */
-  .rasga{position:fixed;left:50%;bottom:clamp(84px,14vh,160px);transform:translateX(-50%);
-    z-index:4;pointer-events:none;text-align:center;transition:opacity .45s;opacity:1;
-    background:rgba(6,7,10,.58);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-    border:1px solid rgba(217,201,166,.26);border-radius:20px;padding:13px 24px 14px;
-    box-shadow:0 10px 40px rgba(0,0,0,.5)}
-  body.abierto .rasga,body.cine .rasga{opacity:0}
-  .rasga .fila-toca{display:flex;align-items:center;justify-content:center;gap:11px}
-  .rasga .toque{position:relative;width:26px;height:26px;flex:0 0 26px}
-  .rasga .toque i{position:absolute;inset:0;border:1.5px solid var(--oro);border-radius:50%;
-    animation:toca 1.7s cubic-bezier(.2,.6,.35,1) infinite}
-  .rasga .toque i:nth-child(2){animation-delay:.6s}
-  @keyframes toca{0%{transform:scale(.3);opacity:.95}100%{transform:scale(1.25);opacity:0}}
-  .rasga .t{font-size:12.5px;letter-spacing:.3em;text-transform:uppercase;color:rgba(247,243,234,.92);font-weight:600}
+
+  /* ---- el botón que abre el sobre: el único camino obvio ---- */
+  .abrir{position:fixed;left:50%;bottom:calc(clamp(58px,10vh,112px) + env(safe-area-inset-bottom,0px));
+    transform:translateX(-50%) translateY(10px);z-index:5;
+    display:inline-flex;align-items:center;gap:12px;padding:17px 32px;border:0;border-radius:999px;cursor:pointer;
+    font-family:inherit;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--tinta-boton);
+    background:linear-gradient(178deg,var(--acento-claro) 0%,var(--acento) 46%,#D9AE5F 100%);
+    box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 0 0 1px rgba(255,246,220,.45) inset,
+      0 16px 38px rgba(0,0,0,.5),0 0 40px rgba(var(--acento-rgb),.22);
+    opacity:0;pointer-events:none;
+    transition:opacity .5s ease .2s,transform .5s cubic-bezier(.2,.8,.2,1) .2s,box-shadow .25s}
+  .abrir::before{content:"";position:absolute;inset:-7px;border-radius:inherit;pointer-events:none;
+    border:1px solid rgba(var(--acento-rgb),.34);animation:halo 2.8s cubic-bezier(.2,.6,.35,1) infinite}
+  @keyframes halo{0%{opacity:.45;transform:scale(.97)}70%{opacity:0;transform:scale(1.14)}100%{opacity:0;transform:scale(1.14)}}
+  body.listo .abrir{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+  body.abierto .abrir,body.cine .abrir{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(8px)}
+  .abrir:hover{box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 0 0 1px rgba(255,246,220,.6) inset,
+      0 18px 44px rgba(0,0,0,.55),0 0 60px rgba(var(--acento-rgb),.42)}
+  .abrir:active{transform:translateX(-50%) scale(.975)}
+  .abrir svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+  .abrir.late{animation:late .55s cubic-bezier(.36,.07,.19,.97)}
+  @keyframes late{0%,100%{transform:translateX(-50%) translateY(0)}
+    22%{transform:translateX(-50%) translateX(-5px)}58%{transform:translateX(-50%) translateX(5px)}
+    82%{transform:translateX(-50%) translateX(-2px)}}
 
   /* ficha de carta ampliada (móvil) */
-  .ficha{position:fixed;left:50%;bottom:clamp(16px,3vh,34px);transform:translate(-50%,26px);z-index:6;
+  .ficha{position:fixed;left:50%;bottom:calc(clamp(16px,3vh,34px) + env(safe-area-inset-bottom,0px));
+    transform:translate(-50%,26px);z-index:6;
     width:min(360px,calc(100vw - 32px));opacity:0;pointer-events:none;
     transition:opacity .28s,transform .35s cubic-bezier(.2,.8,.2,1);
-    background:linear-gradient(165deg,rgba(20,22,28,.96),rgba(8,9,13,.97));
-    border:1px solid rgba(217,201,166,.4);border-radius:16px;padding:18px 20px 16px;
-    box-shadow:0 30px 70px rgba(0,0,0,.7)}
+    background:linear-gradient(168deg,rgba(18,24,40,.97),rgba(7,10,20,.98));
+    border:1px solid rgba(var(--acento-rgb),.32);border-radius:18px;padding:20px 20px 18px;
+    box-shadow:0 30px 70px rgba(0,0,0,.72),0 0 0 1px rgba(0,0,0,.4) inset}
   .ficha.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
-  .ficha .k{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--oro);margin-bottom:7px}
+  .ficha .k{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--acento);margin-bottom:8px}
   .ficha h3{margin:0 0 6px;font-size:21px;font-weight:600;letter-spacing:-.02em}
-  .ficha p{margin:0 0 14px;font-size:13px;line-height:1.5;color:rgba(247,243,234,.66)}
+  .ficha p{margin:0 0 15px;font-size:13px;line-height:1.55;color:rgba(var(--tinta-rgb),.68)}
   .ficha a{display:flex;align-items:center;justify-content:space-between;text-decoration:none;
-    background:#E8BC6E;color:#2A2620;padding:12px 16px;
-    border-radius:11px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+    background:linear-gradient(178deg,var(--acento-claro) 0%,var(--acento) 46%,#D9AE5F 100%);color:var(--tinta-boton);padding:13px 17px;
+    border-radius:12px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 8px 20px rgba(0,0,0,.35)}
   .ficha a svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
-  .ficha .x{position:absolute;top:8px;right:10px;border:0;background:none;color:rgba(247,243,234,.5);
+  .ficha .x{position:absolute;top:8px;right:10px;border:0;background:none;color:rgba(var(--tinta-rgb),.5);
     font-size:22px;line-height:1;padding:6px;cursor:pointer;font-family:inherit}
 
-  .contador{opacity:0;transition:opacity .6s ease .25s;position:fixed;right:clamp(14px,3vw,32px);bottom:clamp(16px,3vh,30px);z-index:4;
-    font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:rgba(247,243,234,.45);
+  .contador{opacity:0;transition:opacity .6s ease .25s;position:fixed;right:clamp(14px,3vw,32px);
+    bottom:calc(clamp(16px,3vh,30px) + env(safe-area-inset-bottom,0px));z-index:4;
+    font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:rgba(var(--tinta-rgb),.48);
     display:none;align-items:center;gap:8px}
   .contador.on{display:flex}
-  .contador b{color:var(--oro-claro);font-size:1.4em;letter-spacing:.04em}
+  .contador b{color:var(--acento-claro);font-size:1.4em;letter-spacing:.04em}
 
   .aviso{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9;max-width:340px;
-    background:rgba(10,11,15,.95);border:1px solid rgba(217,201,166,.4);border-radius:14px;padding:22px;
+    background:rgba(9,13,24,.96);border:1px solid rgba(var(--acento-rgb),.35);border-radius:16px;padding:22px;
     font-size:14px;line-height:1.5;text-align:center;display:none}
   .solo-lectores{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .solo-lectores-fijo{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:18px;background:#0A0C11;border-top:1px solid rgba(217,201,166,.3)}
+  .solo-lectores-fijo{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:18px;background:#070A13;border-top:1px solid rgba(var(--acento-rgb),.3)}
   .solo-lectores-fijo ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-  .solo-lectores-fijo a{color:var(--oro-claro);text-decoration:none;border:1px solid rgba(217,201,166,.35);border-radius:999px;padding:8px 14px;font-size:13px}
-  /* ---- v2: apertura épica ---- */
-  .cine-i,.cine-d{position:fixed;left:0;right:0;height:0;background:#020304;z-index:7;pointer-events:none;
+  .solo-lectores-fijo a{color:var(--acento-claro);text-decoration:none;border:1px solid rgba(var(--acento-rgb),.35);border-radius:999px;padding:8px 14px;font-size:13px}
+
+  /* ---- apertura épica ---- */
+  .cine-i,.cine-d{position:fixed;left:0;right:0;height:0;background:#020409;z-index:7;pointer-events:none;
     transition:height .5s cubic-bezier(.2,.8,.2,1)}
   .cine-i{top:0}.cine-d{bottom:0}
   body.cine .cine-i,body.cine .cine-d{height:11vh}
-  .sonido{pointer-events:auto;align-self:flex-end;width:40px;height:40px;border-radius:50%;cursor:pointer;padding:0;
-    border:1px solid rgba(217,201,166,.4);background:rgba(12,13,18,.55);backdrop-filter:blur(6px);
-    display:grid;place-items:center;color:var(--oro);
-    transition:color .2s,border-color .2s,transform .15s}
-  .sonido:hover{transform:scale(1.06)}
-  .sonido.apagado{color:rgba(247,243,234,.38);border-color:rgba(247,243,234,.16)}
-  .sonido svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+  .sonido{pointer-events:auto;align-self:flex-end;display:inline-flex;align-items:center;gap:9px;
+    padding:9px 15px;border-radius:999px;cursor:pointer;
+    border:1px solid rgba(var(--acento-rgb),.3);background:var(--cristal);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    color:var(--acento-claro);font-family:inherit;font-size:10.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+    transition:color .2s,border-color .2s,background .2s,transform .15s}
+  .sonido:hover{transform:translateY(-1px);border-color:rgba(var(--acento-rgb),.6);background:rgba(18,25,44,.72)}
+  .sonido.apagado{color:rgba(var(--tinta-rgb),.44);border-color:rgba(var(--tinta-rgb),.16)}
+  .sonido svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .sonido .tacha{display:none}
   .sonido.apagado .tacha{display:block}
+
   .leyenda{position:fixed;left:50%;top:15%;transform:translate(-50%,-50%) scale(.9);z-index:6;pointer-events:none;
     opacity:0;transition:opacity .45s ease,transform .45s cubic-bezier(.2,1.4,.35,1);
     font-size:clamp(15px,2.1vw,23px);font-weight:600;letter-spacing:.34em;text-transform:uppercase;
-    color:var(--oro-claro);text-shadow:0 0 26px rgba(217,201,166,.7),0 0 70px rgba(217,201,166,.35);white-space:nowrap}
+    color:var(--acento-claro);text-shadow:0 0 26px rgba(var(--acento-rgb),.7),0 0 70px rgba(var(--acento-rgb),.35);white-space:nowrap}
   .leyenda.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+
   @media (max-width:760px){
-    .hud{padding:16px 15px 18px}
+    .hud{padding:16px 15px calc(18px + env(safe-area-inset-bottom,0px))}
     .pie{flex-direction:column;align-items:flex-start;gap:14px}
     h1{max-width:13ch;font-size:clamp(27px,7.6vw,38px)}
-    .cta{font-size:10.5px;letter-spacing:.16em}
-    .rasga{bottom:132px}
-    .sonido{width:36px;height:36px}
+    .cta{font-size:10px;letter-spacing:.14em;padding:10px 15px}
+    .abrir{bottom:calc(118px + env(safe-area-inset-bottom,0px));padding:16px 28px;font-size:12px;letter-spacing:.16em}
+    .sonido{font-size:10px;padding:8px 13px}
     .leyenda{top:12%;font-size:15px;letter-spacing:.26em}
   }
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important}
     .cine-i,.cine-d{display:none}
-    .hud,.sub,.rasga,.leyenda{transition:none!important}
+    .hud,.sub,.abrir,.leyenda{transition:none!important}
   }
 </style>
 </head>
 <body>
-<canvas id="lienzo" aria-label="Sobre dorado tridimensional. Ábrelo con un toque o dibuja tu propio corte."></canvas>
+<div class="arranque" id="arranque" aria-hidden="true"><div class="arranque__in">
+  <span class="arranque__marca">Ntizar</span>
+  <span class="arranque__hilo"><i></i></span>
+  <span class="arranque__nota">davidantizar.com</span>
+</div></div>
+<canvas id="lienzo" aria-label="Sobre dorado tridimensional. Pulsa «Abre el sobre» o arrastra para rasgarlo."></canvas>
 <div class="atmosfera"></div><div class="grano"></div>
 
 <div class="cine-i" aria-hidden="true"></div><div class="cine-d" aria-hidden="true"></div>
@@ -162,6 +221,7 @@
       <path d="M18.2 6a8.6 8.6 0 0 1 0 12"/>
       <path class="tacha" d="M4 4l16 16"/>
     </svg>
+    <span id="sonidoTxt">Sonido</span>
   </button>
   <div class="pie">
     <p class="sub">Cada carta es una puerta.</p>
@@ -171,9 +231,10 @@
   </div>
 </header>
 
-<div class="rasga" id="rasga" aria-hidden="true">
-  <div class="fila-toca"><span class="toque"><i></i><i></i></span><span class="t">Abre el sobre</span></div>
-</div>
+<button class="abrir" id="abrir" type="button">
+  <span>Abre el sobre</span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg>
+</button>
 <div class="leyenda" id="leyenda" aria-hidden="true">★ La legendaria</div>
 
 
@@ -209,12 +270,16 @@
   'use strict';
   const MAZO = window.MAZO;
   const esMovil = () => innerWidth < 760;
+  /* la paleta vive en el CSS: el 3D bebe de las mismas variables */
+  const CSSV = getComputedStyle(document.documentElement);
+  const pal = n => (CSSV.getPropertyValue(n) || '').trim();
+  const FONDO = pal('--fondo') || '#080B16';
 
   /* ---------------- sonido: sintetizado en el navegador, sin ficheros ---------------- */
   const SONIDO = (() => {
     let ctx = null, master = null;
     let activo = true;
-    try { activo = (localStorage.getItem('da-sonido') ?? '1') === '1'; } catch (e) {}
+    try { activo = (localStorage.getItem('da-sonido-2') ?? '1') === '1'; } catch (e) {}
     function asegurar() {
       if (!ctx) {
         const AC = window.AudioContext || window.webkitAudioContext;
@@ -232,13 +297,28 @@
       for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
       return b;
     }
+    function ping() {          /* confirmación audible: así se sabe que suena */
+      if (!asegurar() || !activo) return;
+      const t = ctx.currentTime;
+      [784, 1175].forEach((f, i) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.value = f;
+        const t0 = t + i * .085;
+        g.gain.setValueAtTime(.0001, t0);
+        g.gain.exponentialRampToValueAtTime(.18, t0 + .012);
+        g.gain.exponentialRampToValueAtTime(.001, t0 + .32);
+        o.connect(g).connect(master); o.start(t0); o.stop(t0 + .34);
+      });
+    }
     return {
       get activo() { return activo; },
+      ping,
       desbloquear: asegurar,
       alternar() {
         activo = !activo;
-        try { localStorage.setItem('da-sonido', activo ? '1' : '0'); } catch (e) {}
+        try { localStorage.setItem('da-sonido-2', activo ? '1' : '0'); } catch (e) {}
         if (master) master.gain.setTargetAtTime(activo ? .9 : 0, ctx.currentTime, .02);
+        if (activo) ping();
         return activo;
       },
       grano(fuerza) {           /* crujido del foil mientras avanza el corte */
@@ -331,19 +411,19 @@
   renderer.toneMappingExposure = 1.30;
 
   const escena = new THREE.Scene();
-  escena.background = new THREE.Color('#050609');
+  escena.background = new THREE.Color(FONDO);
   /* la niebla se come el oro en movil: la camara esta al doble de distancia */
-escena.fog = new THREE.FogExp2('#050609', esMovil() ? 0.012 : 0.05);
+  escena.fog = new THREE.FogExp2(FONDO, esMovil() ? 0.012 : 0.05);
   const camara = new THREE.PerspectiveCamera(36, innerWidth / innerHeight, 0.1, 120);
   camara.position.set(0, 0.1, 7.0);
   const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------------- luces ---------------- */
-  escena.add(new THREE.HemisphereLight('#f2ead6', '#08090d', 0.9));
-  const key = new THREE.DirectionalLight('#fff8ec', 3.0); key.position.set(2.2, 3.4, 4.0);
+  escena.add(new THREE.HemisphereLight('#f7edd9', '#0a1020', 1.0));
+  const key = new THREE.DirectionalLight('#fff6e6', 2.8); key.position.set(2.2, 3.4, 4.0);
   escena.add(key);
-  const rim = new THREE.DirectionalLight('#9fb6ff', 0.75); rim.position.set(-3.4, 0.8, -2.6); escena.add(rim);
-  const foco = new THREE.PointLight('#D9C9A6', 14, 18, 2); foco.position.set(0, -0.4, 2.6); escena.add(foco);
+  const rim = new THREE.DirectionalLight('#8ea8ff', 1.05); rim.position.set(-3.4, 0.8, -2.6); escena.add(rim);
+  const foco = new THREE.PointLight('#EAC77F', 9, 18, 2); foco.position.set(0, -0.55, 2.8); escena.add(foco);
 
   /* ---------------- textura del sobre ---------------- */
   const ESC_SOBRE = window.SIN_GPU ? 1 : 1.4;
@@ -685,6 +765,28 @@ escena.fog = new THREE.FogExp2('#050609', esMovil() ? 0.012 : 0.05);
     return g;
   }
 
+  /* el mazo se cuece aparte: el sobre aparece primero y las cartas llegan detrás */
+  let mazoResuelto;
+  const mazoListo = new Promise(r => { mazoResuelto = r; });
+
+  async function montarMazo() {
+    const geo = new THREE.BoxGeometry(anchoC, altoC, 0.014);
+    for (let i = 0; i < MAZO.length; i++) {
+      const d = MAZO[i];
+      const tex = await CARTA.textura(d, i, MAZO.length, 0.8);
+      /* la carta es una lámina impresa: color fiel al arte, sin depender de la luz */
+      const m = new THREE.MeshBasicMaterial({ map: tex });
+      const malla = new THREE.Mesh(geo, [m, m, m, m, m, m]);
+      const g = new THREE.Group();
+      g.add(malla);
+      g.userData = { i, d, malla, mat: m, pos: new THREE.Vector3(), rot: new THREE.Euler(), esc: 1 };
+      g.visible = false;
+      escena.add(g);
+      cartas.push(g);
+    }
+    colocar();
+  }
+
   async function montar() {
     escena.environment = CARTA.estudio(renderer);
 
@@ -753,25 +855,8 @@ escena.fog = new THREE.FogExp2('#050609', esMovil() ? 0.012 : 0.05);
     }));
     escena.add(polvo);
 
-    /* cartas */
-    const geo = new THREE.BoxGeometry(anchoC, altoC, 0.014);
-    const canto = new THREE.MeshStandardMaterial({ color: '#E8C681', metalness: .45, roughness: .36, envMapIntensity: 1.1 });
-    for (let i = 0; i < MAZO.length; i++) {
-      const d = MAZO[i];
-      const tex = await CARTA.textura(d, i, MAZO.length, 0.8);
-      /* la carta es una lámina impresa: color fiel al arte, sin depender de la luz */
-      const m = new THREE.MeshBasicMaterial({ map: tex });
-      /* la carta es una lámina: el arte va en toda la caja (los cantos miden 0,014) */
-      const malla = new THREE.Mesh(geo, [m, m, m, m, m, m]);
-      const g = new THREE.Group();
-      g.add(malla);
-      g.userData = { i, d, malla, mat: m, pos: new THREE.Vector3(), rot: new THREE.Euler(), esc: 1 };
-      g.visible = false;
-      escena.add(g);
-      cartas.push(g);
-    }
-
-    colocar();
+    /* primer fotograma antes de seguir: el sobre se ve sin esperar al mazo */
+    renderer.render(escena, camara);
     window.__dbg = { renderer, escena, camara, sobre, cartas, grieta, pivote };
     window.__sonido = SONIDO;
 
@@ -898,9 +983,9 @@ escena.fog = new THREE.FogExp2('#050609', esMovil() ? 0.012 : 0.05);
   function soltarRasgado(ev) {
     if (!rasgando) return;
     rasgando = false; lienzo.classList.remove('rasgando');
-    /* un toque quieto abre solo: nadie tiene que aprender el gesto */
+    /* un toque ya no abre: el sobre se sacude y el botón te llama */
     const desplazado = ev ? Math.abs(ev.clientX - xDown) : 0;
-    if (largoTrazo < diagonal * .05 && trazo.length <= 3 && desplazado < 14) { aperturaAuto(); return; }
+    if (largoTrazo < diagonal * .05 && trazo.length <= 3 && desplazado < 14) { empujon(); return; }
     if (largoTrazo > diagonal * 0.40 && trazo.length > 7) partir();
     else {
       /* no ha llegado: la grieta se apaga, el sobre sigue cerrado */
@@ -1068,8 +1153,13 @@ escena.fog = new THREE.FogExp2('#050609', esMovil() ? 0.012 : 0.05);
     cta.textContent = 'Abriendo…'; cta.setAttribute('disabled', '');
   }
 
-  function abrir() { aperturaAuto(); }
+  async function abrir() {
+    if (fase !== 0) return;
+    try { await mazoListo; } catch (e) {}
+    aperturaAuto();
+  }
 
+  document.getElementById('abrir').addEventListener('click', e => { e.stopPropagation(); abrir(); });
   document.getElementById('cta').addEventListener('click', e => { e.stopPropagation(); abrir(); });
   addEventListener('keydown', e => {
     if ((e.key === ' ' || e.key === 'Enter') && fase === 0) { e.preventDefault(); abrir(); }
@@ -1080,6 +1170,9 @@ escena.fog = new THREE.FogExp2('#050609', esMovil() ? 0.012 : 0.05);
   const pintaSonido = () => {
     btnSonido.classList.toggle('apagado', !SONIDO.activo);
     btnSonido.setAttribute('aria-label', SONIDO.activo ? 'Silenciar sonido' : 'Activar sonido');
+    btnSonido.title = SONIDO.activo ? 'Silenciar sonido (tecla M)' : 'Activar sonido (tecla M)';
+    const txt = document.getElementById('sonidoTxt');
+    if (txt) txt.textContent = SONIDO.activo ? 'Sonido' : 'Silencio';
   };
   btnSonido.addEventListener('click', e => { e.stopPropagation(); SONIDO.alternar(); pintaSonido(); });
   addEventListener('keydown', e => {
@@ -1088,6 +1181,10 @@ escena.fog = new THREE.FogExp2('#050609', esMovil() ? 0.012 : 0.05);
     }
   });
   pintaSonido();
+  /* iOS: el audio nace dormido; se despierta con el primer gesto, sea cual sea */
+  ['pointerdown', 'touchstart', 'keydown'].forEach(ev =>
+    addEventListener(ev, () => SONIDO.desbloquear(), { once: true, passive: true }));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) SONIDO.desbloquear(); });
 
   /* ---------------- puntero ---------------- */
   const rastro = new THREE.Raycaster(), ndc = new THREE.Vector2();
@@ -1167,6 +1264,13 @@ escena.fog = new THREE.FogExp2('#050609', esMovil() ? 0.012 : 0.05);
   const easeOut = t => 1 - Math.pow(1 - t, 3);
   const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
+  let empuje = 0;
+  function empujon() {
+    empuje = 1;
+    const b = document.getElementById('abrir');
+    if (b) { b.classList.remove('late'); void b.offsetWidth; b.classList.add('late'); }
+  }
+
   let t0 = performance.now(), frames = 0, fpsMedidos = 0, ultimoFps = t0;
 
   function bucle(_ahora) {
@@ -1206,10 +1310,11 @@ escena.fog = new THREE.FogExp2('#050609', esMovil() ? 0.012 : 0.05);
       const par = reducido ? 0 : 1;
       sobre.rotation.y = (reducido ? 0 : Math.sin(t * .7) * .07) + pxS * .20 * par;
       sobre.rotation.x = -pyS * .14 * par;
-      sobre.rotation.z = reducido ? 0 : Math.sin(t * .53) * .010;
+      if (empuje > 0) empuje = Math.max(0, empuje - dt * 1.7);
+      sobre.rotation.z = (reducido ? 0 : Math.sin(t * .53) * .010) + (empuje > 0 ? Math.sin(empuje * 34) * .055 * empuje : 0);
       sobre.position.y = reducido ? 0 : Math.sin(t * .9) * .05;
       sobre.position.x = (rasgando || autoT >= 0) ? (Math.random() - .5) * 0.012 * prog : 0;
-      foco.intensity = 12 + Math.sin(t * 2) * 3 + prog * 26 + (1 - entrada) * 26;
+      foco.intensity = 6.5 + Math.sin(t * 2) * 1.6 + prog * 14 + (1 - entrada) * 12;
       if (polvo) {
         const a = polvo.geometry.attributes.position;
         for (let i = 0; i < a.count; i++) {
@@ -1224,7 +1329,7 @@ escena.fog = new THREE.FogExp2('#050609', esMovil() ? 0.012 : 0.05);
     } else if (fase === 1) {
       if (flash > 0) {
         flash = Math.max(0, flash - dt * 1.8);
-        foco.intensity = 12 + flash * 90;
+        foco.intensity = 6.5 + flash * 60;
         if (ambienteFondo) ambienteFondo.material.opacity = .16 + flash * .5;
       }
       const p = Math.min((ahora - tInicio) / 1180, 1);
@@ -1381,7 +1486,10 @@ escena.fog = new THREE.FogExp2('#050609', esMovil() ? 0.012 : 0.05);
     requestAnimationFrame(bucle);
   }
 
-  montar().then(() => { requestAnimationFrame(bucle); })
+  montar().then(() => {
+    requestAnimationFrame(bucle);
+    montarMazo().then(mazoResuelto, e => { console.error(e); mazoResuelto(); });
+  })
     .catch(e => { console.error(e); aviso('La escena no arrancó. Abriendo la versión sin 3D…'); irClasica(); });
 })();
 </script>

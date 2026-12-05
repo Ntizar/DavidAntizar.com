@@ -7,8 +7,8 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#05070A",
-  "theme_color": "#05070A",
+  "background_color": "#101A33",
+  "theme_color": "#101A33",
   "icons": [
     {
       "src": "assets/img/favicon.svg",
