@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>David Antizar — un sobre de cartas</title>
 <meta name="description" content="Un sobre con siete cartas: LinkedIn, Instagram, X, correo, GitHub, Kit72h y mi libro. Abre el sobre y entra.">
-<meta name="theme-color" content="#101A33">
+<meta name="theme-color" content="#120C08">
 <link rel="canonical" href="https://davidantizar.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="David Antizar">
@@ -36,15 +36,17 @@
 
   /* ---- paleta de la casa: una sola fuente para CSS y 3D ---- */
   :root{
-    --fondo:#101A33;--fondo-rgb:16,26,51;
-    --hondo:#0A1226;
-    --acento:#F0CE86;--acento-rgb:240,206,134;
-    --acento-claro:#FBEECF;
-    --tinta:#F6F1E6;--tinta-rgb:246,241,230;
-    --tinta-boton:#171106;
-    --cristal:rgba(24,36,64,.55);
-    --bruma-rgb:90,138,224;--bruma-2-rgb:40,64,120;
-    --borde:rgba(240,206,134,.22);
+    --fondo:#120C08;--fondo-rgb:18,12,8;
+    --hondo:#090503;
+    --acento:#EBB87D;--acento-rgb:235,184,125;
+    --acento-claro:#F9E3C4;
+    --tinta:#F6EDE3;--tinta-rgb:246,237,227;
+    --tinta-boton:#231208;
+    /* el botón es papel del sobre, no oro */
+    --boton-1:#FFF9EC;--boton-2:#F2DFC4;--boton-3:#E2C9A4;
+    --cristal:rgba(28,17,10,.58);
+    --bruma-rgb:130,70,30;--bruma-2-rgb:40,24,14;
+    --borde:rgba(235,184,125,.22);
   }
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;background:var(--fondo);color:var(--tinta);overflow:hidden;
@@ -90,13 +92,13 @@
   body.abierto .sub{opacity:1;transform:none}
 
   /* volver a cerrar: secundario, fantasma. El primario es «Abre el sobre». */
-  .cta{pointer-events:none;border:1px solid rgba(var(--acento-rgb),.26);cursor:pointer;font-family:inherit;white-space:nowrap;
+  .cta{pointer-events:none;border:1px solid rgba(var(--tinta-rgb),.22);cursor:pointer;font-family:inherit;white-space:nowrap;
     background:rgba(10,14,26,.4);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
     display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;color:rgba(var(--tinta-rgb),.72);
     font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
     opacity:0;transform:translateY(6px);transition:opacity .55s ease .35s,transform .55s ease .35s,color .2s,border-color .2s,background .2s}
   body.abierto .cta{opacity:1;transform:none;pointer-events:auto}
-  .cta:hover{color:var(--acento-claro);border-color:rgba(var(--acento-rgb),.55);background:rgba(16,22,38,.62)}
+  .cta:hover{color:var(--boton-1);border-color:rgba(var(--tinta-rgb),.5);background:rgba(38,24,14,.66)}
   .cta svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
   body.abierto .contador{opacity:1}
@@ -107,9 +109,9 @@
     display:inline-flex;align-items:center;gap:12px;padding:17px 32px;border:0;border-radius:999px;cursor:pointer;
     font-family:inherit;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;
     color:var(--tinta-boton);
-    background:linear-gradient(178deg,var(--acento-claro) 0%,var(--acento) 46%,#D9AE5F 100%);
-    box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 0 0 1px rgba(255,246,220,.45) inset,
-      0 16px 38px rgba(0,0,0,.5),0 0 40px rgba(var(--acento-rgb),.22);
+    background:linear-gradient(178deg,var(--boton-1) 0%,var(--boton-2) 54%,var(--boton-3) 100%);
+    box-shadow:0 1px 0 rgba(255,255,255,.85) inset,0 0 0 1px rgba(var(--acento-rgb),.35) inset,
+      0 16px 38px rgba(0,0,0,.55),0 0 34px rgba(var(--acento-rgb),.14);
     opacity:0;pointer-events:none;
     transition:opacity .5s ease .2s,transform .5s cubic-bezier(.2,.8,.2,1) .2s,box-shadow .25s}
   .abrir::before{content:"";position:absolute;inset:-7px;border-radius:inherit;pointer-events:none;
@@ -117,8 +119,8 @@
   @keyframes halo{0%{opacity:.45;transform:scale(.97)}70%{opacity:0;transform:scale(1.14)}100%{opacity:0;transform:scale(1.14)}}
   body.listo .abrir{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
   body.abierto .abrir,body.cine .abrir{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(8px)}
-  .abrir:hover{box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 0 0 1px rgba(255,246,220,.6) inset,
-      0 18px 44px rgba(0,0,0,.55),0 0 60px rgba(var(--acento-rgb),.42)}
+  .abrir:hover{box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(var(--acento-rgb),.55) inset,
+      0 18px 44px rgba(0,0,0,.6),0 0 56px rgba(var(--acento-rgb),.3)}
   .abrir:active{transform:translateX(-50%) scale(.975)}
   .abrir svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
   .abrir.late{animation:late .55s cubic-bezier(.36,.07,.19,.97)}
@@ -139,7 +141,7 @@
   .ficha h3{margin:0 0 6px;font-size:21px;font-weight:600;letter-spacing:-.02em}
   .ficha p{margin:0 0 15px;font-size:13px;line-height:1.55;color:rgba(var(--tinta-rgb),.68)}
   .ficha a{display:flex;align-items:center;justify-content:space-between;text-decoration:none;
-    background:linear-gradient(178deg,var(--acento-claro) 0%,var(--acento) 46%,#D9AE5F 100%);color:var(--tinta-boton);padding:13px 17px;
+    background:linear-gradient(178deg,var(--boton-1) 0%,var(--boton-2) 54%,var(--boton-3) 100%);color:var(--tinta-boton);padding:13px 17px;
     border-radius:12px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
     box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 8px 20px rgba(0,0,0,.35)}
   .ficha a svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
@@ -423,7 +425,7 @@
   const key = new THREE.DirectionalLight('#fff6e6', 2.8); key.position.set(2.2, 3.4, 4.0);
   escena.add(key);
   const rim = new THREE.DirectionalLight('#8ea8ff', 1.05); rim.position.set(-3.4, 0.8, -2.6); escena.add(rim);
-  const foco = new THREE.PointLight('#EAC77F', 9, 18, 2); foco.position.set(0, -0.55, 2.8); escena.add(foco);
+  const foco = new THREE.PointLight('#EBB87D', 9, 18, 2); foco.position.set(0, -0.55, 2.8); escena.add(foco);
 
   /* ---------------- textura del sobre ---------------- */
   const ESC_SOBRE = window.SIN_GPU ? 1 : 1.4;
