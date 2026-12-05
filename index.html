@@ -38,15 +38,15 @@
   :root{
     --fondo:#120C08;--fondo-rgb:18,12,8;
     --hondo:#090503;
-    --acento:#EBB87D;--acento-rgb:235,184,125;
-    --acento-claro:#F9E3C4;
+    --acento:#D98C57;--acento-rgb:217,140,87;
+    --acento-claro:#F2CBA8;
     --tinta:#F6EDE3;--tinta-rgb:246,237,227;
     --tinta-boton:#231208;
     /* el botón es papel del sobre, no oro */
     --boton-1:#FFF9EC;--boton-2:#F2DFC4;--boton-3:#E2C9A4;
     --cristal:rgba(28,17,10,.58);
     --bruma-rgb:130,70,30;--bruma-2-rgb:40,24,14;
-    --borde:rgba(235,184,125,.22);
+    --borde:rgba(217,140,87,.26);
   }
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;background:var(--fondo);color:var(--tinta);overflow:hidden;
@@ -424,8 +424,8 @@
   escena.add(new THREE.HemisphereLight('#f7edd9', '#0a1020', 1.0));
   const key = new THREE.DirectionalLight('#fff6e6', 2.8); key.position.set(2.2, 3.4, 4.0);
   escena.add(key);
-  const rim = new THREE.DirectionalLight('#8ea8ff', 1.05); rim.position.set(-3.4, 0.8, -2.6); escena.add(rim);
-  const foco = new THREE.PointLight('#EBB87D', 9, 18, 2); foco.position.set(0, -0.55, 2.8); escena.add(foco);
+  const rim = new THREE.DirectionalLight('#C4784A', 1.0); rim.position.set(-3.4, 0.8, -2.6); escena.add(rim);
+  const foco = new THREE.PointLight('#D98C57', 9, 18, 2); foco.position.set(0, -0.55, 2.8); escena.add(foco);
 
   /* ---------------- textura del sobre ---------------- */
   const ESC_SOBRE = window.SIN_GPU ? 1 : 1.4;
