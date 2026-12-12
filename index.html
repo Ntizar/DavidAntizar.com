@@ -1,11 +1,5 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>David Antizar — un sobre de cartas</title>
+<!doctype html><html lang="es"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>David Antizar · Colección 01</title>
 <meta name="description" content="Un sobre con siete cartas: LinkedIn, Instagram, X, correo, GitHub, Kit72h y mi libro. Abre el sobre y entra.">
-<meta name="theme-color" content="#120C08">
 <link rel="canonical" href="https://davidantizar.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="David Antizar">
@@ -17,1483 +11,310 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Un sobre de cartas holográfico con un portal cósmico">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="David Antizar — un sobre de cartas">
-<meta name="twitter:description" content="Siete cartas dentro del sobre.">
-<meta name="twitter:image" content="https://davidantizar.com/assets/img/og-cartas.jpg">
-<meta name="twitter:creator" content="@DNtizar">
-<link rel="manifest" href="manifest.json">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="assets/img/icono-touch.png">
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/space-grotesk-400.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/space-grotesk-600.woff2" crossorigin>
 <style>
-  @font-face{font-family:"Space Grotesk";src:url(assets/fonts/space-grotesk-400.woff2) format("woff2");font-weight:400;font-display:swap}
-  @font-face{font-family:"Space Grotesk";src:url(assets/fonts/space-grotesk-500.woff2) format("woff2");font-weight:500;font-display:swap}
-  @font-face{font-family:"Space Grotesk";src:url(assets/fonts/space-grotesk-600.woff2) format("woff2");font-weight:600;font-display:swap}
-  @font-face{font-family:"Space Grotesk";src:url(assets/fonts/space-grotesk-700.woff2) format("woff2");font-weight:700;font-display:swap}
-
-  /* ---- paleta de la casa: una sola fuente para CSS y 3D ---- */
-  :root{
-    --fondo:#120C08;--fondo-rgb:18,12,8;
-    --hondo:#090503;
-    --acento:#D98C57;--acento-rgb:217,140,87;
-    --acento-claro:#F2CBA8;
-    --tinta:#F6EDE3;--tinta-rgb:246,237,227;
-    --tinta-boton:#231208;
-    /* el botón es papel del sobre, no oro */
-    --boton-1:#FFF9EC;--boton-2:#F2DFC4;--boton-3:#E2C9A4;
-    --cristal:rgba(28,17,10,.58);
-    --bruma-rgb:130,70,30;--bruma-2-rgb:40,24,14;
-    --borde:rgba(217,140,87,.26);
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:var(--fondo);color:var(--tinta);overflow:hidden;
-    font-family:"Space Grotesk",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;
-    -webkit-tap-highlight-color:transparent}
-  #lienzo{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:default}
-  #lienzo.rasgando{cursor:grabbing}
-  #lienzo.puntero{cursor:pointer}
-
-  /* profundidad: oro arriba, azul abajo, viñeta. Nada de negro plano. */
-  .atmosfera{position:fixed;inset:0;pointer-events:none;z-index:1;
-    background:
-      radial-gradient(54% 42% at 50% 40%,rgba(var(--acento-rgb),.16),rgba(var(--acento-rgb),0) 62%),
-      radial-gradient(96% 62% at 50% 114%,rgba(var(--bruma-rgb),.34),rgba(0,0,0,0) 64%),
-      radial-gradient(130% 96% at 50% 46%,rgba(var(--bruma-2-rgb),.5),rgba(0,0,0,0) 72%),
-      linear-gradient(180deg,rgba(3,5,12,.72),rgba(3,5,12,0) 26%,rgba(3,5,12,0) 60%,rgba(2,4,10,.92))}
-  .grano{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.045;mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
-
-  /* ---- arranque: lo primero que se ve, mientras se cuece la escena ---- */
-  .arranque{position:fixed;inset:0;z-index:20;display:grid;place-items:center;
-    background:radial-gradient(62% 50% at 50% 44%,var(--fondo),var(--hondo) 72%);
-    transition:opacity .65s ease,visibility .65s}
-  .arranque__in{display:flex;flex-direction:column;align-items:center;gap:14px}
-  .arranque__marca{font-size:clamp(22px,3.2vw,34px);font-weight:600;letter-spacing:.34em;
-    color:var(--acento-claro);text-indent:.34em}
-  .arranque__hilo{display:block;width:96px;height:1px;background:rgba(var(--acento-rgb),.2);overflow:hidden}
-  .arranque__hilo i{display:block;width:38%;height:100%;background:var(--acento);
-    animation:hilo 1.35s cubic-bezier(.5,0,.5,1) infinite}
-  @keyframes hilo{0%{transform:translateX(-110%)}100%{transform:translateX(300%)}}
-  .arranque__nota{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:rgba(var(--tinta-rgb),.4)}
-  body.listo .arranque{opacity:0;visibility:hidden;pointer-events:none}
-
-  .hud{position:fixed;inset:0;z-index:3;pointer-events:none;padding:clamp(18px,3.4vw,46px);
-    display:flex;flex-direction:column;justify-content:space-between;
-    opacity:0;transform:translateY(10px);transition:opacity .9s ease .3s,transform .9s cubic-bezier(.2,.8,.2,1) .3s}
-  body.listo .hud{opacity:1;transform:none}
-  .pie{display:flex;justify-content:space-between;align-items:flex-end;gap:26px;align-self:end;width:100%}
-  h1{margin:0;font-weight:600;line-height:.98;letter-spacing:-.025em;font-size:clamp(28px,4.4vw,64px);max-width:15ch}
-  h1 em{font-style:normal;color:var(--acento-claro)}
-  .sub{margin:.8em 0 0;max-width:36ch;color:rgba(var(--tinta-rgb),.6);font-size:clamp(13px,1.02vw,16px);line-height:1.5;
-    opacity:0;transform:translateY(8px);transition:opacity .6s ease .4s,transform .6s cubic-bezier(.2,.8,.2,1) .4s}
-  body.abierto .sub{opacity:1;transform:none}
-
-  /* volver a cerrar: secundario, fantasma. El primario es «Abre el sobre». */
-  .cta{pointer-events:none;border:1px solid rgba(var(--tinta-rgb),.22);cursor:pointer;font-family:inherit;white-space:nowrap;
-    background:rgba(10,14,26,.4);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-    display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;color:rgba(var(--tinta-rgb),.72);
-    font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
-    opacity:0;transform:translateY(6px);transition:opacity .55s ease .35s,transform .55s ease .35s,color .2s,border-color .2s,background .2s}
-  body.abierto .cta{opacity:1;transform:none;pointer-events:auto}
-  .cta:hover{color:var(--boton-1);border-color:rgba(var(--tinta-rgb),.5);background:rgba(38,24,14,.66)}
-  .cta svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-
-  body.abierto .contador{opacity:1}
-
-  /* ---- el botón que abre el sobre: el único camino obvio ---- */
-  .abrir{position:fixed;left:50%;bottom:calc(clamp(58px,10vh,112px) + env(safe-area-inset-bottom,0px));
-    transform:translateX(-50%) translateY(10px);z-index:5;
-    display:inline-flex;align-items:center;gap:12px;padding:17px 32px;border:0;border-radius:999px;cursor:pointer;
-    font-family:inherit;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;
-    color:var(--tinta-boton);
-    background:linear-gradient(178deg,var(--boton-1) 0%,var(--boton-2) 54%,var(--boton-3) 100%);
-    box-shadow:0 1px 0 rgba(255,255,255,.85) inset,0 0 0 1px rgba(var(--acento-rgb),.35) inset,
-      0 16px 38px rgba(0,0,0,.55),0 0 34px rgba(var(--acento-rgb),.14);
-    opacity:0;pointer-events:none;
-    transition:opacity .5s ease .2s,transform .5s cubic-bezier(.2,.8,.2,1) .2s,box-shadow .25s}
-  .abrir::before{content:"";position:absolute;inset:-7px;border-radius:inherit;pointer-events:none;
-    border:1px solid rgba(var(--acento-rgb),.34);animation:halo 2.8s cubic-bezier(.2,.6,.35,1) infinite}
-  @keyframes halo{0%{opacity:.45;transform:scale(.97)}70%{opacity:0;transform:scale(1.14)}100%{opacity:0;transform:scale(1.14)}}
-  body.listo .abrir{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
-  body.abierto .abrir,body.cine .abrir{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(8px)}
-  .abrir:hover{box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(var(--acento-rgb),.55) inset,
-      0 18px 44px rgba(0,0,0,.6),0 0 56px rgba(var(--acento-rgb),.3)}
-  .abrir:active{transform:translateX(-50%) scale(.975)}
-  .abrir svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-  .abrir.late{animation:late .55s cubic-bezier(.36,.07,.19,.97)}
-  @keyframes late{0%,100%{transform:translateX(-50%) translateY(0)}
-    22%{transform:translateX(-50%) translateX(-5px)}58%{transform:translateX(-50%) translateX(5px)}
-    82%{transform:translateX(-50%) translateX(-2px)}}
-
-  /* ficha de carta ampliada (móvil) */
-  .ficha{position:fixed;left:50%;bottom:calc(clamp(16px,3vh,34px) + env(safe-area-inset-bottom,0px));
-    transform:translate(-50%,26px);z-index:6;
-    width:min(360px,calc(100vw - 32px));opacity:0;pointer-events:none;
-    transition:opacity .28s,transform .35s cubic-bezier(.2,.8,.2,1);
-    background:linear-gradient(168deg,rgba(18,24,40,.97),rgba(7,10,20,.98));
-    border:1px solid rgba(var(--acento-rgb),.32);border-radius:18px;padding:20px 20px 18px;
-    box-shadow:0 30px 70px rgba(0,0,0,.72),0 0 0 1px rgba(0,0,0,.4) inset}
-  .ficha.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
-  .ficha .k{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--acento);margin-bottom:8px}
-  .ficha h3{margin:0 0 6px;font-size:21px;font-weight:600;letter-spacing:-.02em}
-  .ficha p{margin:0 0 15px;font-size:13px;line-height:1.55;color:rgba(var(--tinta-rgb),.68)}
-  .ficha a{display:flex;align-items:center;justify-content:space-between;text-decoration:none;
-    background:linear-gradient(178deg,var(--boton-1) 0%,var(--boton-2) 54%,var(--boton-3) 100%);color:var(--tinta-boton);padding:13px 17px;
-    border-radius:12px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
-    box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 8px 20px rgba(0,0,0,.35)}
-  .ficha a svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
-  .ficha .x{position:absolute;top:8px;right:10px;border:0;background:none;color:rgba(var(--tinta-rgb),.5);
-    font-size:22px;line-height:1;padding:6px;cursor:pointer;font-family:inherit}
-
-  .contador{opacity:0;transition:opacity .6s ease .25s;position:fixed;right:clamp(14px,3vw,32px);
-    bottom:calc(clamp(16px,3vh,30px) + env(safe-area-inset-bottom,0px));z-index:4;
-    font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:rgba(var(--tinta-rgb),.48);
-    display:none;align-items:center;gap:8px}
-  .contador.on{display:flex}
-  .contador b{color:var(--acento-claro);font-size:1.4em;letter-spacing:.04em}
-
-  .aviso{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9;max-width:340px;
-    background:rgba(9,13,24,.96);border:1px solid rgba(var(--acento-rgb),.35);border-radius:16px;padding:22px;
-    font-size:14px;line-height:1.5;text-align:center;display:none}
-  .solo-lectores{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .solo-lectores-fijo{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:18px;background:#070A13;border-top:1px solid rgba(var(--acento-rgb),.3)}
-  .solo-lectores-fijo ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-  .solo-lectores-fijo a{color:var(--acento-claro);text-decoration:none;border:1px solid rgba(var(--acento-rgb),.35);border-radius:999px;padding:8px 14px;font-size:13px}
-
-  /* ---- apertura épica ---- */
-  .cine-i,.cine-d{position:fixed;left:0;right:0;height:0;background:#020409;z-index:7;pointer-events:none;
-    transition:height .5s cubic-bezier(.2,.8,.2,1)}
-  .cine-i{top:0}.cine-d{bottom:0}
-  body.cine .cine-i,body.cine .cine-d{height:11vh}
-
-  .sonido{pointer-events:auto;align-self:flex-end;display:inline-flex;align-items:center;gap:9px;
-    padding:9px 15px;border-radius:999px;cursor:pointer;
-    border:1px solid rgba(var(--acento-rgb),.3);background:var(--cristal);
-    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-    color:var(--acento-claro);font-family:inherit;font-size:10.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
-    transition:color .2s,border-color .2s,background .2s,transform .15s}
-  .sonido:hover{transform:translateY(-1px);border-color:rgba(var(--acento-rgb),.6);background:rgba(18,25,44,.72)}
-  .sonido.apagado{color:rgba(var(--tinta-rgb),.44);border-color:rgba(var(--tinta-rgb),.16)}
-  .sonido svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-  .sonido .tacha{display:none}
-  .sonido.apagado .tacha{display:block}
-
-  .leyenda{position:fixed;left:50%;top:15%;transform:translate(-50%,-50%) scale(.9);z-index:6;pointer-events:none;
-    opacity:0;transition:opacity .45s ease,transform .45s cubic-bezier(.2,1.4,.35,1);
-    font-size:clamp(15px,2.1vw,23px);font-weight:600;letter-spacing:.34em;text-transform:uppercase;
-    color:var(--acento-claro);text-shadow:0 0 26px rgba(var(--acento-rgb),.7),0 0 70px rgba(var(--acento-rgb),.35);white-space:nowrap}
-  .leyenda.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-
-  @media (max-width:760px){
-    .hud{padding:16px 15px calc(18px + env(safe-area-inset-bottom,0px))}
-    .pie{flex-direction:column;align-items:flex-start;gap:14px}
-    h1{max-width:13ch;font-size:clamp(27px,7.6vw,38px)}
-    .cta{font-size:10px;letter-spacing:.14em;padding:10px 15px}
-    .abrir{bottom:calc(112px + env(safe-area-inset-bottom,0px));padding:15px 24px;font-size:11.5px;letter-spacing:.13em;gap:10px}
-    .sonido{font-size:10px;padding:8px 13px}
-    .leyenda{top:12%;font-size:15px;letter-spacing:.26em}
-  }
-  @media (prefers-reduced-motion:reduce){
-    *{animation:none!important}
-    .cine-i,.cine-d{display:none}
-    .hud,.sub,.abrir,.leyenda{transition:none!important}
-  }
+*{box-sizing:border-box}body{margin:0;color:#171c44;background:radial-gradient(ellipse at 50% 70%,white,transparent 58%),linear-gradient(125deg,#d2ccff,#f7eaff 55%,#c2d6ff);font:16px Arial;overflow:hidden;;--w:min(74vw,44dvh,395px)}
+main{touch-action:none;height:100dvh;display:grid;grid-template-rows:12% 65% 23%;overflow:hidden;user-select:none}
+header,footer,section,nav{display:flex;align-items:center;justify-content:center}header{justify-content:space-between;padding:0 5vw}header strong{font: bold 21px Georgia;letter-spacing:-1px}button,a{color:inherit;cursor:pointer;background:none;font:inherit;border:none;text-decoration:none;padding:10px}header button{border:1px solid #25255540;border-radius:30px;font-size:13px;padding:10px 17px}
+section{position:relative;perspective:1200px;touch-action:none;cursor:grab}section:active{cursor:grabbing}
+section:before{content:'';position:absolute;bottom:-4%;width:min(90vw,600px);height:12%;background:radial-gradient(ellipse,#6652bd66,transparent 67%);filter:blur(8px)}
+#wrap{height:min(60dvh,103vw,640px);aspect-ratio:2/3;position:relative;filter:drop-shadow(12px 22px 15px #54409444);z-index:10;pointer-events:none}
+.foil,.foil:after,.foil:before,#rip{content:'';position:absolute;inset:0;pointer-events:none}
+.foil{isolation:isolate;overflow:hidden}
+.foil:after{background:linear-gradient(114deg,transparent 28%,#45cfff 36%,#95ffea 40%,#fff499 44%,#ff7acc 47%,#9f81ff 51%,transparent 62%) var(--shine) 50%/280% 100%;mix-blend-mode:color-dodge;opacity:.44}
+.foil:before{background:radial-gradient(ellipse at var(--x) var(--y),#fff9,transparent 30%),repeating-linear-gradient(124deg,#fff3 0px,transparent 1px,transparent 4px);mix-blend-mode:overlay}
+#bag,#lip{background:url(assets/img/holo-pack.webp) center/cover;mask:url(assets/img/holo-pack.webp) center/cover}
+#lip{clip-path:inset(100%)}#rip{width:100%;height:100%;overflow:hidden;mask:url(assets/img/holo-pack.webp) center/cover}
+footer{flex-direction:column;gap:12px;z-index:2}small{font-size:10px;letter-spacing:2.5px;text-transform:uppercase}#action{background:#171931;color:white;padding:15px 26px;border-radius:40px;box-shadow:0 8px 25px #513f9730;font-size:15px}
+#deck{position:absolute;inset:0;display:grid;place-items:center;perspective:1100px}
+.card{grid-area:1/1;width:var(--w);aspect-ratio:5/7;position:relative;transition:transform .52s cubic-bezier(.2,.8,.2,1),opacity .35s;box-shadow:0 24px 35px -14px #44339377,inset 0 0 0 2px #ffffffbb,inset 0 0 0 4px #48448a69,inset 0 0 0 6px #ffffffa1;border-radius:5%;container-type:inline-size;background:linear-gradient(135deg,#fff,#88bfd9 17%,#ffe8fd 36%,#aea6ff 60%,#cffffc 83%,#fffff0);border:2px solid white;padding:calc(var(--w)*.038)}
+.face{height:100%;border:1px solid #2e396d;border-radius:4%;padding:0 4%;background:repeating-radial-gradient(ellipse at 100% 110%,transparent 0 5px,#3e43900b 6px 7px),linear-gradient(145deg,#fcffff,#e8e7ff 62%,#fff5fb);display:grid;grid-template-rows:14% 43% 7% 26% 10%;text-align:left}
+.art{background:url(assets/img/holo-cards.webp);background-position:var(--pos);background-size:202% 403%;border:1px solid #363955;box-shadow:0 0 0 3px #fff,0 0 0 4px #8887a6}
+.title,.credit,.type{display:flex;align-items:center;justify-content:space-between}
+.title{font:bold 8.7cqw Georgia;letter-spacing:-.04em}
+.title i{font:italic 6cqw Georgia;letter-spacing:-.15em;border:1px solid;border-radius:50%;padding:1.6cqw 2cqw 1.6cqw 1cqw}
+.type,.credit{font:bold 3cqw Arial;text-transform:uppercase;letter-spacing:.09em}
+.type{background:#24294b;color:white;padding:0 3%;margin-top:3px}
+.credit{border-top:1px solid #686d95}
+.copy{align-self:center;font:4.7cqw/1.26 Arial}
+.copy b{display:block;font:bold 5.4cqw Georgia;margin-bottom:1.5cqw}
+.card:after{opacity:.33;z-index:1}.card:before{z-index:1}
+#sound{position:absolute;bottom:1%;font-size:12px}
+@media(max-height:650px){#sound{right:1%;bottom:0}footer{gap:4px}#action{padding:9px 16px}}
+@media(max-width:370px){header button{padding:7px}header strong{font-size:17px}}
+nav{gap:20px}nav button{font-size:24px;padding:3px 14px}dialog{border:none;background:#f8f6ff;color:inherit;width:min(90vw,390px);border-radius:24px;padding:25px}dialog::backdrop{background:#20154e55;backdrop-filter:blur(9px)}dialog a{display:flex;justify-content:space-between;border-top:1px solid #ddd;padding:14px 0}dialog button{float:right}h2{font:26px Georgia;margin:7px 0 20px}
+[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-height:520px){footer{gap:2px}#action{padding:8px 18px}nav button{font-size:17px}header strong{font-size:17px}}
 </style>
-</head>
-<body>
-<div class="arranque" id="arranque" aria-hidden="true"><div class="arranque__in">
-  <span class="arranque__marca">Ntizar</span>
-  <span class="arranque__hilo"><i></i></span>
-  <span class="arranque__nota">davidantizar.com</span>
-</div></div>
-<canvas id="lienzo" aria-label="Sobre dorado tridimensional. Pulsa «Abre el sobre» o arrastra para rasgarlo."></canvas>
-<div class="atmosfera"></div><div class="grano"></div>
-
-<div class="cine-i" aria-hidden="true"></div><div class="cine-d" aria-hidden="true"></div>
-
-<header class="hud">
-  <h1 class="solo-lectores">Siete puertas — David Antizar</h1>
-  <button class="sonido" id="sonido" type="button" aria-label="Silenciar sonido" title="Sonido (tecla M)">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M11 5 6 9H3v6h3l5 4V5z"/>
-      <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
-      <path d="M18.2 6a8.6 8.6 0 0 1 0 12"/>
-      <path class="tacha" d="M4 4l16 16"/>
-    </svg>
-    <span id="sonidoTxt">Sonido</span>
-  </button>
-  <div class="pie">
-    <p class="sub">Cada carta es una puerta.</p>
-    <button class="cta" id="cta" type="button">Volver a cerrar el sobre
-      <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v4h4"/></svg>
-    </button>
-  </div>
-</header>
-
-<button class="abrir" id="abrir" type="button">
-  <span>Abre el sobre</span>
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg>
-</button>
-<div class="leyenda" id="leyenda" aria-hidden="true">★ La legendaria</div>
-
-
-
-<aside class="ficha" id="ficha" aria-live="polite">
-  <button class="x" id="fichaX" aria-label="Cerrar">×</button>
-  <div class="k" id="fK"></div>
-  <h3 id="fH"></h3>
-  <p id="fP"></p>
-  <a id="fA" href="#">Abrir puerta <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
-</aside>
-
-<div class="contador" id="contador"><b id="cNum">1</b> / 7 · toca otra</div>
-<nav class="solo-lectores" aria-label="Puertas del sitio"><ul id="lectores"></ul></nav>
-<div class="aviso" id="aviso"></div>
-<noscript><nav class="solo-lectores-fijo" aria-label="Puertas del sitio"><ul>
-<li><a href="https://www.linkedin.com/in/davidantizar/">LinkedIn</a></li>
-<li><a href="https://www.instagram.com/DNtizar/">Instagram</a></li>
-<li><a href="https://x.com/DNtizar">X</a></li>
-<li><a href="mailto:dantizar@gmail.com">Escríbeme</a></li>
-<li><a href="https://github.com/Ntizar?tab=repositories">GitHub</a></li>
-<li><a href="https://kit72h.com/">Kit72h</a></li>
-<li><a href="https://www.amazon.es/dp/B0CP8HS3TZ?tag=ntizar-21">El poni de Von der Leyen</a></li>
-</ul></nav></noscript>
-
-<script src="assets/js/three.min.js"></script>
-<script>if (location.protocol === 'file:') document.write('<script src="assets/js/arte-inline.js"><\/script>');</script>
-<script>window.CARTA_BASE = "assets/"; window.CLASSIC_FALLBACK = "clasico.html";</script>
-<script src="assets/js/datos.js"></script>
-<script src="assets/js/carta.js"></script>
+<main><header><strong>David Antizar</strong><div><button hidden id="again">Reabrir</button> <button id="all">Ver enlaces →</button></div></header>
+<section id="stage"><div id="wrap"><div class="foil" id="bag"></div><div class="foil" id="lip"></div>
+<svg id="rip" viewBox="0 0 200 300"><defs><linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#534e80"/><stop offset=".18" stop-color="#eae4ff"/><stop offset=".42" stop-color="#fff"/><stop offset=".65" stop-color="#abdff6"/><stop offset=".87" stop-color="#a290b6"/><stop offset="1" stop-color="#302944"/></linearGradient></defs><path id="rim" fill="#252137"/><path id="fold" fill="url(#metal)"/><path id="glint" fill="#e1dcff" stroke="white" stroke-width=".45"/></svg></div>
+<div id="deck" hidden></div></section>
+<footer><button id="sound">Silenciar</button><small id="hint">Tira desde cualquier borde</small><nav hidden id="controls"><button aria-label="Anterior" id="prev">←</button><small id="count"></small><button aria-label="Siguiente" id="next">→</button></nav><a id="action" href="#" aria-live="polite">Abrir sobre →</a></footer></main>
+<dialog id="links"><button aria-label="Cerrar" onclick="links.close()">×</button><h2>Mis enlaces</h2></dialog>
 <script>
-(() => {
-  'use strict';
-  const MAZO = window.MAZO;
-  const esMovil = () => innerWidth < 760;
-  /* la paleta vive en el CSS: el 3D bebe de las mismas variables */
-  const CSSV = getComputedStyle(document.documentElement);
-  const pal = n => (CSSV.getPropertyValue(n) || '').trim();
-  const FONDO = pal('--fondo') || '#080B16';
+/* =====================================================================
+   da-3d-lab · datos reales de las siete puertas de davidantizar.com
+   Una sola verdad para las cinco propuestas. No inventar cifras.
+   ===================================================================== */
+window.MAZO = [
+  { id:'linkedin', nombre:'LinkedIn', rasgo:'profesional', pv:6, tipo:'◆',
+    url:'https://www.linkedin.com/in/davidantizar/', ext:true, tono:'#1E6FC4',
+    rareza:'comun', material:'linkedin', etiqueta:'PERFIL',
+    flavor:'El CV largo: obra pública, energía y agua, contado con nombres.' },
+  { id:'instagram', nombre:'Instagram', rasgo:'vida', pv:7, tipo:'●',
+    url:'https://www.instagram.com/DNtizar/', ext:true, tono:'#B0346F',
+    rareza:'comun', material:'instagram', etiqueta:'DIARIO',
+    flavor:'Lo que veo cuando no estoy mirando una hoja de cálculo.' },
+  { id:'x', nombre:'X', rasgo:'conversación', pv:8, tipo:'✦',
+    url:'https://x.com/DNtizar', ext:true, tono:'#5A6070',
+    rareza:'comun', material:'x', etiqueta:'TIMELINE',
+    flavor:'Datos, obra pública y alguna discusión a la hora de comer.' },
+  { id:'correo', nombre:'Escríbeme', rasgo:'contacto', pv:5, tipo:'▲',
+    url:'mailto:dantizar@gmail.com', ext:false, tono:'#8A6A3E',
+    rareza:'comun', material:'archivo', etiqueta:'CORREO',
+    flavor:'La puerta más rápida. Llega a la bandeja de verdad.' },
+  { id:'github', nombre:'GitHub', rasgo:'código', pv:6, tipo:'◆',
+    url:'https://github.com/Ntizar?tab=repositories', ext:true, tono:'#4A5464',
+    rareza:'rara', material:'github', etiqueta:'REPOS',
+    flavor:'Repos abiertos: visores, scripts y experimentos que funcionan.' },
+  { id:'kit72h', nombre:'Kit72h', rasgo:'producto', pv:3, tipo:'▲',
+    url:'https://kit72h.com/', ext:true, tono:'#C01630',
+    rareza:'rara', material:'kit72h', etiqueta:'PRODUCTO',
+    flavor:'Kits de emergencia para 72 horas.' },
+  { id:'libro', nombre:'El poni de Von der Leyen', rasgo:'libro', pv:4, tipo:'✦',
+    url:'https://www.amazon.es/dp/B0CP8HS3TZ?tag=ntizar-21', ext:true, tono:'#0E4230',
+    rareza:'legendaria', material:'libro', etiqueta:'LIBRO',
+    flavor:'La sátira sobre cómo se legisla la energía en Europa.' }
+];
 
-  /* ---------------- sonido: sintetizado en el navegador, sin ficheros ---------------- */
-  const SONIDO = (() => {
-    let ctx = null, master = null;
-    let activo = true;
-    try { activo = (localStorage.getItem('da-sonido-2') ?? '1') === '1'; } catch (e) {}
-    function asegurar() {
-      if (!ctx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return null;
-        ctx = new AC();
-        master = ctx.createGain();
-        master.gain.value = activo ? .9 : 0;
-        master.connect(ctx.destination);
-      }
-      if (ctx.state === 'suspended') ctx.resume();
-      return ctx;
-    }
-    function ruido(dur) {
-      const n = Math.ceil(ctx.sampleRate * dur), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
-      for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
-      return b;
-    }
-    function ping() {          /* confirmación audible: así se sabe que suena */
-      if (!asegurar() || !activo) return;
-      const t = ctx.currentTime;
-      [784, 1175].forEach((f, i) => {
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = 'sine'; o.frequency.value = f;
-        const t0 = t + i * .085;
-        g.gain.setValueAtTime(.0001, t0);
-        g.gain.exponentialRampToValueAtTime(.18, t0 + .012);
-        g.gain.exponentialRampToValueAtTime(.001, t0 + .32);
-        o.connect(g).connect(master); o.start(t0); o.stop(t0 + .34);
-      });
-    }
-    return {
-      get activo() { return activo; },
-      ping,
-      desbloquear: asegurar,
-      alternar() {
-        activo = !activo;
-        try { localStorage.setItem('da-sonido-2', activo ? '1' : '0'); } catch (e) {}
-        if (master) master.gain.setTargetAtTime(activo ? .9 : 0, ctx.currentTime, .02);
-        if (activo) ping();
-        return activo;
-      },
-      grano(fuerza) {           /* crujido del foil mientras avanza el corte */
-        if (!asegurar() || !activo) return;
-        const t = ctx.currentTime;
-        const s = ctx.createBufferSource(); s.buffer = ruido(.06);
-        const bp = ctx.createBiquadFilter(); bp.type = 'bandpass';
-        bp.frequency.value = 2600 + Math.random() * 2600; bp.Q.value = 1.1;
-        const g = ctx.createGain();
-        g.gain.setValueAtTime(.15 * (fuerza || 1), t);
-        g.gain.exponentialRampToValueAtTime(.001, t + .055);
-        s.connect(bp).connect(g).connect(master); s.start(t); s.stop(t + .07);
-      },
-      romper() {                /* el golpe: sub de cine + anillo metálico + whoosh */
-        if (!asegurar() || !activo) return;
-        const t = ctx.currentTime;
-        const o = ctx.createOscillator(), og = ctx.createGain();
-        o.type = 'sine'; o.frequency.setValueAtTime(130, t);
-        o.frequency.exponentialRampToValueAtTime(34, t + .5);
-        og.gain.setValueAtTime(.85, t); og.gain.exponentialRampToValueAtTime(.001, t + .85);
-        o.connect(og).connect(master); o.start(t); o.stop(t + .9);
-        [812, 1170, 1560].forEach((f, i) => {
-          const m = ctx.createOscillator(), mg = ctx.createGain();
-          m.type = 'sine'; m.frequency.value = f;
-          mg.gain.setValueAtTime(.11 / (i + 1), t); mg.gain.exponentialRampToValueAtTime(.001, t + .5 + i * .12);
-          m.connect(mg).connect(master); m.start(t); m.stop(t + .8);
-        });
-        const s = ctx.createBufferSource(); s.buffer = ruido(.5);
-        const lp = ctx.createBiquadFilter(); lp.type = 'lowpass';
-        lp.frequency.setValueAtTime(300, t); lp.frequency.exponentialRampToValueAtTime(4200, t + .28);
-        const wg = ctx.createGain(); wg.gain.setValueAtTime(.0001, t);
-        wg.gain.exponentialRampToValueAtTime(.32, t + .1); wg.gain.exponentialRampToValueAtTime(.001, t + .5);
-        s.connect(lp).connect(wg).connect(master); s.start(t); s.stop(t + .55);
-      },
-      carta(i) {                /* fwip de salida, tono ascendente con el mazo */
-        if (!asegurar() || !activo) return;
-        const t = ctx.currentTime;
-        const s = ctx.createBufferSource(); s.buffer = ruido(.12);
-        const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 900 + i * 90;
-        const g = ctx.createGain(); g.gain.setValueAtTime(.18, t);
-        g.gain.exponentialRampToValueAtTime(.001, t + .11);
-        s.connect(hp).connect(g).connect(master); s.start(t); s.stop(t + .13);
-      },
-      legendaria() {            /* arpegio de campanas + sub hondo */
-        if (!asegurar() || !activo) return;
-        const t0 = ctx.currentTime;
-        [1244.5, 1567.98, 2093].forEach((f, i) => {
-          const t = t0 + i * .09;
-          const o = ctx.createOscillator(), g = ctx.createGain();
-          o.type = 'sine'; o.frequency.value = f;
-          g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.18, t + .012);
-          g.gain.exponentialRampToValueAtTime(.001, t + 1.1);
-          o.connect(g).connect(master); o.start(t); o.stop(t + 1.2);
-        });
-        const o = ctx.createOscillator(), og = ctx.createGain();
-        o.type = 'sine'; o.frequency.setValueAtTime(70, t0); o.frequency.exponentialRampToValueAtTime(30, t0 + .6);
-        og.gain.setValueAtTime(.45, t0); og.gain.exponentialRampToValueAtTime(.001, t0 + .8);
-        o.connect(og).connect(master); o.start(t0); o.stop(t0 + .9);
-      }
-    };
-  })();
+window.COPY = {
+  titulo: 'Siete cartas, un solo sitio',
+  kicker: 'Serie 01 — siete cartas',
+  sub: 'Todo lo que publico, en un solo mazo. Elige una carta y se abre su puerta.',
+  dominio: 'davidantizar.com'
+};
 
-  /* ---------------- v2: estado de la apertura cinematográfica ---------------- */
-  let autoT = -1, autoTrazo = null, autoGrano = 0;   /* el corte que se dibuja solo */
-  let entrada = 0;            /* el sobre se materializa al cargar */
-  let sacudida = 0;           /* golpe de cámara al romper */
-  let camBase = { z: 7, y: 0 };
-  let fx = null;              /* destello + anillo + haz del rompimiento */
-  let coronaFX = null;        /* broche dorado de la legendaria */
-  document.getElementById('lectores').innerHTML =
-    MAZO.map(d => `<li><a href="${d.url}"${d.ext?' target="_blank" rel="noopener"':''}>${d.nombre}</a></li>`).join('');
 
-  const aviso = t => { const a = document.getElementById('aviso'); a.textContent = t; a.style.display = 'block'; };
-  const irClasica = () => { if (window.CLASSIC_FALLBACK) setTimeout(() => location.replace(window.CLASSIC_FALLBACK), 900); };
-  if (!window.THREE) { aviso('No se pudo cargar la escena. Abriendo la versión sin 3D…'); irClasica(); return; }
-  const lienzo = document.getElementById('lienzo');
-  let renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true, alpha: false, powerPreference: 'high-performance' }); }
-  catch (e) { aviso('Este navegador no puede pintar la escena. Abriendo la versión sin 3D…'); irClasica(); return; }
-  /* SwiftShader se ahoga con mipmaps y texturas grandes: ahi se queda el modo seguro */
-  const _gl = renderer.getContext(), _dbg = _gl.getExtension('WEBGL_debug_renderer_info');
-  const _tarjeta = _dbg ? _gl.getParameter(_dbg.UNMASKED_RENDERER_WEBGL) : '';
-  window.SIN_GPU = /swiftshader|software|llvmpipe/i.test(_tarjeta);
-  window.MIPMAPS = !window.SIN_GPU;
-  window.ANISO = Math.min(4, renderer.capabilities.getMaxAnisotropy());
-  renderer.localClippingEnabled = true;   // el sobre se parte con un plano de recorte
-  renderer.shadowMap.enabled = false;   // no hay superficie que reciba sombra: sólo auto-sombreado y artefactos
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.30;
-
-  const escena = new THREE.Scene();
-  escena.background = new THREE.Color(FONDO);
-  /* la niebla se come el oro en movil: la camara esta al doble de distancia */
-  escena.fog = new THREE.FogExp2(FONDO, esMovil() ? 0.012 : 0.05);
-  const camara = new THREE.PerspectiveCamera(36, innerWidth / innerHeight, 0.1, 120);
-  camara.position.set(0, 0.1, 7.0);
-  const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ---------------- luces ---------------- */
-  escena.add(new THREE.HemisphereLight('#f7edd9', '#0a1020', 1.0));
-  const key = new THREE.DirectionalLight('#fff6e6', 2.8); key.position.set(2.2, 3.4, 4.0);
-  escena.add(key);
-  const rim = new THREE.DirectionalLight('#C4784A', 1.0); rim.position.set(-3.4, 0.8, -2.6); escena.add(rim);
-  const foco = new THREE.PointLight('#D98C57', 9, 18, 2); foco.position.set(0, -0.55, 2.8); escena.add(foco);
-
-  /* ---------------- textura del sobre ---------------- */
-  const ESC_SOBRE = window.SIN_GPU ? 1 : 1.4;
-  const SW = Math.round(1000 * ESC_SOBRE), SH = Math.round(1400 * ESC_SOBRE);
-  const VX = Math.round(SW * .1067), VY = Math.round(SH * .2667);
-  const VW = Math.round(SW * .7867), VH = Math.round(SH * .346);
-
-  /* ruido fino reutilizable: el foil no es plastico liso */
-  function grano(g, w, h, fuerza, semilla) {
-    const img = g.getImageData(0, 0, w, h), d = img.data;
-    let x = semilla || 1234567;
-    for (let k = 0; k < d.length; k += 4) {
-      x ^= x << 13; x ^= x >>> 17; x ^= x << 5; x |= 0;
-      const n = ((x >>> 8) & 255) / 255 - .5;
-      d[k] += n * fuerza; d[k + 1] += n * fuerza; d[k + 2] += n * fuerza;
-    }
-    g.putImageData(img, 0, 0);
+const $=id=>document.getElementById(id), stage=$('stage'),pack=$('wrap'),deck=$('deck'),cta=$('action'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
+const items=[4,1,0,2,3,5,6].map(i=>MAZO[i])
+let index=0,state='pack',start=null,x=0,y=0,last=0,progress=0
+function link(a,c){a.href=c.url;a.target=c.ext?'_blank':'_self';a.rel='noopener noreferrer'}
+items.forEach((c,i)=>{
+let card=document.createElement('div');card.className='card foil';card.style.setProperty('--pos',(i%2*100)+'% '+(Math.floor(i/2)*100/3)+'%');const [topic,desc]=[
+["Código abierto","Visores, scripts y experimentos que comparto para que puedas probarlos."],
+["Detrás de la cámara","Fotos de mis viajes y de lo que me llama la atención por el camino."],
+["Trayectoria profesional","Mi experiencia en obra pública, energía y agua, proyecto a proyecto."],
+["En conversación","Comparto datos y opiniones sobre infraestructuras y actualidad."],
+["Contacto directo","¿Tienes una idea o una propuesta? Escríbeme a mi correo personal."],
+["Preparación para 72 h","Listas de material para preparar tu kit ante apagones, inundaciones y otras emergencias."],
+["El poni de Von der Leyen","Mi sátira sobre cómo se legisla la energía en Europa."]
+][i]
+card.innerHTML='<div class="face"><div class="title">'+(i===6?'Mi libro':c.nombre)+'<i>DA</i></div><div class="art"></div><div class="type">'+c.rasgo+'<span>'+['◆ ◆','◆','◆','◆','◆','◆ ◆','◆ ◆ ◆'][i]+'</span></div><div class="copy"><b>'+topic+'</b>'+desc+'</div><div class="credit">David Antizar <span>Serie 01 · 0'+(i+1)+'/07</span></div></div>' ;deck.append(card)
+let a=document.createElement('a');link(a,c);a.innerHTML=c.nombre+'<span>↗</span>';$('links').append(a)
+})
+$('all').onclick=()=>$('links').showModal()
+function show(step=0){
+index=(index+step+7)%7
+Array.from(deck.children).forEach((el,i)=>{
+let d=(i-index+10)%7-3
+el.dataset.d=d;el.style.zIndex=5-Math.abs(d);el.style.opacity=Math.abs(d)>1?0:1;el.style.pointerEvents=Math.abs(d)>1?'none':'auto'
+el.style.transform=d?'translateX('+d*78+'%) scale(.73) rotateY('+(-d*24)+'deg) rotateZ('+d*5+'deg)':'rotateY(var(--ry)) rotateX(var(--rx))'
+})
+$('count').textContent='0'+(index+1)+' / 07';let c=items[index];link(cta,c);cta.textContent=c.nombre+' →'
+}
+let path=[],box,ctx,noise,muted=false,previous=0
+function arm(){
+ if(muted)return
+ try{
+ if(!ctx){
+ ctx=new (window.AudioContext||window.webkitAudioContext)()
+ noise=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate)
+ let a=noise.getChannelData(0),env=0
+ for(let i=0;i<a.length;i++){
+ env=Math.random()<.006?.3+Math.random()*.7:env*.987
+ a[i]=(Math.random()*2-1)*(.13+env)
+ }}
+ ctx.resume().catch(()=>{})
+ }catch{}
+}
+$('sound').onclick=()=>{muted=!muted;$('sound').textContent=muted?'Activar sonido':'Silenciar';if(!muted)arm()}
+function crunch(power=1){
+ if(!ctx||!noise||muted)return
+ let t=ctx.currentTime,s=ctx.createBufferSource(),g=ctx.createGain(),f=ctx.createBiquadFilter()
+ s.buffer=noise;s.playbackRate.value=.65+Math.random()*.6
+ f.type='highpass';f.frequency.value=400+Math.random()*1300
+ g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.3+.48*power,t+.003);g.gain.exponentialRampToValueAtTime(.001,t+.11)
+ s.connect(f).connect(g).connect(ctx.destination);s.start(t,Math.random()*.7,.16)
+}
+const clamp=(v,n)=>Math.max(0,Math.min(v,n)),dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
+let pointer=null,prior,origin,inside,axis,anchor,exitPoint,travel
+function point(e){return [(e.clientX-box.left)*200/box.width,(e.clientY-box.top)*300/box.height]}
+const within=([u,v])=>u>=0&&u<=200&&v>=0&&v<=300
+function trace(p){
+ if(!anchor){
+  const q=prior;prior=p
+  let t=0,r=1
+  for(let k=0;k<2;k++){
+   const d=p[k]-q[k],limit=k?300:200
+   if(!d){if(q[k]<0||q[k]>limit)return;continue}
+   let a=-q[k]/d,b=(limit-q[k])/d
+   t=Math.max(t,Math.min(a,b));r=Math.min(r,Math.max(a,b))
   }
-
-  /* arrugas del foil: campo de altura procedural -> bumpMap + grosor de iridiscencia */
-  function arrugas() {
-    const S = 512;
-    const c = document.createElement('canvas'); c.width = c.height = S;
-    const g = c.getContext('2d');
-    g.fillStyle = '#808080'; g.fillRect(0, 0, S, S);
-    for (let i = 0; i < 80; i++) {
-      const x = Math.random() * S, y = Math.random() * S, r = 18 + Math.random() * 95;
-      const v = Math.random() > .5 ? 255 : 0;
-      const grd = g.createRadialGradient(x, y, 0, x, y, r);
-      grd.addColorStop(0, 'rgba(' + v + ',' + v + ',' + v + ',' + (.10 + Math.random() * .16).toFixed(3) + ')');
-      grd.addColorStop(1, 'rgba(' + v + ',' + v + ',' + v + ',0)');
-      g.save(); g.translate(x, y); g.rotate(Math.random() * Math.PI); g.scale(1, .35 + Math.random() * .5); g.translate(-x, -y);
-      g.fillStyle = grd; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); g.restore();
-    }
-    g.globalAlpha = .05;
-    for (let i = 0; i < 46; i++) {
-      g.strokeStyle = Math.random() > .5 ? '#fff' : '#000'; g.lineWidth = 1 + Math.random() * 2;
-      g.beginPath(); let x = Math.random() * S, y = Math.random() * S; g.moveTo(x, y);
-      for (let k = 0; k < 5; k++) { x += (Math.random() - .5) * 130; y += (Math.random() - .5) * 130; g.lineTo(x, y); }
-      g.stroke();
-    }
-    g.globalAlpha = 1;
-    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
-  }
-
-  function texturaSobre() {
-    const c = document.createElement('canvas'); c.width = SW; c.height = SH;
-    const g = c.getContext('2d');
-    const cx = SW / 2, cy = SH * 0.40, R = SW * 0.30;   /* etiqueta circular de coleccionista */
-
-    /* 1. base: foil champán plateado, uniforme */
-    g.fillStyle = '#E5D7B6'; g.fillRect(0, 0, SW, SH);
-    const luz = g.createLinearGradient(0, 0, SW, SH);
-    luz.addColorStop(0, 'rgba(255,253,246,.22)');
-    luz.addColorStop(.5, 'rgba(255,248,232,.05)');
-    luz.addColorStop(1, 'rgba(150,140,118,.10)');
-    g.fillStyle = luz; g.fillRect(0, 0, SW, SH);
-
-    /* 2. sheen holográfico: bandas arcoíris sutiles en diagonal, como el foil de verdad */
-    g.save(); g.globalCompositeOperation = 'overlay';
-    const holo = g.createLinearGradient(0, SH, SW, 0);
-    holo.addColorStop(0.00, 'rgba(120,220,180,0)');
-    holo.addColorStop(0.18, 'rgba(120,220,180,.20)');
-    holo.addColorStop(0.34, 'rgba(255,180,220,.20)');
-    holo.addColorStop(0.50, 'rgba(180,160,255,.20)');
-    holo.addColorStop(0.66, 'rgba(150,210,255,.20)');
-    holo.addColorStop(0.82, 'rgba(255,225,150,.20)');
-    holo.addColorStop(1.00, 'rgba(120,220,180,0)');
-    g.fillStyle = holo; g.fillRect(0, 0, SW, SH); g.restore();
-
-    /* 3. vetas del foil */
-    g.globalCompositeOperation = 'overlay';
-    for (let k = 0; k < 6; k++) {
-      const x0 = (k / 6) * SW * 1.5 - SW * .25;
-      const vb = g.createLinearGradient(x0, 0, x0 + SW * .4, SH);
-      vb.addColorStop(0, 'rgba(255,255,255,0)');
-      vb.addColorStop(.5, 'rgba(255,253,246,' + (.08 + Math.random() * .06).toFixed(3) + ')');
-      vb.addColorStop(1, 'rgba(0,0,0,0)');
-      g.fillStyle = vb; g.fillRect(0, 0, SW, SH);
-    }
-    g.globalCompositeOperation = 'source-over';
-
-    /* 4. crimp troquelado arriba y abajo: el cierre del sobre */
-    function crimp(y0) {
-      const gr = g.createLinearGradient(0, y0, 0, y0 + 64);
-      gr.addColorStop(0, 'rgba(255,251,240,.6)');
-      gr.addColorStop(.42, 'rgba(228,216,188,.62)');
-      gr.addColorStop(.62, 'rgba(176,164,138,.62)');
-      gr.addColorStop(1, 'rgba(255,248,232,.55)');
-      g.fillStyle = gr; g.fillRect(0, y0, SW, 64);
-      g.globalCompositeOperation = 'overlay';
-      for (let x = 0; x < SW; x += 9) {
-        g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(x, y0, 3, 64);
-        g.fillStyle = 'rgba(255,255,255,.34)'; g.fillRect(x + 3, y0, 2, 64);
-      }
-      g.globalCompositeOperation = 'source-over';
-      g.fillStyle = 'rgba(96,88,72,.5)'; g.fillRect(0, y0 + 64, SW, 2);
-      g.fillStyle = 'rgba(255,252,240,.35)'; g.fillRect(0, y0 + 66, SW, 1);
-    }
-    crimp(0); crimp(SH - 64);
-
-    /* 5. bisel de pieza sellada */
-    const bisel = 12;
-    g.lineWidth = bisel * 2; g.strokeStyle = 'rgba(255,255,250,.9)';
-    g.beginPath(); g.moveTo(bisel, SH - bisel); g.lineTo(bisel, bisel); g.lineTo(SW - bisel, bisel); g.stroke();
-    g.lineWidth = bisel * 2; g.strokeStyle = 'rgba(100,92,76,.4)';
-    g.beginPath(); g.moveTo(bisel, SH - bisel); g.lineTo(SW - bisel, SH - bisel); g.lineTo(SW - bisel, bisel); g.stroke();
-    g.lineWidth = 2.2; g.strokeStyle = 'rgba(255,255,252,.95)'; g.strokeRect(bisel + 1, bisel + 1, SW - bisel * 2 - 2, SH - bisel * 2 - 2);
-
-    /* 6. etiqueta circular: cielo estrellado + estrella legendaria, como un booster real */
-    g.save();
-    g.shadowColor = 'rgba(40,36,28,.5)'; g.shadowBlur = 26; g.shadowOffsetY = 6;
-    g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fillStyle = '#0a1024'; g.fill();
-    g.restore();
-    g.save();
-    g.beginPath(); g.arc(cx, cy, R - 6, 0, Math.PI * 2); g.clip();
-    const cielo = g.createRadialGradient(cx, cy - R * .3, R * .1, cx, cy, R);
-    cielo.addColorStop(0, '#1a2450'); cielo.addColorStop(.6, '#0c1430'); cielo.addColorStop(1, '#060a18');
-    g.fillStyle = cielo; g.fillRect(cx - R, cy - R, R * 2, R * 2);
-    for (let i = 0; i < 170; i++) {
-      const a = Math.random() * Math.PI * 2, rr = Math.sqrt(Math.random()) * (R - 10);
-      g.fillStyle = 'rgba(255,255,255,' + (.2 + Math.random() * .6).toFixed(2) + ')';
-      g.fillRect(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, Math.random() * 2 + .5, Math.random() * 2 + .5);
-    }
-    g.translate(cx, cy - R * .14);
-    g.fillStyle = '#F3ECDC'; g.shadowColor = 'rgba(255,240,200,.9)'; g.shadowBlur = 30;
-    g.beginPath();
-    for (let i = 0; i < 8; i++) { const rr = i % 2 ? R * .12 : R * .30; const a = (i / 8) * Math.PI * 2 - Math.PI / 2;
-      g[i ? 'lineTo' : 'moveTo'](Math.cos(a) * rr, Math.sin(a) * rr); }
-    g.closePath(); g.fill(); g.shadowBlur = 0;
-    g.restore();
-    g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillStyle = '#F3ECDC'; g.letterSpacing = '3px';
-    g.font = '700 ' + Math.round(R * .20) + 'px "Space Grotesk", system-ui, sans-serif';
-    g.fillText('7 CARTAS', cx, cy + R * .44);
-    g.font = '600 ' + Math.round(R * .11) + 'px "Space Grotesk", system-ui, sans-serif';
-    g.fillStyle = 'rgba(243,236,220,.82)';
-    g.fillText('1 LEGENDARIA', cx, cy + R * .64);
-    g.letterSpacing = '0px';
-    g.lineWidth = 8; g.strokeStyle = '#E2D3AE'; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.stroke();
-    g.lineWidth = 2.5; g.strokeStyle = 'rgba(255,250,236,.9)'; g.beginPath(); g.arc(cx, cy, R - 7, 0, Math.PI * 2); g.stroke();
-    g.lineWidth = 2; g.strokeStyle = 'rgba(120,110,88,.7)'; g.beginPath(); g.arc(cx, cy, R + 5, 0, Math.PI * 2); g.stroke();
-
-    /* 7. línea de rasgado troquelada bajo el crimp + muesca de inicio */
-    const yR = 64 + 26;
-    g.setLineDash([10, 9]); g.lineWidth = 2.6; g.strokeStyle = 'rgba(96,88,72,.55)';
-    g.beginPath(); g.moveTo(26, yR); g.lineTo(SW - 26, yR); g.stroke(); g.setLineDash([]);
-    g.fillStyle = 'rgba(255,250,236,.5)'; g.fillRect(26, yR + 2.6, SW - 52, 1.2);
-    g.fillStyle = 'rgba(70,64,52,.7)';
-    g.beginPath(); g.moveTo(0, yR - 9); g.lineTo(20, yR); g.lineTo(0, yR + 9); g.fill();
-
-    /* 8. serie grabada abajo */
-    g.fillStyle = 'rgba(70,64,52,.72)'; g.textAlign = 'center';
-    g.font = '600 ' + Math.round(SW * .030) + 'px "Space Grotesk", system-ui, sans-serif';
-    g.letterSpacing = '5px'; g.fillText('SERIE 01 — SIETE PUERTAS', cx, SH - 110); g.letterSpacing = '0px';
-
-    /* 9. viñeta: el foil se curva */
-    g.globalCompositeOperation = 'multiply';
-    const vig = g.createRadialGradient(cx, SH * .44, SH * .30, cx, SH * .44, SH * .82);
-    vig.addColorStop(0, 'rgba(255,255,255,1)'); vig.addColorStop(1, 'rgba(236,228,210,1)');
-    g.fillStyle = vig; g.fillRect(0, 0, SW, SH);
-    g.globalCompositeOperation = 'source-over';
-
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
-    t.generateMipmaps = !!window.MIPMAPS;
-    t.minFilter = window.MIPMAPS ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter;
-    t.anisotropy = window.ANISO || 1;
-    return t;
-  }
-
-  /* rugosidad: el crimp y el borde matan el brillo, la ventana y el centro lo dan */
-  function rugosidadSobre() {
-    const c = document.createElement('canvas'); c.width = SW; c.height = SH;
-    const g = c.getContext('2d');
-    const cx = SW / 2, cy = SH * 0.40, R = SW * 0.30;
-    g.fillStyle = '#3d3d3d'; g.fillRect(0, 0, SW, SH);
-    g.fillStyle = '#6a6a6a'; g.fillRect(0, 0, SW, 64); g.fillRect(0, SH - 64, SW, 64);
-    g.fillStyle = '#565656'; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fill();
-    const centro = g.createRadialGradient(cx, SH * .44, 40, cx, SH * .44, SW * .8);
-    centro.addColorStop(0, 'rgba(20,20,20,.5)'); centro.addColorStop(1, 'rgba(20,20,20,0)');
-    g.fillStyle = centro; g.fillRect(0, 0, SW, SH);
-    const t = new THREE.CanvasTexture(c); t.anisotropy = 1;
-    t.generateMipmaps = !!window.MIPMAPS;
-    t.minFilter = window.MIPMAPS ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter;
-    t.anisotropy = window.ANISO || 1;
-    return t;
-  }
-
-  /* ---------------- medidas y estado ---------------- */
-  const ANCHO_S = 2.05, ALTO_S = 2.78, GROSOR = 0.22;
-  const Z_CARA = GROSOR / 2;
-  const anchoC = 1.5, altoC = anchoC * (CARTA.H / CARTA.W);
-
-  const sobre = new THREE.Group();
-  escena.add(sobre);
-  let ambienteFondo = null, polvo = null, flash = 0;
-  let grieta = null, pivote = null, bisagra = null, contra = null;
-  const cartas = [];
-
-  let fase = 0, tInicio = 0, hover = -1;
-  let rasgando = false, progreso = 0, xDown = 0, prog = 0, progObj = 0;
-  let px = 0, py = 0, pxS = 0, pyS = 0;
-  let ampliada = -1, panelAbierto = false;
-
-  /* ---------------- el rastro: el corte es lo que dibuja el dedo ---------------- */
-  let caja = null, matCaraSobre = null, matOro = null, matCaraUV = null;
-  let chispas = null;
-  const trazo = [];                       // puntos del dedo, en coordenadas del sobre
-  const diagonal = Math.hypot(ANCHO_S, ALTO_S);
-  let largoTrazo = 0, hayCorte = false;
-
-  const NADA = new THREE.Vector2();
-
-  /* dentellado determinista: el borde del corte no puede parecer cortado con regla */
-  const Dientes = [];
-  (function () { let x = 20251203;
-    for (let i = 0; i < 400; i++) { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; x |= 0;
-      Dientes.push((((x >>> 8) & 255) / 255 - .5)); } })();
-
-  const dentado = i => Dientes[((i % Dientes.length) + Dientes.length) % Dientes.length];
-
-  /* ---- cinta de luz que sigue el dedo ---- */
-  const UV_CINTA = (() => {
-    const c = document.createElement('canvas'); c.width = 8; c.height = 64;
-    const g = c.getContext('2d');
-    const grd = g.createLinearGradient(0, 0, 0, 64);
-    grd.addColorStop(0, 'rgba(255,250,235,0)');
-    grd.addColorStop(.28, 'rgba(255,244,214,.42)');
-    grd.addColorStop(.46, 'rgba(255,255,252,1)');
-    grd.addColorStop(.54, 'rgba(255,255,252,1)');
-    grd.addColorStop(.72, 'rgba(255,244,214,.42)');
-    grd.addColorStop(1, 'rgba(255,250,235,0)');
-    g.fillStyle = grd; g.fillRect(0, 0, 8, 64);
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
-  })();
-
-  function pintarCinta(pts) {
-    if (!grieta) return;
-    if (pts.length < 2) { grieta.visible = false; return; }
-    const ancho = (esMovil() ? .042 : .030);
-    const pos = [], uv = [], idx = [];
-    for (let i = 0; i < pts.length; i++) {
-      const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
-      let dx = b.x - a.x, dy = b.y - a.y;
-      const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
-      const nx = -dy, ny = dx, w = ancho * (0.75 + Math.abs(dentado(i)) * 0.9);
-      pos.push(pts[i].x + nx * w, pts[i].y + ny * w, Z_CARA + .006,
-               pts[i].x - nx * w, pts[i].y - ny * w, Z_CARA + .006);
-      uv.push(i / (pts.length - 1), 1, i / (pts.length - 1), 0);
-    }
-    for (let i = 0; i < pts.length - 1; i++) {
-      const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
-    }
-    grieta.geometry.dispose();
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-    g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-    g.setIndex(idx);
-    grieta.geometry = g;
-    grieta.visible = true;
-  }
-
-  /* ---- perímetro del sobre: para cerrar los polígonos del corte ---- */
-  const MX = ANCHO_S / 2, MY = ALTO_S / 2;
-  const PERIM = 4 * (ANCHO_S + ALTO_S);
-  function aPerimetro(p) {
-    /* devuelve el punto del borde más cercano y su longitud de arco */
-    const dx = MX - Math.abs(p.x), dy = MY - Math.abs(p.y);
-    if (dx < dy) { const x = Math.sign(p.x || 1) * MX; const y = Math.max(-MY, Math.min(MY, p.y));
-      return { x, y, s: x > 0 ? (ANCHO_S + y + MY) / 1 : 0 };
-    }
-    const y = Math.sign(p.y || 1) * MY; const x = Math.max(-MX, Math.min(MX, p.x));
-    return { x, y, s: 0 };
-  }
-
-  /* el rectángulo recorrido por su borde, para poder coser los polígonos */
-  const ESQ = [
-    { x: -MX, y: -MY }, { x: MX, y: -MY }, { x: MX, y: MY }, { x: -MX, y: MY }
-  ];
-  function puntoEnArco(s) {
-    s = ((s % PERIM) + PERIM) % PERIM;
-    const lado = ANCHO_S, alto = ALTO_S;
-    if (s < lado) return { x: -MX + s, y: -MY };
-    s -= lado;
-    if (s < alto) return { x: MX, y: -MY + s };
-    s -= alto;
-    if (s < lado) return { x: MX - s, y: MY };
-    s -= lado;
-    return { x: -MX, y: MY - s };
-  }
-  function arcoDe(p) {
-    const dx = Math.min(MX - Math.abs(p.x), MY - Math.abs(p.y));
-    if (MX - Math.abs(p.x) <= MY - Math.abs(p.y)) {
-      const x = Math.sign(p.x || 1) * MX;
-      return x > 0 ? ANCHO_S + (p.y + MY) : (3 * ANCHO_S + 2 * ALTO_S) + (MY - p.y);
-    }
-    const y = Math.sign(p.y || 1) * MY;
-    return y > 0 ? 2 * ANCHO_S + ALTO_S + (MX - p.x) : (p.x + MX);
-  }
-
-  function poligono(pts, sentido) {
-    /* pts van de borde a borde: el polígono es el trazo + el borde que lo cierra */
-    const ini = pts[0], fin = pts[pts.length - 1];
-    let s0 = arcoDe(ini), s1 = arcoDe(fin);
-    const salida = [pts[pts.length - 1]];
-    if (sentido > 0) {
-      let s = s1; let guarda = 0;
-      while (guarda++ < 8) {
-        const paso = 0.02;
-        s += paso;
-        const d = ((s0 - s) % PERIM + PERIM) % PERIM;
-        if (d < paso * 1.5) break;
-        salida.push(puntoEnArco(s));
-      }
-    } else {
-      let s = s1; let guarda = 0;
-      while (guarda++ < 8) {
-        const paso = 0.02;
-        s -= paso;
-        const d = ((s - s0) % PERIM + PERIM) % PERIM;
-        if (d < paso * 1.5) break;
-        salida.push(puntoEnArco(s));
-      }
-    }
-    return pts.slice(0, -1).concat(salida);
-  }
-
-  function geometriaDe(poly) {
-    const shape = new THREE.Shape(poly.map(p => new THREE.Vector2(p.x, p.y)));
-    const g = new THREE.ExtrudeGeometry(shape, { depth: GROSOR, bevelEnabled: false, curveSegments: 1 });
-    g.translate(0, 0, -GROSOR / 2);
-    /* la textura del sobre se mapea por posicion: asi el trozo de cada pieza
-       coincide exactamente con el que tenia la caja entera */
-    const p = g.attributes.position, uv = g.attributes.uv;
-    for (let i = 0; i < uv.count; i++) {
-      uv.setXY(i, p.getX(i) / ANCHO_S + .5, p.getY(i) / ALTO_S + .5);
-    }
-    uv.needsUpdate = true;
-    return g;
-  }
-
-  /* el mazo se cuece aparte: el sobre aparece primero y las cartas llegan detrás */
-  let mazoResuelto;
-  const mazoListo = new Promise(r => { mazoResuelto = r; });
-
-  async function montarMazo() {
-    const geo = new THREE.BoxGeometry(anchoC, altoC, 0.014);
-    for (let i = 0; i < MAZO.length; i++) {
-      const d = MAZO[i];
-      const tex = await CARTA.textura(d, i, MAZO.length, 0.8);
-      /* la carta es una lámina impresa: color fiel al arte, sin depender de la luz */
-      const m = new THREE.MeshBasicMaterial({ map: tex });
-      const malla = new THREE.Mesh(geo, [m, m, m, m, m, m]);
-      const g = new THREE.Group();
-      g.add(malla);
-      g.userData = { i, d, malla, mat: m, pos: new THREE.Vector3(), rot: new THREE.Euler(), esc: 1 };
-      g.visible = false;
-      escena.add(g);
-      cartas.push(g);
-    }
-    colocar();
-  }
-
-  async function montar() {
-    escena.environment = CARTA.estudio(renderer);
-
-    const texFull = texturaSobre();
-    const rugFull = rugosidadSobre();
-    const arrFull = arrugas();   /* relieve de arrugas: también modula el arcoíris del foil */
-    /* foil holográfico de verdad: iridiscencia de película fina + arrugas + barniz */
-    const HOLO = {
-      metalness: .92, roughness: 1.0, envMapIntensity: 2.2,
-      iridescence: 1.0, iridescenceIOR: 1.32, iridescenceThicknessRange: [140, 480],
-      iridescenceThicknessMap: arrFull,
-      clearcoat: .55, clearcoatRoughness: .3,
-      bumpMap: arrFull, bumpScale: .02,
-      emissiveMap: texFull, emissive: '#F3ECDC', emissiveIntensity: .12
-    };
-    matCaraSobre = new THREE.MeshPhysicalMaterial(Object.assign({ map: texFull, roughnessMap: rugFull }, HOLO));
-    matOro = new THREE.MeshPhysicalMaterial({
-      color: '#E2D3AE', metalness: .96, roughness: .26, envMapIntensity: 2.1,
-      iridescence: .85, iridescenceIOR: 1.3, iridescenceThicknessRange: [120, 420],
-      clearcoat: .5, clearcoatRoughness: .3
-    });
-
-    /* las piezas comparten la textura del sobre; sus UV se recalculan en geometriaDe */
-    matCaraUV = new THREE.MeshPhysicalMaterial(Object.assign({ map: texFull, roughnessMap: rugFull }, HOLO,
-      { metalness: 1.0, envMapIntensity: 2.6, emissiveIntensity: .08 }));
-
-    caja = new THREE.Mesh(new THREE.BoxGeometry(ANCHO_S, ALTO_S, GROSOR),
-      [matOro, matOro, matOro, matOro, matCaraSobre, matOro]);
-    sobre.add(caja);
-
-    /* tres grupos encadenados: el de fuera orienta el eje de la bisagra con la
-       recta media del corte, el de dentro gira (la puerta) y el tercero deshace
-       la orientación para que la pieza no salga torcida */
-    pivote = new THREE.Group();
-    bisagra = new THREE.Group();
-    contra = new THREE.Group();
-    sobre.add(pivote); pivote.add(bisagra); bisagra.add(contra);
-
-    grieta = new THREE.Mesh(new THREE.BufferGeometry(),
-      new THREE.MeshBasicMaterial({ map: UV_CINTA, transparent: true, opacity: .95,
-        blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, side: THREE.DoubleSide }));
-    grieta.renderOrder = 6; grieta.visible = false;
-    sobre.add(grieta);
-    /* resplandor de fondo, muy tenue y detras: da aire, no lava nada */
-    const fondo = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: CARTA.glow(256, 'rgba(248,240,220,.55)'), color: '#F2EAD8',
-      transparent: true, opacity: .16, blending: THREE.AdditiveBlending, depthWrite: false
-    }));
-    fondo.scale.setScalar(9.5); fondo.position.set(0, .1, -3.4);
-    escena.add(fondo);
-    ambienteFondo = fondo;
-
-    /* polvo: se mueve despacio y da escala fisica al objeto */
-    const nP = esMovil() ? 46 : 90;
-    const pos = new Float32Array(nP * 3);
-    for (let i = 0; i < nP; i++) {
-      pos[i * 3] = (Math.random() - .5) * 7.5;
-      pos[i * 3 + 1] = (Math.random() - .5) * 5.2;
-      pos[i * 3 + 2] = (Math.random() - .5) * 3.2 - .6;
-    }
-    const geoP = new THREE.BufferGeometry();
-    geoP.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    polvo = new THREE.Points(geoP, new THREE.PointsMaterial({
-      color: '#F2EAD8', size: .026, transparent: true, opacity: .55,
-      blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true
-    }));
-    escena.add(polvo);
-
-    /* primer fotograma antes de seguir: el sobre se ve sin esperar al mazo */
-    renderer.render(escena, camara);
-    window.__dbg = { renderer, escena, camara, sobre, cartas, grieta, pivote };
-    window.__sonido = SONIDO;
-
-    window.__listo = true;
-    window.__estado = () => ({ fase, prog: +prog.toFixed(2), cartas: cartas.length,
-      hover, ampliada, abiertas: cartas.filter(c => c.visible).length, fps: fpsMedidos,
-      layout: esMovil() ? 'rejilla' : 'abanico',
-      dentro: bordeFalso() });
-    /* v2: el sobre entra materializándose y el HUD se revela */
-    if (reducido) { entrada = 1; } else { sobre.scale.setScalar(.93); }
-    document.body.classList.add('listo');
-  }
-
-  /* comprobación objetiva: ¿alguna carta se sale del encuadre? */
-  function bordeFalso() {
-    if (!cartas.length) return null;
-    let mn = 9, mx = -9;
-    const cam = camara;
-    cartas.forEach(g => {
-      const s = g.userData.esc, p = g.userData.pos;
-      [-1, 1].forEach(sx => [-1, 1].forEach(sy => {
-        const v = new THREE.Vector3(p.x + sx * anchoC * s / 2, p.y + sy * altoC * s / 2, p.z).project(cam);
-        mn = Math.min(mn, v.x); mx = Math.max(mx, v.x);
-      }));
-    });
-    return [+mn.toFixed(2), +mx.toFixed(2)];
-  }
-
-  /* abanico en escritorio, rejilla 4+3 en móvil */
-  function colocar() {
-    const n = cartas.length;
-    if (esMovil()) {
-      const filas = [[0, 1, 2, 3], [4, 5, 6]];
-      const sep = 1.06;
-      filas.forEach((fila, f) => fila.forEach((idx, c) => {
-        const g = cartas[idx]; if (!g) return;
-        const x = (c - (fila.length - 1) / 2) * sep;
-        const y = f === 0 ? 0.95 : -0.95;
-        g.userData.pos.set(x, y, 0);
-        g.userData.rot.set(-0.05, 0, (c - (fila.length - 1) / 2) * -0.03);
-        g.userData.esc = 0.66;
-      }));
-    } else {
-      const centro = (n - 1) / 2;
-      cartas.forEach((g, i) => {
-        const u = (i - centro) / centro;
-        /* paso 1,08 entre cartas de 1,32: solo se besan los bordes (~17%);
-           el pliegue z nunca pasa de -0,85 o las cartas caen tras el decorado */
-        g.userData.pos.set(u * 3.24, 0.40 - Math.pow(Math.abs(u), 1.6) * 1.05, -Math.pow(Math.abs(u), 2) * 0.85);
-        g.userData.rot.set(0, -u * 0.38, -u * 0.10);
-        g.userData.esc = 0.88;
-      });
-    }
-  }
-
-  /* ---------------- chispas ---------------- */
-  function lanzarChispas(n = 260, fuerza = 1, ancho = 1.6) {
-    const pos = new Float32Array(n * 3), vel = [];
-    for (let i = 0; i < n; i++) {
-      pos[i * 3] = (Math.random() - .5) * ancho;
-      pos[i * 3 + 1] = (Math.random() - .5) * .12;
-      pos[i * 3 + 2] = .2;
-      const a = Math.random() * Math.PI * 2, e = (Math.random() - .2) * 2.0;
-      const s = (1.0 + Math.random() * 2.4) * fuerza;
-      vel.push(new THREE.Vector3(Math.cos(a) * Math.cos(e) * s, Math.sin(e) * s + .9, Math.sin(a) * Math.cos(e) * s * .55));
-    }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    const mat = new THREE.PointsMaterial({ size: .07, map: CARTA.glow(64), transparent: true,
-      opacity: 1, depthWrite: false, blending: THREE.AdditiveBlending, color: '#FFF4DE' });
-    if (chispas) { escena.remove(chispas); chispas.geometry.dispose(); chispas.material.dispose(); }
-    chispas = new THREE.Points(geo, mat);
-    chispas.userData = { vel, vida: 0 };
-    escena.add(chispas);
-  }
-
-  /* ---------------- rasgado libre: el sobre se rompe por donde dibuja el dedo ---------------- */
-  const planoPuntero = new THREE.Plane(new THREE.Vector3(0, 0, 1), -Z_CARA);
-  const puntoM = new THREE.Vector3(), puntoL = new THREE.Vector3();
-
-  function puntoEnSobre(ev, recortar) {
-    const r = lienzo.getBoundingClientRect();
-    ndc.x = ((ev.clientX - r.left) / r.width) * 2 - 1;
-    ndc.y = -((ev.clientY - r.top) / r.height) * 2 + 1;
-    rastro.setFromCamera(ndc, camara);
-    if (!rastro.ray.intersectPlane(planoPuntero, puntoM)) return null;
-    puntoL.copy(puntoM); sobre.worldToLocal(puntoL);
-    if (recortar) {
-      puntoL.x = Math.max(-MX, Math.min(MX, puntoL.x));
-      puntoL.y = Math.max(-MY, Math.min(MY, puntoL.y));
-    }
-    return puntoL;
-  }
-
-  function empezarRasgado(ev) {
-    if (fase !== 0) return;
-    const p = puntoEnSobre(ev, true);
-    if (!p) return;
-    rasgando = true;
-    trazo.length = 0;
-    trazo.push({ x: p.x, y: p.y });
-    largoTrazo = 0; progObj = 0; prog = 0;
-    lienzo.classList.add('rasgando');
-  }
-
-  function moverRasgado(ev) {
-    if (!rasgando) return;
-    const p = puntoEnSobre(ev, false);
-    if (!p) return;
-    const ult = trazo[trazo.length - 1];
-    const d = Math.hypot(p.x - ult.x, p.y - ult.y);
-    if (d < (esMovil() ? .012 : .010)) return;
-    largoTrazo += d;
-    /* la cinta no se sale del sobre: los puntos de fuera no se dibujan */
-    if (Math.abs(p.x) <= MX && Math.abs(p.y) <= MY) {
-      trazo.push({ x: p.x, y: p.y });
-      pintarCinta(trazo);
-    }
-    if (Math.random() < .5) lanzarChispas(3, .75, .5 + prog);
-    /* el avance lo marca el dedo: nada se acelera por su cuenta */
-    progObj = Math.min(1, largoTrazo / (diagonal * .80));
-  }
-
-  function soltarRasgado(ev) {
-    if (!rasgando) return;
-    rasgando = false; lienzo.classList.remove('rasgando');
-    /* un toque ya no abre: el sobre se sacude y el botón te llama */
-    const desplazado = ev ? Math.abs(ev.clientX - xDown) : 0;
-    if (largoTrazo < diagonal * .05 && trazo.length <= 3 && desplazado < 14) { empujon(); return; }
-    if (largoTrazo > diagonal * 0.40 && trazo.length > 7) partir();
-    else {
-      /* no ha llegado: la grieta se apaga, el sobre sigue cerrado */
-      progObj = 0; trazo.length = 0;
-      if (grieta) { grieta.visible = false; }
-      document.getElementById('cta').textContent = 'Volver a cerrar el sobre';
-    }
-  }
-
-  /* prolonga el trazo hasta los bordes y le mete dientes: el corte no va con regla */
-  function salirAlBorde(p, dx, dy) {
-    let t = Infinity;
-    if (dx > 1e-6) t = Math.min(t, (MX - p.x) / dx);
-    if (dx < -1e-6) t = Math.min(t, (-MX - p.x) / dx);
-    if (dy > 1e-6) t = Math.min(t, (MY - p.y) / dy);
-    if (dy < -1e-6) t = Math.min(t, (-MY - p.y) / dy);
-    if (!isFinite(t)) t = 0;
-    return { x: p.x + dx * t, y: p.y + dy * t };
-  }
-
-  function trazoConBordes() {
-    const a = trazo[0], b = trazo[1], z = trazo[trazo.length - 1], y = trazo[trazo.length - 2];
-    let d0x = a.x - b.x, d0y = a.y - b.y; const l0 = Math.hypot(d0x, d0y) || 1;
-    let d1x = z.x - y.x, d1y = z.y - y.y; const l1 = Math.hypot(d1x, d1y) || 1;
-    const out = [salirAlBorde(a, d0x / l0, d0y / l0)];
-    for (let i = 0; i < trazo.length; i++) {
-      const q = trazo[Math.min(trazo.length - 1, i + 1)], r = trazo[Math.max(0, i - 1)];
-      let dx = q.x - r.x, dy = q.y - r.y; const l = Math.hypot(dx, dy) || 1;
-      const j = dentado(i * 5) * .020 * (i === 0 || i === trazo.length - 1 ? .3 : 1);
-      out.push({ x: trazo[i].x - (dy / l) * j, y: trazo[i].y + (dx / l) * j });
-    }
-    out.push(salirAlBorde(z, d1x / l1, d1y / l1));
-    return out;
-  }
-
-  function centroY(poly) {
-    let s = 0, cy = 0;
-    for (let i = 0; i < poly.length; i++) {
-      const p = poly[i], q = poly[(i + 1) % poly.length];
-      const cr = p.x * q.y - q.x * p.y; s += cr; cy += (p.y + q.y) * cr;
-    }
-    return s ? cy / (3 * s) : 0;
-  }
-
-  let piezaSuelo = null, medioY = 0;
-
-  function partir() {
-    if (fase !== 0) return;
-    hayCorte = true;
-    const pts = trazoConBordes();
-    const A = poligono(pts, +1), B = poligono(pts, -1);
-
-    const mallaA = new THREE.Mesh(geometriaDe(A), [matCaraUV, matOro]);
-    const mallaB = new THREE.Mesh(geometriaDe(B), [matCaraUV, matOro]);
-
-    const ini = pts[0], fin = pts[pts.length - 1];
-    const medio = { x: (ini.x + fin.x) / 2, y: (ini.y + fin.y) / 2 };
-    let dx = fin.x - ini.x, dy = fin.y - ini.y;
-    const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
-    const ang = Math.atan2(dy, dx);
-    medioY = medio.y;
-
-    caja.visible = false;
-
-    const giraA = centroY(A) > centroY(B);
-    const gira = giraA ? mallaA : mallaB;
-    piezaSuelo = giraA ? mallaB : mallaA;
-
-    pivote.position.set(medio.x, medio.y, 0);
-    pivote.rotation.z = ang;
-    contra.rotation.z = -ang;
-    gira.position.set(-medio.x, -medio.y, 0);
-    contra.add(gira);
-
-    sobre.add(piezaSuelo);
-
-    arrancar();
-  }
-
-  /* los tres golpes de luz del rompimiento: destello, anillo y haz */
-  function beatsDeLuz(medio) {
-    const destello = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: CARTA.glow(256, 'rgba(255,250,238,.98)'), color: '#FFFAF0',
-      transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false
-    }));
-    destello.position.set(medio.x, medio.y, .8);
-    destello.scale.setScalar(.5);
-    const cA = document.createElement('canvas'); cA.width = cA.height = 256;
-    const gA = cA.getContext('2d');
-    gA.strokeStyle = 'rgba(250,244,228,.95)'; gA.lineWidth = 9;
-    gA.beginPath(); gA.arc(128, 128, 108, 0, Math.PI * 2); gA.stroke();
-    gA.strokeStyle = 'rgba(255,252,240,.9)'; gA.lineWidth = 2.5;
-    gA.beginPath(); gA.arc(128, 128, 112, 0, Math.PI * 2); gA.stroke();
-    const texAro = new THREE.CanvasTexture(cA); texAro.colorSpace = THREE.SRGBColorSpace;
-    const anillo = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: texAro, transparent: true, opacity: .95, blending: THREE.AdditiveBlending, depthWrite: false
-    }));
-    anillo.position.set(medio.x, medio.y, .4);
-    anillo.scale.setScalar(.35);
-    const cH = document.createElement('canvas'); cH.width = 256; cH.height = 256;
-    const gH = cH.getContext('2d');
-    const lg = gH.createLinearGradient(0, 256, 0, 0);
-    lg.addColorStop(0, 'rgba(255,250,236,.9)'); lg.addColorStop(.32, 'rgba(244,234,208,.38)'); lg.addColorStop(1, 'rgba(236,226,200,0)');
-    gH.fillStyle = lg;
-    gH.beginPath(); gH.moveTo(98, 256); gH.lineTo(158, 256); gH.lineTo(238, 0); gH.lineTo(18, 0); gH.closePath(); gH.fill();
-    const texHaz = new THREE.CanvasTexture(cH); texHaz.colorSpace = THREE.SRGBColorSpace;
-    const haz = new THREE.Group();
-    for (const ry of [0, Math.PI / 2]) {
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 6),
-        new THREE.MeshBasicMaterial({ map: texHaz, transparent: true, opacity: .9, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
-      m.position.set(medio.x, medio.y + 2.7, .2);
-      m.rotation.y = ry;
-      haz.add(m);
-    }
-    escena.add(destello, anillo, haz);
-    fx = { destello, anillo, haz, t: 0 };
-  }
-
-  /* la legendaria se corona: broche dorado, campanas y rótulo */
-  function coronar(g) {
-    SONIDO.legendaria();
-    coronaFX = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: CARTA.glow(256, 'rgba(255,248,228,.98)'), color: '#F3ECDC',
-      transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false
-    }));
-    coronaFX.position.copy(g.position); coronaFX.position.z += .35;
-    coronaFX.scale.setScalar(.4);
-    coronaFX.userData.t = 0;
-    escena.add(coronaFX);
-    const el = document.getElementById('leyenda');
-    el.classList.add('on');
-    setTimeout(() => el.classList.remove('on'), 1600);
-  }
-
-  function arrancar() {
-    document.body.classList.add('abierto', 'cine');
-    /* el punto medio del rompimiento: de ahí salen la luz y la sacudida */
-    const a = trazo[0] || { x: -MX, y: ALTO_S * .16 }, b = trazo[trazo.length - 1] || a;
-    beatsDeLuz({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
-    SONIDO.romper();
-    sacudida = reducido ? 0 : 1;
-    flash = 1;
-    if (fase !== 0) return;
-    fase = 1; tInicio = performance.now(); progObj = 1;
-    lanzarChispas(320, 1, 2.0);
-    const cta = document.getElementById('cta');
-    cta.textContent = 'Abriendo…'; cta.setAttribute('disabled', '');
-  }
-
-  /* apertura cinematográfica: un toque y el corte se dibuja solo, con chispas */
-  function aperturaAuto() {
-    if (fase !== 0 || autoT >= 0) return;
-    SONIDO.desbloquear();
-    autoTrazo = [];
-    const y0 = ALTO_S * (.15 + Math.random() * .06);
-    for (let i = 0; i <= 46; i++) {
-      const x = -MX + 2 * MX * (i / 46);
-      autoTrazo.push({ x, y: y0 + dentado(i * 3) * .075 + Math.sin(i * .42) * .018 });
-    }
-    trazo.length = 0;
-    largoTrazo = 0;
-    autoT = 0; autoGrano = 0;
-    document.body.classList.add('cine');
-    const cta = document.getElementById('cta');
-    cta.textContent = 'Abriendo…'; cta.setAttribute('disabled', '');
-  }
-
-  async function abrir() {
-    if (fase !== 0) return;
-    try { await mazoListo; } catch (e) {}
-    aperturaAuto();
-  }
-
-  document.getElementById('abrir').addEventListener('click', e => { e.stopPropagation(); abrir(); });
-  document.getElementById('cta').addEventListener('click', e => { e.stopPropagation(); abrir(); });
-  addEventListener('keydown', e => {
-    if ((e.key === ' ' || e.key === 'Enter') && fase === 0) { e.preventDefault(); abrir(); }
-  });
-
-  /* sonido: botón y tecla M, con memoria entre visitas */
-  const btnSonido = document.getElementById('sonido');
-  const pintaSonido = () => {
-    btnSonido.classList.toggle('apagado', !SONIDO.activo);
-    btnSonido.setAttribute('aria-label', SONIDO.activo ? 'Silenciar sonido' : 'Activar sonido');
-    btnSonido.title = SONIDO.activo ? 'Silenciar sonido (tecla M)' : 'Activar sonido (tecla M)';
-    const txt = document.getElementById('sonidoTxt');
-    if (txt) txt.textContent = SONIDO.activo ? 'Sonido' : 'Silencio';
-  };
-  btnSonido.addEventListener('click', e => { e.stopPropagation(); SONIDO.alternar(); pintaSonido(); });
-  addEventListener('keydown', e => {
-    if (typeof e.key === 'string' && e.key.toLowerCase() === 'm' && !e.metaKey && !e.ctrlKey) {
-      SONIDO.alternar(); pintaSonido();
-    }
-  });
-  pintaSonido();
-  /* iOS: el audio nace dormido; se despierta con el primer gesto, sea cual sea */
-  ['pointerdown', 'touchstart', 'keydown'].forEach(ev =>
-    addEventListener(ev, () => SONIDO.desbloquear(), { once: true, passive: true }));
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) SONIDO.desbloquear(); });
-
-  /* ---------------- puntero ---------------- */
-  const rastro = new THREE.Raycaster(), ndc = new THREE.Vector2();
-  function cartaBajo(ev) {
-    const r = lienzo.getBoundingClientRect();
-    ndc.x = ((ev.clientX - r.left) / r.width) * 2 - 1;
-    ndc.y = -((ev.clientY - r.top) / r.height) * 2 + 1;
-    rastro.setFromCamera(ndc, camara);
-    const vis = cartas.filter(c => c.visible);
-    const hit = rastro.intersectObjects(vis.map(c => c.userData.malla), false);
-    if (!hit.length) return -1;
-    return cartas.findIndex(c => c.userData.malla === hit[0].object);
-  }
-
-  lienzo.addEventListener('pointerdown', ev => {
-    lienzo.setPointerCapture(ev.pointerId);
-    xDown = ev.clientX;
-    if (fase === 0) empezarRasgado(ev);
-  });
-  lienzo.addEventListener('pointermove', ev => {
-    px = (ev.clientX / window.innerWidth) * 2 - 1;
-    py = (ev.clientY / window.innerHeight) * 2 - 1;
-    if (rasgando) { moverRasgado(ev); return; }
-    if (fase !== 2) return;
-    const idx = cartaBajo(ev);
-    if (idx !== hover) { hover = idx; lienzo.classList.toggle('puntero', idx >= 0); }
-  });
-  lienzo.addEventListener('pointerup', ev => {
-    if (rasgando) { soltarRasgado(ev); return; }
-    if (fase !== 2) return;
-    if (Math.abs(ev.clientX - xDown) > 14) return;      // fue un arrastre, no un toque
-    const idx = cartaBajo(ev);
-    if (esMovil()) {
-      if (idx >= 0) ampliar(idx);
-      else if (panelAbierto) cerrarFicha();
-    } else if (idx >= 0) {
-      const d = MAZO[idx];
-      if (d.ext) window.open(d.url, '_blank', 'noopener'); else location.href = d.url;
-    }
-  });
-  lienzo.addEventListener('pointerleave', () => { hover = -1; lienzo.classList.remove('puntero'); });
-
-  /* ---------------- ficha de carta (móvil) ---------------- */
-  const fichaEl = document.getElementById('ficha');
-  function ampliar(i) {
-    const d = MAZO[i];
-    ampliada = i; panelAbierto = true;
-    document.getElementById('fK').textContent = `${d.etiqueta} · ${d.rasgo}`;
-    document.getElementById('fH').textContent = d.nombre;
-    document.getElementById('fP').textContent = d.flavor;
-    const a = document.getElementById('fA');
-    a.href = d.url; a.target = d.ext ? '_blank' : '_self'; a.rel = 'noopener';
-    a.innerHTML = `Abrir ${d.nombre} <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg>`;
-    fichaEl.classList.add('on');
-    document.getElementById('contador').classList.add('on');
-    document.getElementById('cNum').textContent = String(i + 1);
-  }
-  function cerrarFicha() {
-    ampliada = -1; panelAbierto = false; fichaEl.classList.remove('on');
-  }
-  document.getElementById('fichaX').addEventListener('click', cerrarFicha);
-
-  /* ---------------- resize ---------------- */
-  const dpr = Math.min(devicePixelRatio || 1, 2.5);
-  function medir() {
-    renderer.setPixelRatio(esMovil() ? Math.min(dpr, 2) : dpr);
-    renderer.setSize(innerWidth, innerHeight, false);
-    camara.aspect = innerWidth / innerHeight;
-    camara.position.set(0, esMovil() ? 0.25 : 0.1, esMovil() ? 14.2 : 7.0);
-    camara.lookAt(0, esMovil() ? 0.35 : 0, 0);
-    camara.updateProjectionMatrix();
-    camBase = { z: camara.position.z, y: camara.position.y };
-    if (cartas.length) colocar();
-  }
-  addEventListener('resize', medir); medir();
-
-  const easeOut = t => 1 - Math.pow(1 - t, 3);
-  const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-
-  let empuje = 0;
-  function empujon() {
-    empuje = 1;
-    const b = document.getElementById('abrir');
-    if (b) { b.classList.remove('late'); void b.offsetWidth; b.classList.add('late'); }
-  }
-
-  let t0 = performance.now(), frames = 0, fpsMedidos = 0, ultimoFps = t0;
-
-  function bucle(_ahora) {
-    const dt = Math.min((_ahora - t0) / 1000, .05); t0 = _ahora;
-    /* __paso congela la animacion de apertura en un instante (para revisarla) */
-    const ahora = window.__paso != null ? tInicio + window.__paso : _ahora;
-    frames++;
-    if (ahora - ultimoFps > 900) { fpsMedidos = Math.round(frames * 1000 / (ahora - ultimoFps)); frames = 0; ultimoFps = ahora; }
-    const t = ahora / 1000;
-
-    /* progreso de la grieta */
-    if (prog < progObj) prog = Math.min(progObj, prog + dt * (rasgando ? 5.5 : 3.2));
-    else if (prog > progObj) prog = Math.max(progObj, prog - dt * 2.2);
-    if (grieta) {
-      grieta.material.opacity = 0.30 + prog * 0.70;
-    }
-
-    if (fase === 0) {
-      /* el sobre se materializa al cargar */
-      if (entrada < 1) { entrada = Math.min(1, entrada + dt / .8); sobre.scale.setScalar(.93 + .07 * easeOut(entrada)); }
-      /* corte automático: se dibuja solo, con chispas, hasta partir el sobre */
-      if (autoT >= 0) {
-        autoT = Math.min(1, autoT + dt / .62);
-        const k = easeInOut(autoT);
-        const n = Math.max(2, Math.ceil(k * autoTrazo.length));
-        trazo.length = 0;
-        for (let i = 0; i < n; i++) trazo.push(autoTrazo[i]);
-        largoTrazo = k * diagonal;
-        pintarCinta(trazo);
-        progObj = k;
-        autoGrano -= dt;
-        if (autoGrano <= 0) { SONIDO.grano(.9); autoGrano = .05; }
-        if (!reducido && Math.random() < .6) lanzarChispas(3, .8, .35 + k * .6);
-        if (autoT >= 1) { autoT = -1; partir(); }
-      }
-      pxS += (px - pxS) * .055; pyS += (py - pyS) * .055;
-      const par = reducido ? 0 : 1;
-      sobre.rotation.y = (reducido ? 0 : Math.sin(t * .7) * .07) + pxS * .20 * par;
-      sobre.rotation.x = -pyS * .14 * par;
-      if (empuje > 0) empuje = Math.max(0, empuje - dt * 1.7);
-      sobre.rotation.z = (reducido ? 0 : Math.sin(t * .53) * .010) + (empuje > 0 ? Math.sin(empuje * 34) * .055 * empuje : 0);
-      sobre.position.y = reducido ? 0 : Math.sin(t * .9) * .05;
-      sobre.position.x = (rasgando || autoT >= 0) ? (Math.random() - .5) * 0.012 * prog : 0;
-      foco.intensity = 6.5 + Math.sin(t * 2) * 1.6 + prog * 14 + (1 - entrada) * 12;
-      if (polvo) {
-        const a = polvo.geometry.attributes.position;
-        for (let i = 0; i < a.count; i++) {
-          a.array[i * 3 + 1] += .0022 * (1 + (i % 5) * .25);
-          if (a.array[i * 3 + 1] > 2.7) a.array[i * 3 + 1] = -2.7;
-        }
-        a.needsUpdate = true;
-        polvo.rotation.y = Math.sin(t * .12) * .06;
-      }
-      if (ambienteFondo) ambienteFondo.material.opacity = .14 + Math.sin(t * .8) * .03;
-      if (grieta) grieta.material.opacity = 0.55 + prog * 0.45;
-    } else if (fase === 1) {
-      if (flash > 0) {
-        flash = Math.max(0, flash - dt * 1.8);
-        foco.intensity = 6.5 + flash * 60;
-        if (ambienteFondo) ambienteFondo.material.opacity = .16 + flash * .5;
-      }
-      const p = Math.min((ahora - tInicio) / 1180, 1);
-      const e = 1 - Math.pow(1 - p, 2.7);
-
-      /* los tres golpes de luz: destello, anillo y haz */
-      if (fx) {
-        fx.t += dt;
-        fx.destello.scale.setScalar(.5 + e * 6.2);
-        fx.destello.material.opacity = Math.max(0, 1 - fx.t / .5);
-        fx.anillo.scale.setScalar(.35 + e * 4.4);
-        fx.anillo.material.opacity = Math.max(0, .95 - fx.t / .95);
-        fx.haz.children.forEach(m => { m.material.opacity = Math.max(0, .9 - fx.t / 1.2); });
-        fx.haz.position.y = Math.min(.5, fx.t * .4);
-        if (fx.t > 1.25) {
-          fx.haz.children.forEach(m => { m.geometry.dispose(); m.material.dispose(); });
-          [fx.destello, fx.anillo].forEach(o => { o.material.map.dispose(); o.material.dispose(); });
-          fx.haz.children[0].material.map.dispose();
-          escena.remove(fx.destello, fx.anillo, fx.haz);
-          fx = null;
-        }
-      }
-
-      /* cámara: empuje hacia el rompimiento, sacudida y recogida */
-      const empuje = reducido ? 0 : Math.sin(Math.min(p * 1.25, 1) * Math.PI);
-      camara.position.z = camBase.z - empuje * camBase.z * .11;
-      if (sacudida > 0) {
-        sacudida = Math.max(0, sacudida - dt * 3.4);
-        camara.position.x = (Math.random() - .5) * .09 * sacudida;
-        camara.position.y = camBase.y + (Math.random() - .5) * .07 * sacudida;
-      }
-
-      sobre.rotation.y *= (1 - Math.min(1, dt * 9));
-      sobre.rotation.x *= (1 - Math.min(1, dt * 9));
-      sobre.rotation.z = 0;
-      sobre.position.x = 0;
-      sobre.position.y = -e * 0.12;
-
-      /* la pieza que gira lo hace sobre la recta media del corte */
-      bisagra.rotation.x = -e * 1.95 - Math.sin(p * Math.PI) * .12;
-      pivote.position.z = e * 1.25;
-      pivote.position.y = medioY - e * 0.55;
-      pivote.visible = e < 0.94;
-
-      /* la otra se hunde */
-      if (piezaSuelo) {
-        piezaSuelo.position.y = -e * 1.75;
-        piezaSuelo.position.z = -e * 0.30;
-        piezaSuelo.scale.setScalar(1 - e * 0.55);
-        piezaSuelo.visible = e < 0.985;
-      }
-
-      if (grieta) { grieta.material.opacity = Math.max(0, 1 - e * 2.6); grieta.visible = e < 0.4; }
-
-      /* las cartas salen del sobre, escalonadas; la legendaria llega última y se corona */
-      cartas.forEach((g, i) => {
-        const d = g.userData;
-        const leg = d.d.rareza === 'legendaria';
-        const retardo = 300 + i * 85 + (leg ? 360 : 0);
-        const tp = (ahora - tInicio - retardo) / (leg ? 1500 : 1000);
-        if (tp < 0) return;
-        if (!g.visible) { g.visible = true; SONIDO.carta(i); }
-        const q = Math.min(tp, 1), e2 = 1 - Math.pow(1 - q, 3);
-        const arcoY = Math.sin(q * Math.PI) * (1.45 + i * .05) * (leg ? 1.22 : 1);
-        g.position.set(d.pos.x * e2, d.pos.y * e2 + arcoY, d.pos.z * e2 + (1 - e2) * 1.1);
-        g.rotation.set((1 - e2) * dentado(i) * .5, d.rot.y * e2 + (1 - e2) * .5, d.rot.z * e2 + (1 - e2) * .8);
-        g.scale.setScalar(d.esc * (0.55 + .45 * e2) * (leg ? 1.05 : 1));
-        if (leg && !d.coronada && q > .40) { d.coronada = true; coronar(g); }
-      });
-
-      if (p >= 1 && ahora - tInicio > 300 + cartas.length * 85 + 2100) {
-        fase = 2;
-        document.body.classList.remove('cine');
-        sobre.visible = false;
-        const cta = document.getElementById('cta');
-        cta.textContent = 'Volver a cerrar el sobre'; cta.removeAttribute('disabled');
-        cta.onclick = ev => { ev.stopPropagation(); location.reload(); };
-        if (esMovil()) {
-          document.getElementById('contador').classList.add('on');
-          document.getElementById('cNum').textContent = '1';
-        }
-      }
-    } else {
-      /* la cámara vuelve a su sitio tras el golpe, un paso atrás para que respire el abanico */
-      const kCam = Math.min(1, dt * 5);
-      camara.position.z += (camBase.z + 0.55 - camara.position.z) * kCam;
-      camara.position.x *= (1 - kCam);
-      camara.position.y += (camBase.y - camara.position.y) * kCam;
-      const k = Math.min(1, dt * 8);
-      cartas.forEach((g, i) => {
-        const d = g.userData;
-        const esAmp = i === ampliada;
-        let tx, ty, tz, rx, ry, rz, sc;
-        if (esAmp) {
-          tx = 0; ty = esMovil() ? 0.62 : 0.9; tz = esMovil() ? 3.4 : 0.9;
-          rx = 0; ry = 0; rz = 0;
-          sc = esMovil() ? 1.6 : 1.1;
-        } else if (esMovil()) {
-          tx = d.pos.x; ty = d.pos.y + (reducido ? 0 : Math.sin(t * 1.1 + i * .5) * .02);
-          tz = d.pos.z - (panelAbierto ? .5 : 0);
-          rx = d.rot.x; ry = d.rot.y; rz = d.rot.z;
-          sc = d.esc * (panelAbierto ? .94 : 1);
-        } else {
-          const esH = i === hover;
-          tx = d.pos.x; ty = d.pos.y + (esH ? .30 : 0) + (reducido ? 0 : Math.sin(t * 1.1 + i * .6) * .022);
-          tz = d.pos.z + (esH ? .55 : 0);
-          rx = esH ? -.14 : 0; ry = d.rot.y * (esH ? .35 : 1); rz = d.rot.z * (esH ? .3 : 1);
-          sc = d.esc * (esH ? 1.08 : 1);
-        }
-        g.position.x += (tx - g.position.x) * k;
-        g.position.y += (ty - g.position.y) * k;
-        g.position.z += (tz - g.position.z) * k;
-        g.rotation.x += (rx - g.rotation.x) * k;
-        g.rotation.y += (ry - g.rotation.y) * k;
-        g.rotation.z += (rz - g.rotation.z) * k;
-        g.scale.x += (sc - g.scale.x) * k;
-        g.scale.y += (sc - g.scale.y) * k;
-        g.scale.z += (sc - g.scale.z) * k;
-
-        /* sin atenuación: cambiar transparent en caliente rompe el shader en GPU por software */
-      });
-    }
-
-    /* broche de la legendaria */
-    if (coronaFX) {
-      coronaFX.userData.t += dt;
-      const qc = Math.min(1, coronaFX.userData.t / .9);
-      coronaFX.scale.setScalar(.4 + qc * 3.1);
-      coronaFX.material.opacity = Math.max(0, 1 - qc);
-      if (qc >= 1) {
-        escena.remove(coronaFX);
-        coronaFX.material.map.dispose(); coronaFX.material.dispose();
-        coronaFX = null;
-      }
-    }
-
-    /* chispas */
-    if (chispas) {
-      const d = chispas.userData, p = chispas.geometry.attributes.position;
-      d.vida += dt;
-      for (let i = 0; i < p.count; i++) {
-        const v = d.vel[i];
-        p.array[i * 3] += v.x * dt;
-        p.array[i * 3 + 1] += v.y * dt - 0.9 * dt * d.vida;
-        p.array[i * 3 + 2] += v.z * dt;
-        v.multiplyScalar(Math.pow(0.16, dt));
-      }
-      p.needsUpdate = true;
-      chispas.material.opacity = Math.max(0, 1 - d.vida * .55);
-      if (d.vida > 1.9) { escena.remove(chispas); chispas.geometry.dispose(); chispas.material.dispose(); chispas = null; }
-    }
-
-    renderer.render(escena, camara);
-    requestAnimationFrame(bucle);
-  }
-
-  montar().then(() => {
-    requestAnimationFrame(bucle);
-    montarMazo().then(mazoResuelto, e => { console.error(e); mazoResuelto(); });
-  })
-    .catch(e => { console.error(e); aviso('La escena no arrancó. Abriendo la versión sin 3D…'); irClasica(); });
-})();
-</script>
-</body>
-</html>
+  if(r<=t)return
+  anchor=q.map((v,k)=>clamp(v+t*(p[k]-v),k?300:200))
+ }
+ if(!axis){
+  let dx=p[0]-anchor[0],dy=p[1]-anchor[1]
+  if(Math.hypot(dx,dy)<16)return
+  if(Math.abs(dy)<Math.abs(dx)*.24)dy=0
+  if(Math.abs(dx)<Math.abs(dy)*.24)dx=0
+  const length=Math.hypot(dx,dy)
+  axis=[dx/length,dy/length]
+  const along=sign=>edge(anchor,anchor.map((v,i)=>v-sign*axis[i]*100))
+  const entry=along(-1)
+  exitPoint=along(1)
+  if(dist(entry,exitPoint)<42){axis=null;return}
+  path=[entry];travel=0
+ }
+ const forward=(p[0]-anchor[0])*axis[0]+(p[1]-anchor[1])*axis[1]
+ if(forward<=travel+1)return
+ travel=forward
+ const end=dist(anchor,exitPoint)
+ if(travel>=end-1&&travel>24){releaseTear();return}
+ add(anchor.map((v,i)=>v+axis[i]*Math.min(travel,end)))
+}
+function releaseTear(){
+ state='opening';pointer=null;start=null
+ finish(path.at(-1),exitPoint)
+}
+function draw(){
+ if(path.length<2)return
+ const a=path[0],b=path.at(-1),length=dist(a,b)
+ if(length<3)return
+ const nx=-(b[1]-a[1])/length,ny=(b[0]-a[0])/length
+ const w=Math.min(8,length*.055)
+ const line=h=>path.map(([u,v],i)=>{
+  let f=1-i/(path.length-1)
+  let d=w*h*f*f
+  return [u+nx*d,v+ny*d]
+ })
+ const strip=(id,l,r)=>$(id).setAttribute('d','M'+line(l).concat(line(r).reverse()).join(' L')+'Z')
+ $('metal').setAttribute('gradientTransform','rotate('+(Math.atan2(-nx,ny)*180/Math.PI)+' .5 .5)')
+ strip('rim',-1,1)
+ strip('fold',-1.6,-.48)
+ strip('glint',.65,1.08)
+}
+function add(p){
+ let a=path.at(-1),l=dist(a,p)
+ if(l<1.6)return
+ let now=performance.now()
+ if(now-previous>16){crunch(Math.min(1,l/12));previous=now}
+ for(let i=2;i<l;i+=2)path.push([0,1].map(k=>clamp(a[k]+(p[k]-a[k])*i/l+Math.random()*.74-.37,k?300:200)))
+ path.push(p);draw()
+}
+function reset(){
+ path=[]
+ for(let id of ['bag','lip']){$(id).getAnimations().forEach(a=>a.cancel());$(id).style.cssText=''}
+ for(let el of $('rip').children)el.removeAttribute('d')
+ $('rip').style.opacity=1
+}
+function edge(a,b){
+ let dx=a[0]-b[0],dy=a[1]-b[1]
+ if(!dx&&!dy)return [0,a[1]]
+ let t=Math.min(dx?(dx>0?200-a[0]:-a[0])/dx:Infinity,dy?(dy>0?300-a[1]:-a[1])/dy:Infinity)
+ return [clamp(a[0]+dx*t,200),clamp(a[1]+dy*t,300)].map(x=>Math.round(x*100)/100)
+}
+function finish(from,to){
+ const duration=reduce?0:Math.min(330,dist(from,to)*1.75),t=performance.now()
+ function run(now){
+  const r=duration?Math.min(1,(now-t)/duration):1
+  add(from.map((v,k)=>v+(to[k]-v)*r))
+  if(r<1)return requestAnimationFrame(run)
+  path.push(to);split()
+ }
+ requestAnimationFrame(run)
+}
+function split(){
+ const s=path[0],e=path.at(-1)
+ crunch()
+ const arc=([x,y])=>y===0?x:x===200?200+y:y===300?700-x:1000-y
+ let lo=arc(e),hi=arc(s);if(hi<=lo)hi+=1000
+ let poly=path.slice(),corners=[[0,0],[200,0],[200,300],[0,300]]
+ for(let k of [0,1000])corners.forEach((p,i)=>{let n=k+[0,200,500,700][i];if(n>lo&&n<hi)poly.push(p)})
+ poly.push(s)
+ const dx=e[0]-s[0],dy=e[1]-s[1],len=Math.hypot(dx,dy)||1
+ const small=hi-lo<500?0:1
+ $('rip').style.opacity=0
+ deck.hidden=false;show();cta.style.visibility='hidden'
+ deck.style.pointerEvents='none'
+ if(!reduce)deck.animate([{transform:'scale(.64)',opacity:0},{transform:'scale(.78)',opacity:1,offset:.46},{transform:'scale(1)',opacity:1}],{duration:760,easing:'ease-out'})
+ ;[$('bag'),$('lip')].forEach((el,i)=>{
+ const pts=i?[...poly,[0,0],...corners,[0,0],s]:poly
+ el.style.clipPath='polygon(evenodd,'+pts.map(([x,y])=>x/2+'% '+y/3+'%').join(',')+')'
+ const m=i?-1:1,strip=i===small
+ el.style.transformOrigin=e[0]/2+'% '+e[1]/3+'%'
+ const move=(d,ang)=>'translate('+(-dy/len*m*d)+'%,'+(dx/len*m*d*.8)+'%) rotate('+(-m*ang)+'deg)'
+ el.animate([{transform:move(0,strip?2:0)},{transform:move(strip?18:6,strip?8:2),offset:.42},{transform:move(strip?98:84,strip?23:7),opacity:0}],{duration:reduce?0:640,easing:'cubic-bezier(.27,.44,.54,1)',fill:'forwards'})
+ })
+ setTimeout(()=>{pack.hidden=true;cta.style.visibility='';deck.style.pointerEvents='';state='deck';$('again').hidden=false;$('controls').hidden=false;$('hint').hidden=true},reduce?0:640)
+}
+function openPack(){
+ if(state!=='pack'||pointer!==null)return
+ arm();state='opening';path=[[0,29]]
+ let t=performance.now()
+ function run(now){
+ let r=reduce?1:Math.min(1,(now-t)/490)
+ add([200*r,29+3*r])
+ if(r<1)requestAnimationFrame(run);else{path.push([200,32]);split()}
+ }
+ requestAnimationFrame(run)
+}
+cta.onclick=e=>{if(state!='deck'){e.preventDefault();openPack()}}
+$('prev').onclick=()=>show(-1);$('next').onclick=()=>show(1)
+document.addEventListener('keydown',e=>{if($('links').open)return
+if(state=='deck'&&['ArrowRight','ArrowLeft'].includes(e.key))show(e.key=='ArrowRight'?1:-1)
+if(state=='pack'&&e.target==document.body&&['Enter',' '].includes(e.key))openPack()})
+const main=document.querySelector('main')
+main.onpointerdown=e=>{
+ if(!e.isPrimary||e.button||pointer!==null||state==='opening'||e.target.closest('button,a'))return
+ if(state==='deck'&&!stage.contains(e.target))return
+ pointer=e.pointerId
+ start=[e.clientX,e.clientY,e.target.closest('.card')]
+ main.setPointerCapture(pointer)
+ if(state==='pack'){
+  box=pack.getBoundingClientRect();prior=origin=point(e);inside=within(origin);anchor=inside?origin:null;axis=null;travel=0;path=[]
+  arm()
+ }
+}
+document.onpointermove=e=>{
+ if(!e.isPrimary)return
+ x=e.clientX/innerWidth*2-1;y=e.clientY/innerHeight*2-1;last=performance.now()
+ if(pointer===e.pointerId&&state==='pack')trace(point(e))
+}
+function cancel(){
+ pointer=null;start=null;if(state==='pack')reset()
+}
+main.onpointercancel=main.onlostpointercapture=e=>{if(pointer===e.pointerId)cancel()}
+window.onblur=()=>{if(pointer!==null)cancel()}
+main.onpointerup=e=>{
+ if(e.pointerId!==pointer)return
+ let [a,b,card]=start;pointer=null;start=null;let dx=e.clientX-a
+ if(state==='pack'){
+  trace(point(e))
+  if(state!=='pack')return
+  if(inside&&Math.hypot(dx,e.clientY-b)<6){reset();openPack();return}
+  if(!axis||travel<25){reset();return}
+  releaseTear()
+ }else if(state==='deck'){
+  if(Math.abs(dx)>32)show(dx<0?1:-1)
+  else if(card){let d=+card.dataset.d;if(d)show(d);else cta.click()}
+ }
+}
+let frame=0;function light(t){if(!reduce&&t-frame<32)return requestAnimationFrame(light);frame=t;
+let idle=t-last>2100||!last,u=idle?.55*Math.sin(t/1450):x,v=idle?.28*Math.cos(t/1700):y
+for(let [k,n] of Object.entries({ry:(reduce?0:u*13)+'deg',rx:(reduce?0:-v*10)+'deg',shine:(50+u*52)+'%',x:(50+u*65)+'%',y:(50+v*66)+'%'}))stage.style.setProperty('--'+k,n)
+if(!reduce)requestAnimationFrame(light)}
+$("again").onclick=()=>{state="pack";deck.hidden=true;pack.hidden=false;pack.style.cssText="";reset();$("again").hidden=true;$("controls").hidden=true;$("hint").hidden=false;cta.href="#";cta.target="_self";cta.textContent="Abrir sobre →"};light(0)
+</script></html>
