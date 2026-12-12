@@ -29,14 +29,14 @@ section:before{content:'';position:absolute;bottom:-4%;width:min(90vw,600px);hei
 footer{flex-direction:column;gap:12px;z-index:2}small{font-size:10px;letter-spacing:2.5px;text-transform:uppercase}#action{background:#171931;color:white;padding:15px 26px;border-radius:40px;box-shadow:0 8px 25px #513f9730;font-size:15px}
 #deck{position:absolute;inset:0;display:grid;place-items:center;perspective:1100px}
 .card{grid-area:1/1;width:var(--w);aspect-ratio:5/7;position:relative;transition:transform .52s cubic-bezier(.2,.8,.2,1),opacity .35s;box-shadow:0 24px 35px -14px #44339377,inset 0 0 0 2px #ffffffbb,inset 0 0 0 4px #48448a69,inset 0 0 0 6px #ffffffa1;border-radius:5%;height:calc(var(--w)*1.4);min-width:0;min-height:0;background:linear-gradient(135deg,#fff,#88bfd9 17%,#ffe8fd 36%,#aea6ff 60%,#cffffc 83%,#fffff0);border:2px solid white;padding:calc(var(--w)*.038)}
-.face{height:100%;border:1px solid #2e396d;border-radius:4%;padding:0 4%;background:repeating-radial-gradient(ellipse at 100% 110%,transparent 0 5px,#3e43900b 6px 7px),linear-gradient(145deg,#fcffff,#e8e7ff 62%,#fff5fb);display:grid;grid-template-rows:14% 43% 7% 26% 10%;text-align:left}
+.face{position:absolute;inset:calc(var(--w)*.038);min-height:0;border:1px solid #2e396d;border-radius:4%;padding:0 4%;background:repeating-radial-gradient(ellipse at 100% 110%,transparent 0 5px,#3e43900b 6px 7px),linear-gradient(145deg,#fcffff,#e8e7ff 62%,#fff5fb);display:grid;grid-template-rows:14% 42% 7% 26% 11%;text-align:left}
 .art{background:url(assets/img/holo-cards.webp);background-position:var(--pos);background-size:202% 403%;border:1px solid #363955;box-shadow:0 0 0 3px #fff,0 0 0 4px #8887a6}
 .title,.credit,.type{display:flex;align-items:center;justify-content:space-between}
 .title{font:bold calc(var(--w)*0.07917) Georgia;letter-spacing:-.04em}
 .title i{font:italic calc(var(--w)*0.0546) Georgia;letter-spacing:-.15em;border:1px solid;border-radius:50%;padding:calc(var(--w)*0.01456) calc(var(--w)*0.0182) calc(var(--w)*0.01456) calc(var(--w)*0.0091)}
 .type,.credit{font:bold calc(var(--w)*0.0273) Arial;text-transform:uppercase;letter-spacing:.09em}
 .type{background:#24294b;color:white;padding:0 3%;margin-top:3px}
-.credit{border-top:1px solid #686d95}
+.credit{padding-bottom:1%;line-height:1.2;white-space:nowrap;border-top:1px solid #686d95}
 .copy{align-self:center;font:calc(var(--w)*0.04277)/1.26 Arial}
 .copy b{display:block;font:bold calc(var(--w)*0.04914) Georgia;margin-bottom:calc(var(--w)*0.01365)}
 .card:after{opacity:.33;z-index:1}.card:before{z-index:1}
@@ -55,10 +55,10 @@ dialog a:hover,dialog a:focus-visible{background:white;box-shadow:0 4px 12px #55
 dialog a:after{content:"";width:8px;height:8px;border-top:1.6px solid;border-right:1.6px solid;transform:rotate(45deg);margin-left:auto;flex:none}
 dialog .art{width:60px;height:45px;border:none;border-radius:9px;box-shadow:none;flex:none}
 dialog em{font:12px Arial;color:#545577;display:block;margin-top:3px}
-@media(max-width:760px),(pointer:coarse){
+@media(max-width:760px),(any-pointer:coarse){
  #deck,section{perspective:none}
  .card{transition:none;transform:none!important}
- .card:not([data-d="0"]){opacity:0!important;pointer-events:none!important}
+ .card:not([data-d="0"]){visibility:hidden;pointer-events:none!important}
  #controls button{border-radius:50%;background:#ffffff85;width:42px;height:42px;padding:0}
  header{padding:0 3vw}header button{padding:9px 11px}
  footer{gap:5px}
@@ -139,21 +139,27 @@ card.innerHTML='<div class="face"><div class="title">'+(i===6?'Mi libro':c.nombr
 let a=document.createElement('a');link(a,c);a.style.setProperty('--pos',card.style.getPropertyValue('--pos'));a.innerHTML='<span class="art"></span><span>'+c.nombre+'<em>'+['@Ntizar','@DNtizar','Perfil profesional','@DNtizar','dantizar@gmail.com','Kits de emergencia','Mi libro en Amazon'][i]+'</em></span>' ;$('links').append(a)
 })
 $('all').onclick=()=>$('links').showModal()
-const compact=matchMedia('(max-width:760px),(pointer:coarse)')
+const compact=matchMedia('(max-width:760px),(any-pointer:coarse)')
 for(const name of ['gesturestart','gesturechange','gestureend'])document.addEventListener(name,e=>e.preventDefault(),{passive:false})
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false})
 document.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey)e.preventDefault()},{passive:false})
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','-','=','0'].includes(e.key))e.preventDefault()})
 function show(step=0){
+const previousCard=deck.children[index]
 index=(index+step+7)%7
 Array.from(deck.children).forEach((el,i)=>{
 let d=(i-index+10)%7-3
 el.dataset.d=d;el.setAttribute('aria-hidden',String(d!==0));el.style.zIndex=5-Math.abs(d);el.style.opacity=Math.abs(d)>1?0:1;el.style.pointerEvents=Math.abs(d)>1?'none':'auto'
 el.style.transform=d?'translateX('+d*78+'%) scale(.73) rotateY('+(-d*24)+'deg) rotateZ('+d*5+'deg)':'rotateY(var(--ry)) rotateX(var(--rx))'
 })
-if(compact.matches&&step&&!reduce){
+if(compact.matches&&step){
  deck.getAnimations().forEach(a=>a.cancel())
- deck.animate([{transform:'translateX('+Math.sign(step)*12+'%)',opacity:.55},{transform:'translateX(0)',opacity:1}],{duration:225,easing:'ease-out'})
+ const active=deck.children[index]
+ for(const card of deck.children)card.getAnimations().forEach(a=>a.cancel())
+ if(!reduce){
+  previousCard.animate([{visibility:'visible',opacity:1},{visibility:'visible',opacity:1}],{duration:170})
+  active.animate([{opacity:0},{opacity:1}],{duration:155,easing:'ease-out'})
+ }
 }
 $('count').textContent='0'+(index+1)+' / 07';let c=items[index];link(cta,c);cta.textContent=c.nombre+' →'
 }
@@ -282,7 +288,7 @@ function split(){
  $('rip').style.opacity=0
  deck.hidden=false;show();cta.style.visibility='hidden'
  deck.style.pointerEvents='none'
- if(!reduce)deck.animate([{transform:'scale(.64)',opacity:0},{transform:'scale(.78)',opacity:1,offset:.46},{transform:'scale(1)',opacity:1}],{duration:760,easing:'ease-out'})
+ if(!reduce&&!compact.matches)deck.animate([{transform:'scale(.64)',opacity:0},{transform:'scale(.78)',opacity:1,offset:.46},{transform:'scale(1)',opacity:1}],{duration:760,easing:'ease-out'})
  ;[$('bag'),$('lip')].forEach((el,i)=>{
  const pts=i?[...poly,[0,0],...corners,[0,0],s]:poly
  el.style.clipPath='polygon(evenodd,'+pts.map(([x,y])=>x/2+'% '+y/3+'%').join(',')+')'
