@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>David Antizar · Colección 01</title>
+<!doctype html><html lang="es"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no"><title>David Antizar · Colección 01</title>
 <meta name="description" content="Un sobre con siete cartas: LinkedIn, Instagram, X, correo, GitHub, Kit72h y mi libro. Abre el sobre y entra.">
 <link rel="canonical" href="https://davidantizar.com/">
 <meta property="og:type" content="website">
@@ -14,7 +14,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <style>
-*{box-sizing:border-box}body{margin:0;color:#171c44;background:radial-gradient(ellipse at 50% 70%,white,transparent 58%),linear-gradient(125deg,#d2ccff,#f7eaff 55%,#c2d6ff);font:16px Arial;overflow:hidden;;--w:min(74vw,44dvh,395px)}
+*{box-sizing:border-box}body{margin:0;color:#171c44;background:radial-gradient(ellipse at 50% 70%,white,transparent 58%),linear-gradient(125deg,#d2ccff,#f7eaff 55%,#c2d6ff);font:16px Arial;overflow:hidden;;--w:min(83vw,44dvh,395px)}
 main{touch-action:none;height:100dvh;display:grid;grid-template-rows:12% 65% 23%;overflow:hidden;user-select:none}
 header,footer,section,nav{display:flex;align-items:center;justify-content:center}header{justify-content:space-between;padding:0 5vw}header strong{font: bold 21px Georgia;letter-spacing:-1px}button,a{color:inherit;cursor:pointer;background:none;font:inherit;border:none;text-decoration:none;padding:10px}header button{border:1px solid #25255540;border-radius:30px;font-size:13px;padding:10px 17px}
 section{position:relative;perspective:1200px;touch-action:none;cursor:grab}section:active{cursor:grabbing}
@@ -28,22 +28,46 @@ section:before{content:'';position:absolute;bottom:-4%;width:min(90vw,600px);hei
 #lip{clip-path:inset(100%)}#rip{width:100%;height:100%;overflow:hidden;mask:url(assets/img/holo-pack.webp) center/cover}
 footer{flex-direction:column;gap:12px;z-index:2}small{font-size:10px;letter-spacing:2.5px;text-transform:uppercase}#action{background:#171931;color:white;padding:15px 26px;border-radius:40px;box-shadow:0 8px 25px #513f9730;font-size:15px}
 #deck{position:absolute;inset:0;display:grid;place-items:center;perspective:1100px}
-.card{grid-area:1/1;width:var(--w);aspect-ratio:5/7;position:relative;transition:transform .52s cubic-bezier(.2,.8,.2,1),opacity .35s;box-shadow:0 24px 35px -14px #44339377,inset 0 0 0 2px #ffffffbb,inset 0 0 0 4px #48448a69,inset 0 0 0 6px #ffffffa1;border-radius:5%;container-type:inline-size;background:linear-gradient(135deg,#fff,#88bfd9 17%,#ffe8fd 36%,#aea6ff 60%,#cffffc 83%,#fffff0);border:2px solid white;padding:calc(var(--w)*.038)}
+.card{grid-area:1/1;width:var(--w);aspect-ratio:5/7;position:relative;transition:transform .52s cubic-bezier(.2,.8,.2,1),opacity .35s;box-shadow:0 24px 35px -14px #44339377,inset 0 0 0 2px #ffffffbb,inset 0 0 0 4px #48448a69,inset 0 0 0 6px #ffffffa1;border-radius:5%;height:calc(var(--w)*1.4);min-width:0;min-height:0;background:linear-gradient(135deg,#fff,#88bfd9 17%,#ffe8fd 36%,#aea6ff 60%,#cffffc 83%,#fffff0);border:2px solid white;padding:calc(var(--w)*.038)}
 .face{height:100%;border:1px solid #2e396d;border-radius:4%;padding:0 4%;background:repeating-radial-gradient(ellipse at 100% 110%,transparent 0 5px,#3e43900b 6px 7px),linear-gradient(145deg,#fcffff,#e8e7ff 62%,#fff5fb);display:grid;grid-template-rows:14% 43% 7% 26% 10%;text-align:left}
 .art{background:url(assets/img/holo-cards.webp);background-position:var(--pos);background-size:202% 403%;border:1px solid #363955;box-shadow:0 0 0 3px #fff,0 0 0 4px #8887a6}
 .title,.credit,.type{display:flex;align-items:center;justify-content:space-between}
-.title{font:bold 8.7cqw Georgia;letter-spacing:-.04em}
-.title i{font:italic 6cqw Georgia;letter-spacing:-.15em;border:1px solid;border-radius:50%;padding:1.6cqw 2cqw 1.6cqw 1cqw}
-.type,.credit{font:bold 3cqw Arial;text-transform:uppercase;letter-spacing:.09em}
+.title{font:bold calc(var(--w)*0.07917) Georgia;letter-spacing:-.04em}
+.title i{font:italic calc(var(--w)*0.0546) Georgia;letter-spacing:-.15em;border:1px solid;border-radius:50%;padding:calc(var(--w)*0.01456) calc(var(--w)*0.0182) calc(var(--w)*0.01456) calc(var(--w)*0.0091)}
+.type,.credit{font:bold calc(var(--w)*0.0273) Arial;text-transform:uppercase;letter-spacing:.09em}
 .type{background:#24294b;color:white;padding:0 3%;margin-top:3px}
 .credit{border-top:1px solid #686d95}
-.copy{align-self:center;font:4.7cqw/1.26 Arial}
-.copy b{display:block;font:bold 5.4cqw Georgia;margin-bottom:1.5cqw}
+.copy{align-self:center;font:calc(var(--w)*0.04277)/1.26 Arial}
+.copy b{display:block;font:bold calc(var(--w)*0.04914) Georgia;margin-bottom:calc(var(--w)*0.01365)}
 .card:after{opacity:.33;z-index:1}.card:before{z-index:1}
 #sound{position:absolute;bottom:1%;font-size:12px}
 @media(max-height:650px){#sound{right:1%;bottom:0}footer{gap:4px}#action{padding:9px 16px}}
 @media(max-width:370px){header button{padding:7px}header strong{font-size:17px}}
-nav{gap:20px}nav button{font-size:24px;padding:3px 14px}dialog{border:none;background:#f8f6ff;color:inherit;width:min(90vw,390px);border-radius:24px;padding:25px}dialog::backdrop{background:#20154e55;backdrop-filter:blur(9px)}dialog a{display:flex;justify-content:space-between;border-top:1px solid #ddd;padding:14px 0}dialog button{float:right}h2{font:26px Georgia;margin:7px 0 20px}
+nav{gap:20px}nav button{font-size:24px;padding:3px 14px}html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:none}
+button,a{touch-action:manipulation}
+dialog{color:inherit;width:min(92vw,425px);max-width:96vw;max-height:90dvh;padding:0 15px 15px;border:1px solid white;border-radius:26px;background:linear-gradient(135deg,#d9e8ff,#f9edff 36%,#f1f5ff);box-shadow:0 25px 80px #2317434d;overscroll-behavior:contain;touch-action:pan-y}
+dialog::backdrop{background:#17163666;backdrop-filter:blur(14px)}
+.dialogtop{position:sticky;top:0;background:linear-gradient(115deg,#dce9ff,#f9edff);padding:19px 21px 14px;margin:0 -15px 10px;display:flex;align-items:center;justify-content:space-between}
+.dialogtop button{font:24px Arial;border-radius:50%;background:#ffffffb0;width:42px;height:42px;padding:0}
+h2{font:30px Georgia;letter-spacing:-1px;margin:4px 0 0}
+dialog a{display:flex;align-items:center;gap:12px;border:1px solid #fff;background:#ffffffa8;margin-top:6px;border-radius:15px;padding:8px 12px 8px 8px;font-size:15px;font-weight:bold}
+dialog a:hover,dialog a:focus-visible{background:white;box-shadow:0 4px 12px #55519922}
+dialog a:after{content:"";width:8px;height:8px;border-top:1.6px solid;border-right:1.6px solid;transform:rotate(45deg);margin-left:auto;flex:none}
+dialog .art{width:60px;height:45px;border:none;border-radius:9px;box-shadow:none;flex:none}
+dialog em{font:12px Arial;color:#545577;display:block;margin-top:3px}
+@media(max-width:760px),(pointer:coarse){
+ #deck,section{perspective:none}
+ .card{transition:none;transform:none!important}
+ .card:not([data-d="0"]){opacity:0!important;pointer-events:none!important}
+ #controls button{border-radius:50%;background:#ffffff85;width:42px;height:42px;padding:0}
+ header{padding:0 3vw}header button{padding:9px 11px}
+ footer{gap:5px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ main{grid-template-rows:16% 84%;grid-template-columns:58% 42%}
+ header{grid-column:1/3}body{--w:min(46vw,54dvh)}footer{padding-right:4vw}
+ #sound{bottom:0}#wrap{height:73dvh}#hint{letter-spacing:1px}
+}
 [hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-height:520px){footer{gap:2px}#action{padding:8px 18px}nav button{font-size:17px}header strong{font-size:17px}}
 </style>
@@ -52,7 +76,7 @@ nav{gap:20px}nav button{font-size:24px;padding:3px 14px}dialog{border:none;backg
 <svg id="rip" viewBox="0 0 200 300"><defs><linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#534e80"/><stop offset=".18" stop-color="#eae4ff"/><stop offset=".42" stop-color="#fff"/><stop offset=".65" stop-color="#abdff6"/><stop offset=".87" stop-color="#a290b6"/><stop offset="1" stop-color="#302944"/></linearGradient></defs><path id="rim" fill="#252137"/><path id="fold" fill="url(#metal)"/><path id="glint" fill="#e1dcff" stroke="white" stroke-width=".45"/></svg></div>
 <div id="deck" hidden></div></section>
 <footer><button id="sound">Silenciar</button><small id="hint">Tira desde cualquier borde</small><nav hidden id="controls"><button aria-label="Anterior" id="prev">←</button><small id="count"></small><button aria-label="Siguiente" id="next">→</button></nav><a id="action" href="#" aria-live="polite">Abrir sobre →</a></footer></main>
-<dialog id="links"><button aria-label="Cerrar" onclick="links.close()">×</button><h2>Mis enlaces</h2></dialog>
+<dialog id="links" aria-labelledby="linkTitle"><div class="dialogtop"><div><small>David Antizar</small><h2 id="linkTitle">Mis enlaces</h2></div><button aria-label="Cerrar" onclick="this.closest('dialog').close()">×</button></div></dialog>
 <script>
 /* =====================================================================
    da-3d-lab · datos reales de las siete puertas de davidantizar.com
@@ -112,16 +136,25 @@ let card=document.createElement('div');card.className='card foil';card.style.set
 ["El poni de Von der Leyen","Mi sátira sobre cómo se legisla la energía en Europa."]
 ][i]
 card.innerHTML='<div class="face"><div class="title">'+(i===6?'Mi libro':c.nombre)+'<i>DA</i></div><div class="art"></div><div class="type">'+c.rasgo+'<span>'+['◆ ◆','◆','◆','◆','◆','◆ ◆','◆ ◆ ◆'][i]+'</span></div><div class="copy"><b>'+topic+'</b>'+desc+'</div><div class="credit">David Antizar <span>Serie 01 · 0'+(i+1)+'/07</span></div></div>' ;deck.append(card)
-let a=document.createElement('a');link(a,c);a.innerHTML=c.nombre+'<span>↗</span>';$('links').append(a)
+let a=document.createElement('a');link(a,c);a.style.setProperty('--pos',card.style.getPropertyValue('--pos'));a.innerHTML='<span class="art"></span><span>'+c.nombre+'<em>'+['@Ntizar','@DNtizar','Perfil profesional','@DNtizar','dantizar@gmail.com','Kits de emergencia','Mi libro en Amazon'][i]+'</em></span>' ;$('links').append(a)
 })
 $('all').onclick=()=>$('links').showModal()
+const compact=matchMedia('(max-width:760px),(pointer:coarse)')
+for(const name of ['gesturestart','gesturechange','gestureend'])document.addEventListener(name,e=>e.preventDefault(),{passive:false})
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false})
+document.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey)e.preventDefault()},{passive:false})
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','-','=','0'].includes(e.key))e.preventDefault()})
 function show(step=0){
 index=(index+step+7)%7
 Array.from(deck.children).forEach((el,i)=>{
 let d=(i-index+10)%7-3
-el.dataset.d=d;el.style.zIndex=5-Math.abs(d);el.style.opacity=Math.abs(d)>1?0:1;el.style.pointerEvents=Math.abs(d)>1?'none':'auto'
+el.dataset.d=d;el.setAttribute('aria-hidden',String(d!==0));el.style.zIndex=5-Math.abs(d);el.style.opacity=Math.abs(d)>1?0:1;el.style.pointerEvents=Math.abs(d)>1?'none':'auto'
 el.style.transform=d?'translateX('+d*78+'%) scale(.73) rotateY('+(-d*24)+'deg) rotateZ('+d*5+'deg)':'rotateY(var(--ry)) rotateX(var(--rx))'
 })
+if(compact.matches&&step&&!reduce){
+ deck.getAnimations().forEach(a=>a.cancel())
+ deck.animate([{transform:'translateX('+Math.sign(step)*12+'%)',opacity:.55},{transform:'translateX(0)',opacity:1}],{duration:225,easing:'ease-out'})
+}
 $('count').textContent='0'+(index+1)+' / 07';let c=items[index];link(cta,c);cta.textContent=c.nombre+' →'
 }
 let path=[],box,ctx,noise,muted=false,previous=0
@@ -278,7 +311,7 @@ if(state=='deck'&&['ArrowRight','ArrowLeft'].includes(e.key))show(e.key=='ArrowR
 if(state=='pack'&&e.target==document.body&&['Enter',' '].includes(e.key))openPack()})
 const main=document.querySelector('main')
 main.onpointerdown=e=>{
- if(!e.isPrimary||e.button||pointer!==null||state==='opening'||e.target.closest('button,a'))return
+ if(!e.isPrimary){if(pointer!==null)cancel();return}if(e.button||pointer!==null||state==='opening'||e.target.closest('button,a'))return
  if(state==='deck'&&!stage.contains(e.target))return
  pointer=e.pointerId
  start=[e.clientX,e.clientY,e.target.closest('.card')]
@@ -308,12 +341,12 @@ main.onpointerup=e=>{
   if(!axis||travel<25){reset();return}
   releaseTear()
  }else if(state==='deck'){
-  if(Math.abs(dx)>32)show(dx<0?1:-1)
-  else if(card){let d=+card.dataset.d;if(d)show(d);else cta.click()}
+  if(Math.abs(dx)>32&&Math.abs(dx)>Math.abs(e.clientY-b))show(dx<0?1:-1)
+  else if(card&&Math.hypot(dx,e.clientY-b)<10){let d=+card.dataset.d;if(d)show(d);else cta.click()}
  }
 }
 let frame=0;function light(t){if(!reduce&&t-frame<32)return requestAnimationFrame(light);frame=t;
-let idle=t-last>2100||!last,u=idle?.55*Math.sin(t/1450):x,v=idle?.28*Math.cos(t/1700):y
+let idle=compact.matches||t-last>2100||!last,u=idle?.55*Math.sin(t/1450):x,v=idle?.28*Math.cos(t/1700):y
 for(let [k,n] of Object.entries({ry:(reduce?0:u*13)+'deg',rx:(reduce?0:-v*10)+'deg',shine:(50+u*52)+'%',x:(50+u*65)+'%',y:(50+v*66)+'%'}))stage.style.setProperty('--'+k,n)
 if(!reduce)requestAnimationFrame(light)}
 $("again").onclick=()=>{state="pack";deck.hidden=true;pack.hidden=false;pack.style.cssText="";reset();$("again").hidden=true;$("controls").hidden=true;$("hint").hidden=false;cta.href="#";cta.target="_self";cta.textContent="Abrir sobre →"};light(0)
