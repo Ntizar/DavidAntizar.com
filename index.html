@@ -39,7 +39,9 @@ footer{flex-direction:column;gap:12px;z-index:2}small{font-size:10px;letter-spac
 .credit{padding-bottom:1%;line-height:1.2;white-space:nowrap;border-top:1px solid #686d95}
 .copy{align-self:center;font:calc(var(--w)*0.04277)/1.26 Arial}
 .copy b{display:block;font:bold calc(var(--w)*0.04914) Georgia;margin-bottom:calc(var(--w)*0.01365)}
-.card:after{opacity:.33;z-index:1}.card:before{z-index:1}
+.card:after{z-index:1;opacity:var(--intensity,.32);mix-blend-mode:normal;background:linear-gradient(112deg,transparent 30%,#57baff70 37%,#43ffe6ad 42%,#fffcbfcc 47%,#fff 50%,#ff93dfc4 54%,#9785ff99 59%,transparent 68%) var(--sweep,50%) 50%/260% 100%}
+.card .art:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at var(--x) var(--y),#fffe,transparent 38%);mix-blend-mode:screen;pointer-events:none}
+.card .art{position:relative}.card:before{z-index:1}
 #sound{position:absolute;bottom:1%;font-size:12px}
 @media(max-height:650px){#sound{right:1%;bottom:0}footer{gap:4px}#action{padding:9px 16px}}
 @media(max-width:370px){header button{padding:7px}header strong{font-size:17px}}
@@ -319,7 +321,7 @@ const main=document.querySelector('main')
 main.onpointerdown=e=>{
  if(!e.isPrimary){if(pointer!==null)cancel();return}if(e.button||pointer!==null||state==='opening'||e.target.closest('button,a'))return
  if(state==='deck'&&!stage.contains(e.target))return
- pointer=e.pointerId
+ pointer=e.pointerId;trackLight(e)
  start=[e.clientX,e.clientY,e.target.closest('.card')]
  main.setPointerCapture(pointer)
  if(state==='pack'){
@@ -329,7 +331,7 @@ main.onpointerdown=e=>{
 }
 document.onpointermove=e=>{
  if(!e.isPrimary)return
- x=e.clientX/innerWidth*2-1;y=e.clientY/innerHeight*2-1;last=performance.now()
+ trackLight(e)
  if(pointer===e.pointerId&&state==='pack')trace(point(e))
 }
 function cancel(){
@@ -351,9 +353,24 @@ main.onpointerup=e=>{
   else if(card&&Math.hypot(dx,e.clientY-b)<10){let d=+card.dataset.d;if(d)show(d);else cta.click()}
  }
 }
+let hx=0,hy=0,glow=0
+function trackLight(e){
+ if(state==='deck'){
+  const r=deck.children[index].getBoundingClientRect()
+  x=clamp((e.clientX-r.left)/r.width,1)*2-1
+  y=clamp((e.clientY-r.top)/r.height,1)*2-1
+ }else{x=e.clientX/innerWidth*2-1;y=e.clientY/innerHeight*2-1}
+ last=performance.now()
+ if(reduce)light(last)
+}
 let frame=0;function light(t){if(!reduce&&t-frame<32)return requestAnimationFrame(light);frame=t;
-let idle=compact.matches||t-last>2100||!last,u=idle?.55*Math.sin(t/1450):x,v=idle?.28*Math.cos(t/1700):y
-for(let [k,n] of Object.entries({ry:(reduce?0:u*13)+'deg',rx:(reduce?0:-v*10)+'deg',shine:(50+u*52)+'%',x:(50+u*65)+'%',y:(50+v*66)+'%'}))stage.style.setProperty('--'+k,n)
+const idle=!last||(pointer===null&&t-last>1050)
+const f=reduce?1:idle?.08:.46
+hx+=((idle?.62*Math.sin(t/1450):x)-hx)*f
+hy+=((idle?.32*Math.cos(t/1700):y)-hy)*f
+glow+=((idle?.26:.48)-glow)*f
+const tilt=compact.matches||reduce?0:1
+for(let [k,n] of Object.entries({ry:hx*13*tilt+'deg',rx:-hy*10*tilt+'deg',shine:(50+hx*52)+'%',x:(50+hx*50)+'%',y:(50+hy*50)+'%',sweep:(50-hx*32-hy*17)+'%',intensity:glow}))stage.style.setProperty('--'+k,n)
 if(!reduce)requestAnimationFrame(light)}
 $("again").onclick=()=>{state="pack";deck.hidden=true;pack.hidden=false;pack.style.cssText="";reset();$("again").hidden=true;$("controls").hidden=true;$("hint").hidden=false;cta.href="#";cta.target="_self";cta.textContent="Abrir sobre →"};light(0)
 </script></html>
