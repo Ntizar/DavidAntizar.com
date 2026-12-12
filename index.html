@@ -1,18 +1,25 @@
-<!doctype html><html lang="es"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no"><title>David Antizar · Colección 01</title>
+<!doctype html><html lang="es"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no"><title>Colección 01 · Siete cartas</title>
 <meta name="description" content="Un sobre con siete cartas: LinkedIn, Instagram, X, correo, GitHub, Kit72h y mi libro. Abre el sobre y entra.">
 <link rel="canonical" href="https://davidantizar.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="David Antizar">
 <meta property="og:locale" content="es_ES">
-<meta property="og:title" content="David Antizar — un sobre de cartas">
+<meta property="og:title" content="Un sobre, siete cartas holográficas">
 <meta property="og:description" content="Siete cartas dentro del sobre. Abre el sobre y entra.">
 <meta property="og:url" content="https://davidantizar.com/">
-<meta property="og:image" content="https://davidantizar.com/assets/img/og-cartas.jpg">
+<meta property="og:image" content="https://davidantizar.com/assets/img/coleccion-01.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Un sobre de cartas holográfico con un portal cósmico">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<meta property="og:image:alt" content="Un sobre de cartas holográfico con las iniciales DA">
+<link rel="icon" href="assets/img/monograma.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/monograma.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/touch-da.png">
+<meta name="theme-color" content="#e6dfff">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Un sobre, siete cartas holográficas">
+<meta name="twitter:description" content="Rasga el sobre y descubre mis redes, mis proyectos y mi libro.">
+<meta name="twitter:image" content="https://davidantizar.com/assets/img/coleccion-01.jpg">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#171c44;background:radial-gradient(ellipse at 50% 70%,white,transparent 58%),linear-gradient(125deg,#d2ccff,#f7eaff 55%,#c2d6ff);font:16px Arial;overflow:hidden;;--w:min(83vw,44dvh,395px)}
 main{touch-action:none;height:100dvh;display:grid;grid-template-rows:12% 65% 23%;overflow:hidden;user-select:none}
@@ -73,12 +80,12 @@ dialog em{font:12px Arial;color:#545577;display:block;margin-top:3px}
 [hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-height:520px){footer{gap:2px}#action{padding:8px 18px}nav button{font-size:17px}header strong{font-size:17px}}
 </style>
-<main><header><strong>David Antizar</strong><div><button hidden id="again">Reabrir</button> <button id="all">Ver enlaces →</button></div></header>
+<main><header><small>Serie 01</small><div><button hidden id="again">Reabrir</button> <button id="all">Ver enlaces →</button></div></header>
 <section id="stage"><div id="wrap"><div class="foil" id="bag"></div><div class="foil" id="lip"></div>
 <svg id="rip" viewBox="0 0 200 300"><defs><linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#534e80"/><stop offset=".18" stop-color="#eae4ff"/><stop offset=".42" stop-color="#fff"/><stop offset=".65" stop-color="#abdff6"/><stop offset=".87" stop-color="#a290b6"/><stop offset="1" stop-color="#302944"/></linearGradient></defs><path id="rim" fill="#252137"/><path id="fold" fill="url(#metal)"/><path id="glint" fill="#e1dcff" stroke="white" stroke-width=".45"/></svg></div>
 <div id="deck" hidden></div></section>
 <footer><button id="sound">Silenciar</button><small id="hint">Tira desde cualquier borde</small><nav hidden id="controls"><button aria-label="Anterior" id="prev">←</button><small id="count"></small><button aria-label="Siguiente" id="next">→</button></nav><a id="action" href="#" aria-live="polite">Abrir sobre →</a></footer></main>
-<dialog id="links" aria-labelledby="linkTitle"><div class="dialogtop"><div><small>David Antizar</small><h2 id="linkTitle">Mis enlaces</h2></div><button aria-label="Cerrar" onclick="this.closest('dialog').close()">×</button></div></dialog>
+<dialog id="links" aria-labelledby="linkTitle"><div class="dialogtop"><div><h2 id="linkTitle">Mis enlaces</h2></div><button aria-label="Cerrar" onclick="this.closest('dialog').close()">×</button></div></dialog>
 <script>
 /* =====================================================================
    da-3d-lab · datos reales de las siete puertas de davidantizar.com
@@ -137,7 +144,7 @@ let card=document.createElement('div');card.className='card foil';card.style.set
 ["Preparación para 72 h","Listas de material para preparar tu kit ante apagones, inundaciones y otras emergencias."],
 ["El poni de Von der Leyen","Mi sátira sobre cómo se legisla la energía en Europa."]
 ][i]
-card.innerHTML='<div class="face"><div class="title">'+(i===6?'Mi libro':c.nombre)+'<i>DA</i></div><div class="art"></div><div class="type">'+c.rasgo+'<span>'+['◆ ◆','◆','◆','◆','◆','◆ ◆','◆ ◆ ◆'][i]+'</span></div><div class="copy"><b>'+topic+'</b>'+desc+'</div><div class="credit">David Antizar <span>Serie 01 · 0'+(i+1)+'/07</span></div></div>' ;deck.append(card)
+card.innerHTML='<div class="face"><div class="title">'+(i===6?'Mi libro':c.nombre)+'<i>DA</i></div><div class="art"></div><div class="type">'+c.rasgo+'<span>'+['◆ ◆','◆','◆','◆','◆','◆ ◆','◆ ◆ ◆'][i]+'</span></div><div class="copy"><b>'+topic+'</b>'+desc+'</div><div class="credit">Serie 01 <span>0'+(i+1)+'/07</span></div></div>' ;deck.append(card)
 let a=document.createElement('a');link(a,c);a.style.setProperty('--pos',card.style.getPropertyValue('--pos'));a.innerHTML='<span class="art"></span><span>'+c.nombre+'<em>'+['@Ntizar','@DNtizar','Perfil profesional','@DNtizar','dantizar@gmail.com','Kits de emergencia','Mi libro en Amazon'][i]+'</em></span>' ;$('links').append(a)
 })
 $('all').onclick=()=>$('links').showModal()
